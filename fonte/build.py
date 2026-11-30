@@ -1,14 +1,20 @@
-"""Gera as páginas dos capítulos do site a partir dos textos em Markdown.
+"""Gera as páginas do site (e, se pedido, os arquivos Word) a partir dos textos em Markdown.
 
-Uso (na pasta do site):  python3 fonte/build.py
-Precisa do pandoc instalado. Cada arquivo .md em fonte/ vira uma página .html.
+Uso (na pasta do site):
+    python3 fonte/build.py              -> gera as páginas .html
+    python3 fonte/build.py --word PASTA -> gera também um .docx por capítulo em PASTA
+Precisa do pandoc instalado. Cada arquivo .md em fonte/ é um capítulo.
 """
 import pathlib
 import re
 import subprocess
+import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "fonte"
+FILTRO = FONTE / "caixas.lua"
+REFERENCIA = FONTE / "referencia.docx"
+SITE = "https://do-dado-ao-banco.vercel.app"
 
 TOPO = """<!DOCTYPE html>
 <html lang="pt-BR">
@@ -21,8 +27,8 @@ TOPO = """<!DOCTYPE html>
 <meta property="og:site_name" content="Do Dado ao Banco">
 <meta property="og:title" content="{titulo} · Do Dado ao Banco">
 <meta property="og:description" content="{parte}, {numero}. Banco de dados para quem não sabe absolutamente nada.">
-<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/{arquivo}">
-<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:url" content="{site}/{arquivo}">
+<meta property="og:image" content="{site}/imagens/compartilhar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="imagens/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +47,7 @@ TOPO = """<!DOCTYPE html>
 """
 
 RODAPE = """
-<nav class="navegacao"><a href="index.html#caminho">← Todos os capítulos</a><span class="embreve">Próximo: Do caderno à planilha</span></nav>
+<nav class="navegacao">{anterior}{proximo}</nav>
 </main>
 <footer class="rodape">
 <p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
@@ -55,20 +61,48 @@ RODAPE = """
 def ler(md_path):
     texto = md_path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n", texto, re.S)
-    meta = dict(linha.split(": ", 1) for linha in m.group(1).splitlines())
+    meta = {}
+    for linha in m.group(1).splitlines():
+        chave, _, valor = linha.partition(":")
+        meta[chave.strip()] = valor.strip()
     return meta, texto[m.end():]
 
 
+def link(valor, seta, lado):
+    if not valor:
+        return f'<a href="index.html#caminho">{"← Todos os capítulos" if lado == "esq" else "Todos os capítulos →"}</a>'
+    arquivo, _, titulo = valor.partition("|")
+    if not arquivo:
+        return f'<span class="embreve">Próximo: {titulo}</span>'
+    return f'<a href="{arquivo}">{seta if lado == "esq" else ""}{titulo}{seta if lado == "dir" else ""}</a>'
+
+
+def pandoc(corpo, formato, saida=None):
+    cmd = ["pandoc", "-f", "markdown", "-t", formato, "--wrap=none", "--lua-filter", str(FILTRO)]
+    if formato == "docx":
+        cmd += ["--reference-doc", str(REFERENCIA), "--resource-path", str(RAIZ), "-o", str(saida)]
+    return subprocess.run(cmd, input=corpo, capture_output=True, text=True, check=True, cwd=RAIZ).stdout
+
+
 def main():
+    pasta_word = None
+    if "--word" in sys.argv:
+        pasta_word = pathlib.Path(sys.argv[sys.argv.index("--word") + 1])
+        pasta_word.mkdir(parents=True, exist_ok=True)
     for md in sorted(FONTE.glob("*.md")):
         meta, corpo = ler(md)
-        html = subprocess.run(
-            ["pandoc", "-f", "markdown", "-t", "html5", "--wrap=none"],
-            input=corpo, capture_output=True, text=True, check=True,
-        ).stdout
-        pagina = TOPO.format(**meta) + html + RODAPE
+        html = pandoc(corpo, "html5")
+        pagina = TOPO.format(site=SITE, **meta) + html + RODAPE.format(
+            anterior=link(meta.get("anterior"), "← ", "esq"),
+            proximo=link(meta.get("proximo"), " →", "dir"),
+        )
         (RAIZ / meta["arquivo"]).write_text(pagina, encoding="utf-8")
         print("gerado:", meta["arquivo"])
+        if pasta_word:
+            cabeca = f"# {meta['numero']}: {meta['titulo']}\n\n*Do Dado ao Banco · {meta['parte']}*\n\n"
+            nome = pasta_word / (md.stem + ".docx")
+            pandoc(cabeca + corpo, "docx", nome)
+            print("gerado:", nome)
 
 
 if __name__ == "__main__":

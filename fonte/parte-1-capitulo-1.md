@@ -3,6 +3,8 @@ titulo: Conheça o Dado
 parte: Parte 1 · Antes das tabelas
 numero: Capítulo 1
 arquivo: capitulo-1.html
+anterior: 
+proximo: capitulo-2.html|Do caderno à planilha
 ---
 
 <figure class="video">

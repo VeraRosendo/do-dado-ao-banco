@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do caderno à planilha · Do Dado ao Banco</title>
+<meta name="description" content="Parte 1 · Antes das tabelas, Capítulo 2: Do caderno à planilha. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Do caderno à planilha · Do Dado ao Banco">
+<meta property="og:description" content="Parte 1 · Antes das tabelas, Capítulo 2. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-2.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 1 · Antes das tabelas · Capítulo 2</span>
+<h1>Do caderno à planilha</h1>
+<p>Neste capítulo a gente vai devagar, como quem aprende a ler: primeiro uma letra, depois uma sílaba, depois uma palavra. Aqui, primeiro <strong>um dado</strong>, depois <strong>uma linha</strong>, depois <strong>uma tabela</strong>.</p>
+<p>Você não precisa saber nada de computador para acompanhar. Se souber escrever numa folha de caderno, já tem tudo de que precisa.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Cheguei! Desta vez eu trouxe o meu caderno. Está um pouquinho bagunçado, mas é de coração.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>O <strong>dado</strong> você já conhece do capítulo 1. Agora vêm <strong>6 palavras novas</strong>: tabela, linha, coluna, cabeçalho, célula e planilha.</p>
+<p>Só isso. Seis palavras. Uma de cada vez.</p>
+</div>
+<h2 id="um-dado-sozinho">2.1 Um dado sozinho</h2>
+<p>Vamos começar pelo menor pedacinho possível. Olhe isto:</p>
+<p><strong>Maria</strong></p>
+<p>Isso é um <strong>dado</strong>: um registro solto. Um nome, um número, uma data. Só um.</p>
+<div class="caixa palavra">
+<p><strong>📖 Lembra do dado?</strong></p>
+<p><strong>Dado</strong> é um pedacinho registrado: um nome, um número, uma data.</p>
+<p>Exemplos de dados: Maria. 35. Azul. 12/05/1990.</p>
+<p>Pense numa letra do alfabeto: sozinha ela existe, mas ainda não forma uma palavra. O dado é assim.</p>
+</div>
+<p>Agora olhe este outro dado, que o Dado acabou de levantar na plaquinha:</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>35!</p>
+</div>
+</div>
+<p>Trinta e cinco o quê, Dado? Anos? Reais? Quilos? O número de uma casa? Não dá para saber. O dado sozinho <strong>fica perdido</strong>.</p>
+<p>Para ele fazer sentido, precisa de uma <strong>etiqueta</strong> dizendo o que ele é:</p>
+<p><strong>Idade: 35</strong></p>
+<p>Pronto. Agora sabemos que 35 é uma idade. A etiqueta vem antes, o dado vem depois. A etiqueta é o <strong>contexto</strong> de que falamos no capítulo 1: é ela que transforma o dado em informação.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Um dado sozinho confunde. <strong>Dado com etiqueta</strong> se explica.</p>
+</div>
+<div class="caixa suavez">
+<p><strong>✏️ Sua vez</strong></p>
+<p>Escreva, num papel, três dados sobre você, cada um com sua etiqueta.</p>
+<p>Modelo: Nome: ________ Bairro: ________ Cor preferida: ________</p>
+</div>
+<h2 id="vários-dados-de-uma-pessoa-só">2.2 Vários dados de uma pessoa só</h2>
+<p>Agora vamos juntar alguns dados sobre a mesma pessoa, a Maria, que é leitora da Biblioteca Vira-Página:</p>
+<div class="caixa caderno">
+<p><strong>📒 No caderno da biblioteca</strong></p>
+<p>Nome: Maria</p>
+<p>Telefone: 9999-1234</p>
+<p>Bairro: Centro</p>
+</div>
+<p>São três dados, cada um com sua etiqueta, e <strong>todos falam da mesma pessoa</strong>. É como uma fichinha de cadastro, daquelas de papel que a gente preenche no consultório.</p>
+<p>Até aqui, tudo tranquilo. O problema começa quando aparecem <strong>outras pessoas</strong>.</p>
+<h2 id="o-caderninho-bagunçado">2.3 O caderninho bagunçado</h2>
+<p>Este é o caderno de leitores que o Dado anotou na Vira-Página, do jeito que veio à cabeça:</p>
+<div class="caixa caderno">
+<p><strong>📒 No caderno do Dado</strong></p>
+<p>Maria, 9999-1234, mora no Centro</p>
+<p>João mora na Vila Nova. Tel 8888-5678</p>
+<p>tel da Ana: 7777-0000 (Jardim)</p>
+<p>Pedro, Praia</p>
+</div>
+<p>Repare no que aconteceu:</p>
+<ul>
+<li>Cada linha foi escrita de um jeito diferente.</li>
+<li>Às vezes o telefone vem antes, às vezes vem depois.</li>
+<li>Do Pedro, o Dado esqueceu o telefone, e nem percebeu.</li>
+</ul>
+<p>Agora responda rápido: <strong>quem mora na Vila Nova?</strong> Você precisa ler tudo, frase por frase. Com quatro leitores, tudo bem. Com quatrocentos, seria uma tarde inteira.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Quatrocentos leitores anotados assim? Na minha biblioteca, não.</p>
+</div>
+</div>
+<p>O caderno não está errado. Ele só está <strong>sem ordem</strong>. E é aqui que entra a ideia mais importante deste capítulo.</p>
+<h2 id="riscando-colunas-no-caderno">2.4 Riscando colunas no caderno</h2>
+<p>A Dona Íntegra pegou a régua. Antes de escrever, riscou algumas linhas em pé na folha e deu um nome para cada espaço. Assim:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Telefone</strong></th>
+<th><strong>Bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maria</td>
+<td>9999-1234</td>
+<td>Centro</td>
+</tr>
+<tr class="even">
+<td>João</td>
+<td>8888-5678</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="odd">
+<td>Ana</td>
+<td>7777-0000</td>
+<td>Jardim</td>
+</tr>
+<tr class="even">
+<td>Pedro</td>
+<td></td>
+<td>Praia</td>
+</tr>
+</tbody>
+</table>
+<p>Olha a diferença:</p>
+<ul>
+<li>Cada informação tem <strong>seu lugar certo</strong>.</li>
+<li>O telefone do Pedro ficou em branco, e agora <strong>dá para ver</strong> que está faltando.</li>
+<li>Para saber quem mora na Vila Nova, basta descer o olho pela coluna Bairro.</li>
+</ul>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Que lindo! Linhas que se cruzam, cada coisa no seu cantinho… É quase um poema.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>É uma tabela, Losângelo.</p>
+</div>
+</div>
+<p>Os dados são exatamente os mesmos do caderninho bagunçado. A única coisa que mudou foi a <strong>arrumação</strong>. Esse quadro arrumado tem nome:</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: tabela</strong></p>
+<p><strong>Tabela</strong> é um jeito de arrumar dados em quadradinhos, em fileiras e colunas, para que cada informação tenha o seu lugar.</p>
+<p>Você já conhece várias: a tabela do campeonato de futebol, o calendário na parede, a tabela de preços da padaria.</p>
+</div>
+<h2 id="as-partes-da-tabela-uma-por-uma">2.5 As partes da tabela, uma por uma</h2>
+<p>Uma tabela tem quatro partes. Vamos conhecer cada uma usando a menor tabela possível: uma lista de compras com <strong>duas colunas</strong> e <strong>duas fileiras</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Item</strong></th>
+<th><strong>Quantidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arroz</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Feijão</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parte-1-a-linha">Parte 1: a linha</h3>
+<p><strong>Linha</strong> é cada fileira deitada, que vai da esquerda para a direita. Na lista, uma linha é “Arroz, 1”. Outra linha é “Feijão, 2”. Veja uma delas pintada de amarelo:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Item</strong></th>
+<th><strong>Quantidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="destaque">Arroz</span></td>
+<td><span class="destaque">1</span></td>
+</tr>
+<tr class="even">
+<td>Feijão</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: linha</strong></p>
+<p><strong>Linha</strong> é uma fileira deitada da tabela.</p>
+<p>Cada linha conta tudo sobre <strong>uma coisa só</strong>: um produto, uma pessoa, um livro.</p>
+<p>Na tabela de leitores, cada linha é <strong>um leitor</strong>.</p>
+</div>
+<h3 id="parte-2-a-coluna">Parte 2: a coluna</h3>
+<p><strong>Coluna</strong> é cada fileira em pé, que vai de cima para baixo, como uma coluna de prédio. Na lista, uma coluna guarda todos os itens; a outra guarda todas as quantidades. Veja a coluna Quantidade pintada:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Item</strong></th>
+<th><strong>Quantidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arroz</td>
+<td><span class="destaque">1</span></td>
+</tr>
+<tr class="even">
+<td>Feijão</td>
+<td><span class="destaque">2</span></td>
+</tr>
+</tbody>
+</table>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: coluna</strong></p>
+<p><strong>Coluna</strong> é uma fileira em pé da tabela.</p>
+<p>Cada coluna guarda <strong>um tipo de informação</strong>, sempre o mesmo, de cima a baixo.</p>
+<p>Na coluna Quantidade só entra quantidade. Nunca um nome de produto.</p>
+</div>
+<h3 id="parte-3-o-cabeçalho">Parte 3: o cabeçalho</h3>
+<p>Lembra da <strong>etiqueta</strong> da seção 2.1? Na tabela, as etiquetas ficam todas juntas, na primeira linha, lá no alto. Essa primeira linha especial se chama <strong>cabeçalho</strong>, porque fica na “cabeça” da tabela.</p>
+<table>
+<thead>
+<tr class="header">
+<th><span class="destaque"><strong>Item</strong></span></th>
+<th><span class="destaque"><strong>Quantidade</strong></span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arroz</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Feijão</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: cabeçalho</strong></p>
+<p><strong>Cabeçalho</strong> é a primeira linha da tabela, onde ficam os nomes das colunas.</p>
+<p>Ele não é um dado: é a etiqueta que explica os dados que vêm embaixo.</p>
+</div>
+<h3 id="parte-4-a-célula">Parte 4: a célula</h3>
+<p>Agora olhe para <strong>um quadradinho só</strong>, onde uma linha cruza com uma coluna. Por exemplo, onde a linha do Feijão cruza com a coluna Quantidade: ali mora o número 2.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Item</strong></th>
+<th><strong>Quantidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arroz</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Feijão</td>
+<td><span class="destaque">2</span></td>
+</tr>
+</tbody>
+</table>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: célula</strong></p>
+<p><strong>Célula</strong> é cada quadradinho da tabela.</p>
+<p>Ela fica no cruzamento de uma linha com uma coluna, como uma casa na esquina de duas ruas.</p>
+<p>Dentro de cada célula mora <strong>um dado só</strong>.</p>
+</div>
+<p>Juntando tudo: o <strong>dado</strong> mora numa <strong>célula</strong>. As células, lado a lado, formam uma <strong>linha</strong>. Uma em cima da outra, formam uma <strong>coluna</strong>. E o conjunto todo, com o <strong>cabeçalho</strong> no alto, é a <strong>tabela</strong>.</p>
+<h2 id="as-três-regras-de-ouro">2.6 As três regras de ouro</h2>
+<p>A Dona Íntegra escreveu três regras no livro dela. Toda tabela bem-feita obedece a elas, e elas vão acompanhar você até o fim desta apostila:</p>
+<ol type="1">
+<li><strong>Uma linha = uma coisa.</strong> Cada linha fala de um leitor só, de um produto só.</li>
+<li><strong>Uma coluna = um tipo de informação.</strong> A coluna Telefone só tem telefones.</li>
+<li><strong>Uma célula = um dado.</strong> Nada de espremer duas informações no mesmo quadradinho.</li>
+</ol>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Três regras. Decore bem, porque eu vou cobrar. <em>(Carimbo: PÁ!)</em></p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Linha é <strong>quem</strong>. Coluna é <strong>o quê</strong>. Célula é <strong>a resposta</strong>.</p>
+<p>Exemplo: na linha da Ana (quem), coluna Bairro (o quê), a célula diz: Jardim (a resposta).</p>
+</div>
+<h2 id="do-caderno-para-a-planilha">2.7 Do caderno para a planilha</h2>
+<p>Até agora fizemos tudo no papel. Mas existem programas de computador que já vêm com a folha toda riscada em quadradinhos, prontinha para você preencher. Eles se chamam <strong>planilhas eletrônicas</strong>. Os mais conhecidos são o <strong>Google Planilhas</strong> (gratuito para quem tem uma conta do Google, funciona no navegador e no celular) e o <strong>Excel</strong>, da Microsoft.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: planilha</strong></p>
+<p><strong>Planilha</strong> é um caderno quadriculado dentro do computador.</p>
+<p>Ela faz tudo o que a tabela de papel faz, e ainda apaga sem borrão, organiza em ordem alfabética e faz contas sozinha.</p>
+</div>
+<h3 id="o-endereço-de-cada-célula">O endereço de cada célula</h3>
+<p>Na planilha, as colunas são chamadas por <strong>letras</strong> (A, B, C…) e as linhas por <strong>números</strong> (1, 2, 3…). Assim, cada célula ganha um endereço, igualzinho ao jogo de batalha naval: coluna primeiro, linha depois.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>A</strong></th>
+<th><strong>B</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>Item</td>
+<td>Quantidade</td>
+</tr>
+<tr class="even">
+<td><strong>2</strong></td>
+<td>Arroz</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>3</strong></td>
+<td>Feijão</td>
+<td><span class="destaque">2</span></td>
+</tr>
+</tbody>
+</table>
+<p>A célula pintada de amarelo está na coluna <strong>B</strong> e na linha <strong>3</strong>. O endereço dela é <strong>B3</strong>. E o que mora em B3? O número 2, a quantidade de feijão.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>B3! Igual na batalha naval! Acertei um navio?</p>
+</div>
+</div>
+<h3 id="passo-a-passo-sua-primeira-planilha">Passo a passo: sua primeira planilha</h3>
+<ol type="1">
+<li>Abra o Google Planilhas (ou o Excel) e crie uma planilha em branco.</li>
+<li>Clique na célula <strong>A1</strong> (a primeira lá do alto, à esquerda) e escreva: Item.</li>
+<li>Clique na célula <strong>B1</strong> e escreva: Quantidade. Pronto: você fez o cabeçalho.</li>
+<li>Na célula <strong>A2</strong>, escreva: Arroz. Na <strong>B2</strong>, escreva: 1.</li>
+<li>Na célula <strong>A3</strong>, escreva: Feijão. Na <strong>B3</strong>, escreva: 2.</li>
+</ol>
+<p>Parabéns: você acabou de passar do caderno para a planilha. É a mesma lista de compras, agora num lugar onde ela pode crescer sem bagunçar.</p>
+<h2 id="pegadinhas">2.8 Pegadinhas</h2>
+<p>Erros que todo mundo comete no começo. O Dado cometeu os três. Veja se você consegue achar o problema antes de ler a explicação.</p>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: dois dados na mesma célula</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Contato</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maria</td>
+<td>9999-1234, Centro</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O problema:</strong> a célula “Contato” guarda o telefone <strong>e</strong> o bairro. Isso quebra a regra 3 (uma célula = um dado). Se alguém perguntar “quem mora no Centro?”, a planilha não consegue separar. <strong>O jeito certo:</strong> uma coluna Telefone e outra coluna Bairro.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: uma linha falando de duas coisas</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Telefone</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maria e João</td>
+<td>9999-1234</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O problema:</strong> a linha fala de duas pessoas, mas só tem um telefone. De quem é? Isso quebra a regra 1 (uma linha = uma coisa). <strong>O jeito certo:</strong> uma linha para a Maria, outra para o João.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: a coluna que mistura assuntos</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Item</strong></th>
+<th><strong>Quantidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Arroz</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Feijão</td>
+<td>o de sempre</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O problema:</strong> “o de sempre” não é uma quantidade. Quem ler depois não vai saber quanto comprar, e a planilha não consegue somar. Isso quebra a regra 2 (uma coluna = um tipo de informação). <strong>O jeito certo:</strong> escrever o número, por exemplo 2.</p>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu juro que “o de sempre” fazia todo o sentido na hora em que eu escrevi.</p>
+</div>
+</div>
+<h2 id="exercícios">2.9 Exercícios</h2>
+<p>Os exercícios começam bem pequenos e crescem aos pouquinhos. Faça no papel ou na planilha, do jeito que for mais confortável. Tente antes de abrir o gabarito.</p>
+<h3 id="exercício-1-um-dado">Exercício 1 (um dado)</h3>
+<p>Qual destas coisas é <strong>um dado só</strong>?</p>
+<ul>
+<li><ol type="a">
+<li>Maria</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Maria mora no Centro</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Maria, 35 anos, Centro</li>
+</ol></li>
+</ul>
+<h3 id="exercício-2-dar-etiqueta">Exercício 2 (dar etiqueta)</h3>
+<p>Dê uma etiqueta para cada dado:</p>
+<ul>
+<li><ol type="a">
+<li>27/03</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Vila Nova</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>1,65 m</li>
+</ol></li>
+</ul>
+<h3 id="exercício-3-achar-as-partes">Exercício 3 (achar as partes)</h3>
+<p>Olhe a tabela abaixo e responda:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Fruta</strong></th>
+<th><strong>Cor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Banana</td>
+<td>Amarela</td>
+</tr>
+<tr class="even">
+<td>Uva</td>
+<td>Roxa</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><ol type="a">
+<li>Quantas linhas de dados ela tem (sem contar o cabeçalho)?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Quantas colunas?</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Qual é o cabeçalho?</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>O que está na célula onde a linha da Uva cruza com a coluna Cor?</li>
+</ol></li>
+</ul>
+<h3 id="exercício-4-arrumar-o-caderno">Exercício 4 (arrumar o caderno)</h3>
+<p>Transforme estas anotações bagunçadas numa tabela com três colunas: Nome, Bicho e Idade.</p>
+<div class="caixa caderno">
+<p><strong>📒 No caderno</strong></p>
+<p>A Lulu é uma cachorra de 4 anos.</p>
+<p>Tenho também o Bolota, gato, 2 anos.</p>
+<p>Peixe: Nemo, 1 ano</p>
+</div>
+<h3 id="exercício-5-endereço-na-planilha">Exercício 5 (endereço na planilha)</h3>
+<p>Na planilha da lista de compras da seção 2.7:</p>
+<ul>
+<li><ol type="a">
+<li>Qual é o endereço da célula onde está escrito “Arroz”?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>O que está escrito na célula B1?</li>
+</ol></li>
+</ul>
+<h3 id="exercício-6-caçar-a-pegadinha">Exercício 6 (caçar a pegadinha)</h3>
+<p>O que está errado nesta tabela de livros da Vira-Página? Qual das três regras de ouro ela quebra?</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Livro</strong></th>
+<th><strong>Autor e ano</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dom Casmurro</td>
+<td>Machado de Assis, 1899</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gabarito-comentado">2.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> a) Maria. As opções b e c juntam várias informações numa frase só. Cada pedacinho delas (Maria, Centro, 35) é um dado separado.</p>
+<p><strong>Exercício 2:</strong> a) Data de aniversário (ou só Data). b) Bairro. c) Altura. Se você escolheu outras etiquetas que façam sentido, também está certo: o importante é que a etiqueta explique o dado.</p>
+<p><strong>Exercício 3:</strong> a) 2 linhas de dados (Banana e Uva). b) 2 colunas (Fruta e Cor). c) A linha “Fruta, Cor”. d) Roxa.</p>
+<p><strong>Exercício 4:</strong> uma tabela possível:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Bicho</strong></th>
+<th><strong>Idade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lulu</td>
+<td>Cachorra</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Bolota</td>
+<td>Gato</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Nemo</td>
+<td>Peixe</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Repare que, no caderno, cada frase estava numa ordem diferente (às vezes o bicho vinha antes do nome). Na tabela, cada informação foi para a sua coluna, não importa a ordem em que apareceu na frase. Essa é justamente a mágica da arrumação.</p>
+<p><strong>Exercício 5:</strong> a) A2. b) Quantidade.</p>
+<p><strong>Exercício 6:</strong> a célula “Autor e ano” guarda dois dados (o autor e o ano). Quebra a regra 3: uma célula = um dado. O certo seria uma coluna Autor e outra coluna Ano.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>Dado</strong> é um pedacinho registrado. Sozinho confunde; com etiqueta, se explica.</li>
+<li><strong>Tabela</strong> é o jeito de arrumar dados para que cada um tenha seu lugar.</li>
+<li><strong>Linha</strong> é a fileira deitada: fala de uma coisa só.</li>
+<li><strong>Coluna</strong> é a fileira em pé: guarda um tipo de informação só.</li>
+<li><strong>Cabeçalho</strong> é a primeira linha, com as etiquetas das colunas.</li>
+<li><strong>Célula</strong> é o quadradinho onde linha e coluna se cruzam: guarda um dado só.</li>
+<li><strong>Planilha</strong> é o caderno quadriculado do computador, e cada célula tem endereço (como B3).</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>A planilha parece perfeita, não é? Até o dia em que a lista cresce, várias pessoas mexem nela e alguém escreve “Vila Nova”, outro “vila nova” e outro “V. Nova”.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>São três bairros diferentes? Ou um só? Igual ao meu chapéu, que diz 3 enquanto a placa diz 4…</p>
+</div>
+</div>
+<p>No <strong>Capítulo 3: Quando a planilha dá errado</strong>, vamos ver o que acontece nessas horas e por que, um dia, a planilha precisa de uma ajudinha chamada <strong>banco de dados</strong>.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>As ideias de tabela, linha e coluna usadas aqui são as mesmas que aparecem nos livros clássicos da área, explicadas lá com mais termos técnicos. Para quem quer praticar a planilha, há apostilas gratuitas de universidades públicas.</p>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Livro brasileiro clássico, da UFRGS, muito usado no ensino de modelagem.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018.</li>
+<li><strong>UNIVERSIDADE DE SÃO PAULO (CeTI-RP).</strong> <em>Apostila Google Planilha</em>. Ribeirão Preto: USP, 2020. Passo a passo gratuito, com imagens, para criar a primeira planilha. <a href="https://cetirp.sti.usp.br/wp-content/uploads/sites/47/2020/04/Apostila-Google-Planilha-CETIRP.pdf">Abrir a apostila</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE (IMD).</strong> <em>Planilhas Google, episódio I</em>. Material gratuito da disciplina Introdução às Tecnologias da Informação. <a href="https://hmateriais.imd.ufrn.br/materialV2/assets/download/introducao-as-tecnologias-da-informacao/10-planilhas-google-episodio-i-INTRODUCAO-AS-TECNOLOGIAS-DA-INFORMACAO-IMD.pdf">Abrir o material</a>.</li>
+<li><strong>GOOGLE.</strong> <em>Planilhas Google</em>. Página oficial, que informa que qualquer pessoa com uma conta do Google pode usar as Planilhas. <a href="https://workspace.google.com/intl/pt-BR/lp/sheets">Abrir a página</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-1.html">← Conheça o Dado</a><span class="embreve">Próximo: Quando a planilha dá errado</span></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

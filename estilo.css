@@ -233,3 +233,48 @@ details.gabarito summary {
   border-top: 1px solid var(--linha);
 }
 .rodape p { text-align: center; -webkit-hyphens: manual; hyphens: manual; margin: 0.3em 0; }
+
+/* Caixas didáticas */
+.caixa {
+  border-radius: 14px;
+  padding: 0.7em 1.2em;
+  margin: 1.3em 0;
+  border-left: 6px solid var(--amarelo);
+  background: #fff8e1;
+}
+.caixa > p:first-child { margin-top: 0.3em; font-family: "Poppins", sans-serif; }
+.caixa.palavra { background: var(--lilas-claro); border-color: var(--lilas); }
+.caixa.suavez { background: var(--verde-claro); border-color: var(--verde); }
+.caixa.caderno {
+  background: #fffdf6 repeating-linear-gradient(transparent, transparent 1.6em, #e3ecf7 1.6em, #e3ecf7 calc(1.6em + 1px));
+  border-color: #9bb7d8;
+  font-family: "Nunito", cursive;
+}
+.caixa.caderno p { text-align: left; -webkit-hyphens: manual; hyphens: manual; margin: 0.3em 0; }
+.caixa.pegadinha { background: var(--coral-claro); border-color: var(--coral); }
+.caixa table { background: #fff; }
+
+/* Falas dos personagens */
+.fala {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  margin: 1.2em 0;
+}
+.fala > p:first-child { margin: 0; flex: 0 0 64px; }
+.fala > p:first-child img { width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 3px 10px rgba(80, 55, 30, 0.15); }
+.fala .texto {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 4px 18px 18px 18px;
+  padding: 0.4em 1em;
+  flex: 1;
+}
+.fala .texto p { margin: 0.3em 0; text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+.fala .texto p:first-child { font-family: "Poppins", sans-serif; font-size: 0.85rem; }
+.fala.dado .texto p:first-child { color: var(--coral); }
+.fala.losangelo .texto p:first-child { color: var(--lilas); }
+.fala.integra .texto p:first-child { color: var(--verde); }
+
+/* Destaque amarelo em células */
+.destaque { background: #ffe066; padding: 0.1em 0.35em; border-radius: 4px; font-weight: 700; }
