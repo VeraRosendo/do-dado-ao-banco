@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codd e os balõezinhos · Do Dado ao Banco</title>
+<meta name="description" content="Parte 1 · Antes das tabelas, Capítulo 6: Codd e os balõezinhos. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Codd e os balõezinhos · Do Dado ao Banco">
+<meta property="og:description" content="Parte 1 · Antes das tabelas, Capítulo 6. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-6.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 1 · Antes das tabelas · Capítulo 6</span>
+<h1>Codd e os balõezinhos</h1>
+<p>Hoje parece óbvio guardar dados em tabelas. Mas nem sempre foi assim. Este capítulo conta a história de um matemático que olhou para uma coisa que você viu na escola, os <strong>conjuntos</strong>, aqueles balõezinhos com elementos dentro, e teve uma ideia que mudou o mundo dos bancos de dados.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Este capítulo tem um pouco de história e <strong>4 nomes chiques</strong> para coisas que você já conhece: <strong>domínio</strong>, <strong>tupla</strong>, <strong>relação</strong> e <strong>modelo relacional</strong>.</p>
+<p>Não precisa decorar nada agora. Esses nomes vão voltar na Parte 3, e aí você já vai estar íntimo deles.</p>
+</div>
+<h2 id="antes-de-codd-gaveta-dentro-de-gaveta">6.1 Antes de Codd: gaveta dentro de gaveta</h2>
+<p>Nos anos 1960, os computadores começaram a guardar muitos dados, mas de um jeito complicado. Os primeiros bancos de dados organizavam tudo em estruturas rígidas, como uma <strong>árvore</strong>: uma gaveta grande, com gavetas menores dentro, com gavetinhas dentro das gavetas.</p>
+<p>Para achar um dado, era preciso saber <strong>o caminho exato</strong>: “abra a gaveta 3, depois a gaveta B, depois a pasta azul”. Muitas vezes, para buscar uma informação simples, um especialista precisava escrever um programa inteiro. Era caro, lento e só gente muito técnica conseguia.</p>
+<p>O mais famoso desses sistemas em árvore foi o IMS, da IBM, colocado à disposição dos clientes em 1969.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Gaveta dentro de gaveta? Igual à minha gaveta de meias. Nunca acho o par.</p>
+</div>
+</div>
+<h2 id="quem-foi-codd">6.2 Quem foi Codd</h2>
+<p><strong>Edgar Frank Codd</strong>, conhecido como Ted Codd, nasceu em 1923 na Inglaterra. Estudou matemática e química na Universidade de Oxford, foi piloto da Força Aérea Real na Segunda Guerra Mundial e, depois, foi trabalhar com computadores na IBM, nos Estados Unidos.</p>
+<p>Em 1970, trabalhando no laboratório de pesquisa da IBM em San José, na Califórnia, ele publicou um artigo de nome comprido: <em>“A Relational Model of Data for Large Shared Data Banks”</em> (em português, algo como “Um modelo relacional de dados para grandes bancos de dados compartilhados”).</p>
+<p>A ideia central era simples e revolucionária:</p>
+<ol type="1">
+<li><strong>Guardar os dados em tabelas</strong>, com linhas e colunas.</li>
+<li><strong>Ligar as tabelas pelos próprios valores</strong>, e não por caminhos escondidos. Exatamente como a carteirinha do capítulo 3: o número 1 na tabela de empréstimos aponta para a Maria na tabela de leitores.</li>
+<li><strong>Quem usa não precisa saber como o computador guarda os dados por dentro.</strong> Basta pedir o que quer. (Lembra da regra da Dona Íntegra, “ninguém mexe na estante, pede pra mim”? A ideia é essa.)</li>
+</ol>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Esse senhor entendia de organização. Eu gosto dele.</p>
+</div>
+</div>
+<h2 id="os-balõezinhos">6.3 Os balõezinhos</h2>
+<p>De onde Codd tirou a ideia das tabelas? Da matemática dos <strong>conjuntos</strong>, aquela dos balõezinhos que você talvez tenha visto na escola: um círculo com elementos dentro.</p>
+<p>Vamos fazer como ele. Imagine dois balões:</p>
+<ul>
+<li>o <strong>balão dos nomes</strong>, com todos os nomes possíveis de leitores;</li>
+<li>o <strong>balão dos bairros</strong>, com todos os bairros possíveis da cidade.</li>
+</ul>
+<p>Agora, para cada leitor, a gente liga um nome a um bairro com uma setinha:</p>
+<figure>
+<img src="imagens/baloes-codd.png" style="width:90.0%" alt="Dois balões, um de nomes e outro de bairros, com setinhas ligando cada nome ao seu bairro" />
+<figcaption aria-hidden="true">Dois balões, um de nomes e outro de bairros, com setinhas ligando cada nome ao seu bairro</figcaption>
+</figure>
+<p>Cada setinha forma um <strong>par</strong>: (Maria, Centro), (João, Vila Nova), (Ana, Jardim), (Pedro, Praia). E agora, a mágica: escreva esses pares um embaixo do outro.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maria</td>
+<td>Centro</td>
+</tr>
+<tr class="even">
+<td>João</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="odd">
+<td>Ana</td>
+<td>Jardim</td>
+</tr>
+<tr class="even">
+<td>Pedro</td>
+<td>Praia</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Virou uma tabela!</strong> Para Codd, uma tabela não passa disso: um conjunto de pares (ou trios, ou quartetos…) formados escolhendo um valor de cada balão.</p>
+<p>Repare no bairro <strong>Lagoa</strong>: ele está no balão, mas ninguém mora lá ainda. O balão guarda <strong>tudo o que é possível</strong>; a tabela guarda <strong>o que de fato aconteceu</strong>.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Que lindo… As setinhas são pequenos casamentos entre os balões. Eu choraria, se eu fosse de chorar. Eu sou.</p>
+</div>
+</div>
+<h2 id="os-nomes-chiques">6.4 Os nomes chiques</h2>
+<p>Os matemáticos deram nomes a cada pedaço dessa história. Você já entendeu todos; agora é só batizar:</p>
+<div class="caixa palavra">
+<p><strong>📖 Nome chique 1: domínio</strong></p>
+<p><strong>Domínio</strong> é o <strong>balão</strong>: o conjunto de todos os valores possíveis de uma coluna.</p>
+<p>O domínio da coluna Bairro é {Centro, Vila Nova, Jardim, Praia, Lagoa}. Um valor que não está no balão, como “ontem”, não pode entrar na coluna. (A Dona Íntegra adora domínios.)</p>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Nome chique 2: tupla</strong></p>
+<p><strong>Tupla</strong> é cada <strong>par, trio ou quarteto</strong> escolhido, ou seja, <strong>cada linha</strong> da tabela. (Maria, Centro) é uma tupla.</p>
+<p>O nome vem de palavras como “dupla”, “tripla”, “quádrupla”.</p>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Nome chique 3: relação</strong></p>
+<p><strong>Relação</strong> é o <strong>conjunto de tuplas</strong>, ou seja, <strong>a tabela inteira</strong>.</p>
+<p>Para Codd, “relação” é o nome matemático da tabela.</p>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Nome chique 4: modelo relacional</strong></p>
+<p><strong>Modelo relacional</strong> é o jeito de organizar os dados inventado por Codd: tudo guardado em <strong>relações</strong> (tabelas), ligadas umas às outras pelos valores.</p>
+<p>Até hoje, é o modelo mais usado para guardar os dados de empresas.</p>
+</div>
+<p>E como uma relação é um <strong>conjunto</strong>, ela herda duas regrinhas dos balões da escola, que vão ser muito úteis:</p>
+<ol type="1">
+<li><strong>Num conjunto, não há elementos repetidos.</strong> Então, numa relação, não existem duas linhas exatamente iguais. (Lembra da redundância do capítulo 3?)</li>
+<li><strong>Num conjunto, a ordem não importa.</strong> {Maria, João} e {João, Maria} são o mesmo conjunto. Então, numa relação, tanto faz se a Maria está na primeira ou na última linha.</li>
+</ol>
+<h2 id="ninguém-acreditou-de-primeira">6.5 Ninguém acreditou de primeira</h2>
+<p>A ideia de Codd não fez sucesso da noite para o dia. Muita gente achou que era simples demais para funcionar, e a matemática dele assustava. Foi preciso provar na prática:</p>
+<ul>
+<li>Em <strong>1973</strong>, um grupo da própria IBM começou o <strong>System R</strong>, para mostrar que um banco relacional podia funcionar de verdade e com rapidez.</li>
+<li>Dois pesquisadores desse grupo, <strong>Don Chamberlin</strong> e <strong>Raymond Boyce</strong>, criaram a língua <strong>SQL</strong>, aquela que a Dona Íntegra fala.</li>
+<li>Segundo a própria IBM, a empresa de Larry Ellison que depois se chamaria <strong>Oracle</strong> lançou o primeiro banco relacional à venda, em <strong>1977</strong>. A IBM lançou o seu, o <strong>DB2</strong>, em <strong>1983</strong>.</li>
+</ul>
+<p>Em <strong>1981</strong>, Codd recebeu o <strong>Prêmio Turing</strong>, considerado a maior honra da área (há quem o chame de “Nobel da computação”). E o modelo dele virou o jeito mais usado de guardar dados de empresas no mundo inteiro.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Então tudo isso começou com uns balõezinhos? Eu devia ter prestado mais atenção nas aulas de matemática.</p>
+</div>
+</div>
+<h2 id="pegadinhas">6.6 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: “Relacional vem de relacionamento”</strong></p>
+<p>Esta é a pegadinha mais famosa da área. Parece que “banco relacional” se chama assim porque as tabelas se relacionam entre si. Mas não: o nome vem de <strong>relação</strong>, o nome matemático da <strong>tabela</strong>. Banco relacional quer dizer <strong>banco feito de tabelas</strong>. (As tabelas se ligam, sim, mas o nome não vem daí.)</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: “A ordem das linhas importa”</strong></p>
+<p>Não importa. Como a relação é um conjunto, a primeira linha não é mais importante que a última. Se você quer os leitores em ordem alfabética, <strong>pede</strong> à Dona Íntegra para ordenar na hora de mostrar. A tabela em si não tem ordem.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: “O domínio é a coluna”</strong></p>
+<p>Quase. A <strong>coluna</strong> é o espaço na tabela; o <strong>domínio</strong> é o balão de valores <strong>que podem</strong> entrar nela. A coluna Bairro mostra os bairros que aparecem hoje (Centro, Vila Nova, Jardim, Praia); o domínio inclui também os possíveis que ainda não apareceram (como a Lagoa).</p>
+</div>
+<h2 id="exercícios">6.7 Exercícios</h2>
+<h3 id="exercício-1-montar-os-pares">Exercício 1 (montar os pares)</h3>
+<p>Balão das frutas: {Banana, Uva, Manga}. Balão das cores: {Amarela, Roxa, Verde, Vermelha}. Ligue cada fruta à sua cor e escreva a tabela que resulta.</p>
+<h3 id="exercício-2-sobrou-alguém">Exercício 2 (sobrou alguém?)</h3>
+<p>No exercício 1, alguma cor ficou sem fruta? O que isso mostra sobre a diferença entre o domínio e a tabela?</p>
+<h3 id="exercício-3-dar-nome-aos-bois">Exercício 3 (dar nome aos bois)</h3>
+<p>Na tabela do exercício 1, aponte:</p>
+<ul>
+<li><ol type="a">
+<li>uma tupla;</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>a relação;</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>o domínio da coluna Cor.</li>
+</ol></li>
+</ul>
+<h3 id="exercício-4-pode-ou-não-pode">Exercício 4 (pode ou não pode?)</h3>
+<p>Esta tabela é uma relação, no sentido de Codd? Por quê?</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maria</td>
+<td>Centro</td>
+</tr>
+<tr class="even">
+<td>João</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="odd">
+<td>Maria</td>
+<td>Centro</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-5-a-pegadinha-da-prova">Exercício 5 (a pegadinha da prova)</h3>
+<p>Um colega diz: “O banco se chama relacional porque as tabelas se relacionam umas com as outras”. Explique, com suas palavras, o engano.</p>
+<h2 id="gabarito-comentado">6.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Fruta</strong></th>
+<th><strong>Cor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Banana</td>
+<td>Amarela</td>
+</tr>
+<tr class="even">
+<td>Uva</td>
+<td>Roxa</td>
+</tr>
+<tr class="odd">
+<td>Manga</td>
+<td>Verde</td>
+</tr>
+</tbody>
+</table>
+<p>(Se você ligou a manga ao vermelho, também vale: tem manga vermelha. O importante é cada fruta ter um par.)</p>
+<p><strong>Exercício 2:</strong> sim, a Vermelha (ou a Verde, se você escolheu a manga vermelha). Isso mostra que o <strong>domínio</strong> guarda todos os valores possíveis, e a <strong>tabela</strong> guarda só os que foram usados.</p>
+<p><strong>Exercício 3:</strong> a) Qualquer linha, por exemplo (Uva, Roxa). b) A tabela inteira, com as três linhas. c) {Amarela, Roxa, Verde, Vermelha}.</p>
+<p><strong>Exercício 4:</strong> não. A linha (Maria, Centro) aparece duas vezes, e num conjunto não existem elementos repetidos. Para virar uma relação, uma das duas linhas iguais precisa sair.</p>
+<p><strong>Exercício 5:</strong> o nome vem de <strong>relação</strong>, que é o nome matemático da <strong>tabela</strong>. “Banco relacional” quer dizer “banco feito de tabelas”. As tabelas também se ligam entre si, mas não é daí que vem o nome.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>Antes de 1970, os bancos de dados guardavam tudo em estruturas rígidas, como gavetas dentro de gavetas, e buscar um dado era difícil.</li>
+<li><strong>Edgar F. Codd</strong>, matemático da IBM, propôs em 1970 guardar os dados em <strong>tabelas</strong>, ligadas pelos próprios valores.</li>
+<li>A ideia veio dos <strong>conjuntos</strong> (os balõezinhos): o <strong>domínio</strong> é o balão de valores possíveis; a <strong>tupla</strong> é cada linha; a <strong>relação</strong> é a tabela inteira.</li>
+<li><strong>Modelo relacional</strong> é esse jeito de organizar os dados, e ele é usado até hoje no mundo inteiro.</li>
+<li>Relacional vem de <strong>relação</strong> (tabela), não de relacionamento.</li>
+<li>Numa relação não há linhas repetidas, e a ordem das linhas não importa.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>O <strong>Capítulo 7: Para os curiosos</strong> é um passeio leve, para quem quer saber mais: quem são as pessoas que trabalham com bancos de dados, onde os bancos “moram” e que bancos são esses que <strong>não</strong> usam tabelas. É o último capítulo da Parte 1. Depois dele, o lápis passa para o Losângelo.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>CODD, Edgar F.</strong> A relational model of data for large shared data banks. <em>Communications of the ACM</em>, v. 13, n. 6, p. 377-387, jun. 1970. O artigo original (em inglês), que começa dizendo que os futuros usuários de grandes bancos de dados precisam ser protegidos de ter que saber como os dados estão organizados na máquina. <a href="https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf">Ler o artigo</a>.</li>
+<li><strong>IBM.</strong> <em>The relational database</em>. Página de história da IBM (em inglês) sobre o surgimento do banco relacional, os primeiros bancos em árvore, o System R, a SQL de Chamberlin e Boyce e o DB2. <a href="https://www.ibm.com/br-pt/history/relational-database">Abrir a página</a>.</li>
+<li><strong>IBM.</strong> <em>Edgar F. Codd</em>. Biografia de Codd (em inglês): nascimento em 1923, estudos em Oxford, entrada no laboratório da IBM em San José em 1968 e o artigo de 1970. <a href="https://www.ibm.com/es-es/history/edgar-codd">Abrir a página</a>.</li>
+<li><strong>ACM.</strong> <em>Edgar F. (“Ted”) Codd: A.M. Turing Award, 1981</em>. Página oficial do prêmio (em inglês), que explica que as relações podem ser desenhadas no papel como simples tabelas de linhas e colunas. <a href="https://amturing.acm.org/info/codd_1000892.cfm">Abrir a página</a>.</li>
+<li><strong>CHAMBERLIN, Don.</strong> 50 years of queries. <em>Communications of the ACM</em>. Um dos criadores da SQL conta a história (em inglês), incluindo o IMS, da IBM, liberado aos clientes em 1969. <a href="https://cacm.acm.org/research/50-years-of-queries">Ler o artigo</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-5.html">← Croqui, planta e obra</a><a href="capitulo-7.html">Para os curiosos →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

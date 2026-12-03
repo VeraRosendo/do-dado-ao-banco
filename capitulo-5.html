@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croqui, planta e obra · Do Dado ao Banco</title>
+<meta name="description" content="Parte 1 · Antes das tabelas, Capítulo 5: Croqui, planta e obra. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Croqui, planta e obra · Do Dado ao Banco">
+<meta property="og:description" content="Parte 1 · Antes das tabelas, Capítulo 5. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-5.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 1 · Antes das tabelas · Capítulo 5</span>
+<h1>Croqui, planta e obra</h1>
+<p>Ninguém constrói uma casa começando pelo tijolo. Primeiro a gente conversa sobre o que quer, depois rabisca, depois faz a planta e só então chama o pedreiro. Com o banco de dados é igualzinho.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu ia começar pelo tijolo. Tijolo é concreto, dá para pegar na mão!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Quem constrói sem planta, constrói duas vezes, Dado.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer as <strong>3 etapas</strong> de construção de um banco de dados (<strong>conceitual</strong>, <strong>lógica</strong> e <strong>física</strong>) e <strong>2 palavras novas</strong>: <strong>esquema</strong> e <strong>instância</strong>.</p>
+</div>
+<h2 id="antes-de-tudo-a-conversa">5.1 Antes de tudo: a conversa</h2>
+<p>Antes de pegar o lápis, o Losângelo foi conversar com quem vai usar a biblioteca. Perguntou coisas como:</p>
+<ul>
+<li>O que a biblioteca precisa guardar? (leitores, livros, empréstimos)</li>
+<li>O que vocês querem saber depois? (quem está com qual livro, quem está atrasado)</li>
+<li>Quais são as regras da casa? (cada leitor pode levar até três livros; o prazo é de 15 dias)</li>
+</ul>
+<p>Essa conversa tem nome técnico, <strong>levantamento de requisitos</strong>, mas a ideia é só esta: <strong>entender o que as pessoas precisam antes de desenhar qualquer coisa</strong>. Um arquiteto também pergunta quantas pessoas vão morar na casa antes de desenhar os quartos.</p>
+<h2 id="etapa-1-o-croqui-o-conceitual">5.2 Etapa 1: o croqui (o conceitual)</h2>
+<p><strong>Croqui</strong> é aquele rabisco rápido que o arquiteto faz no papel, às vezes até num guardanapo: “aqui fica a sala, ali dois quartos, a cozinha ligada à área de serviço”. Não tem medida, não tem material. Só a <strong>ideia</strong> da casa.</p>
+<p>No banco de dados, o croqui mostra <strong>quais coisas existem</strong> e <strong>como elas se ligam</strong>. Veja o croqui da Vira-Página, feito pelo Losângelo:</p>
+<figure>
+<img src="imagens/croqui-biblioteca.png" style="width:90.0%" alt="O croqui da biblioteca: Leitor ligado a Livro pela ação “pega emprestado”" />
+<figcaption aria-hidden="true">O croqui da biblioteca: Leitor ligado a Livro pela ação “pega emprestado”</figcaption>
+</figure>
+<p>Lê-se assim: <strong>um leitor pega emprestado um livro</strong>. Os retângulos são as “coisas” que a biblioteca quer guardar; o losango é a ligação entre elas.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Repararam no losango? Sou eu! O casamenteiro que une o Leitor ao Livro.</p>
+</div>
+</div>
+<p>O croqui <strong>não depende de computador nenhum</strong>. Ele serviria para qualquer programa, e até para um fichário de papel. É o mundo do Losângelo, e é o assunto da <strong>Parte 2</strong> da apostila inteira. O nome técnico dessa etapa é <strong>modelo conceitual</strong> (“conceitual” porque trata das ideias, dos conceitos).</p>
+<h2 id="etapa-2-a-planta-o-lógico">5.3 Etapa 2: a planta (o lógico)</h2>
+<p>A <strong>planta</strong> é o desenho com medidas: a parede tem 3 metros, a porta fica aqui, a janela ali. Já é preciso decidir <strong>como</strong> a casa vai ser construída (de alvenaria? de madeira?), mas ainda não se assentou nenhum tijolo.</p>
+<p>No banco de dados, a planta transforma o croqui em <strong>tabelas</strong>, com as colunas que cada uma vai ter. Você já viu isso no capítulo 3:</p>
+<p><strong>Tabela de leitores</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Carteirinha</strong></th>
+<th><strong>Nome</strong></th>
+<th><strong>Telefone</strong></th>
+<th><strong>Bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Tabela de livros</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Código</strong></th>
+<th><strong>Título</strong></th>
+<th><strong>Autor</strong></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Tabela de empréstimos</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Carteirinha</strong></th>
+<th><strong>Código do livro</strong></th>
+<th><strong>Data</strong></th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Repare: as tabelas estão <strong>vazias</strong>. A planta mostra o formato, não os dados. O nome técnico dessa etapa é <strong>modelo lógico</strong>, e ela é o assunto da <strong>Parte 3</strong>.</p>
+<h2 id="etapa-3-a-obra-o-físico">5.4 Etapa 3: a obra (o físico)</h2>
+<p>Agora sim: tijolo, cimento, pedreiro. A <strong>obra</strong> é a casa sendo construída de verdade, num terreno de verdade, com um material específico.</p>
+<p>No banco de dados, a obra é <strong>criar as tabelas dentro de um SGBD de verdade</strong> (o PostgreSQL, o SQLite…), escolhendo detalhes que fazem o banco funcionar rápido e bem no computador. É a hora em que a Dona Íntegra entra em cena com a língua SQL. O nome técnico é <strong>modelo físico</strong> (ou projeto físico), e ele é o assunto da <strong>Parte 4</strong>.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Na construção</strong></th>
+<th><strong>No banco de dados</strong></th>
+<th><strong>Quem manda</strong></th>
+<th><strong>Parte da apostila</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Croqui</td>
+<td>Conceitual: quais coisas existem e como se ligam</td>
+<td>Losângelo</td>
+<td>Parte 2</td>
+</tr>
+<tr class="even">
+<td>Planta</td>
+<td>Lógico: as tabelas e suas colunas</td>
+<td>Losângelo e Dona Íntegra</td>
+<td>Parte 3</td>
+</tr>
+<tr class="odd">
+<td>Obra</td>
+<td>Físico: as tabelas criadas no SGBD</td>
+<td>Dona Íntegra</td>
+<td>Parte 4</td>
+</tr>
+</tbody>
+</table>
+<p>Do mais solto (croqui) ao mais concreto (obra). Cada etapa parte da anterior.</p>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ah, então eu estava querendo pular direto para a Parte 4! Desculpa, Losângelo.</p>
+</div>
+</div>
+<h2 id="o-formulário-e-as-fichas-preenchidas">5.5 O formulário e as fichas preenchidas</h2>
+<p>Agora, duas palavras novas que confundem muita gente, mas que você já entende sem saber.</p>
+<p>Pense num <strong>formulário de inscrição em branco</strong>: ele tem os campos Nome, Telefone, Bairro, com os espacinhos vazios. Agora pense numa <strong>pilha de formulários preenchidos</strong>: o da Maria, o do João, o da Ana.</p>
+<p>O formulário em branco quase nunca muda. A pilha de preenchidos muda todo dia, porque chega gente nova, alguém troca de telefone, alguém se muda.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: esquema</strong></p>
+<p><strong>Esquema</strong> é o <strong>formulário em branco</strong> do banco de dados: a descrição de quais tabelas existem, que colunas cada uma tem e quais são as regras.</p>
+<p>As tabelas vazias da seção 5.3 são um esquema. O esquema muda <strong>pouco</strong>.</p>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: instância</strong></p>
+<p><strong>Instância</strong> é a <strong>pilha de fichas preenchidas</strong> num certo momento: os dados que estão guardados no banco <strong>agora</strong>.</p>
+<p>É como uma <strong>foto do dia</strong>: a foto de hoje é diferente da de ontem, porque hoje a Ana devolveu um livro e o Pedro pegou outro. A instância muda <strong>o tempo todo</strong>.</p>
+</div>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Esquema (formulário em branco)</strong></th>
+<th><strong>Instância (fichas de hoje)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nome, Telefone, Bairro</td>
+<td>Maria, 9999-0000, Centro; João, 8888-5678, Vila Nova</td>
+</tr>
+<tr class="even">
+<td>Muda pouco</td>
+<td>Muda o tempo todo</td>
+</tr>
+<tr class="odd">
+<td>Desenhado no projeto</td>
+<td>Preenchido pelo uso</td>
+</tr>
+</tbody>
+</table>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>O esquema é meu livro de regras. A instância é a biblioteca funcionando. Não confundam.</p>
+</div>
+</div>
+<h2 id="pegadinhas">5.6 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: “Pular o croqui economiza tempo”</strong></p>
+<p>Parece que sim, mas é o contrário. Quem vai direto para as tabelas costuma descobrir no meio do caminho que esqueceu alguma coisa (os livros têm autor? um livro pode ter vários exemplares?) e precisa desmanchar o que já fez. O croqui é barato: é só papel e lápis. A reforma é cara.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: “O croqui já tem tabela”</strong></p>
+<p>Não tem. O croqui mostra <strong>coisas e ligações</strong> (Leitor, Livro, “pega emprestado”). As tabelas só aparecem na planta, a etapa lógica. Se você desenhou colunas no croqui, pulou uma etapa.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: “Esquema e dados são a mesma coisa”</strong></p>
+<p>O esquema é a <strong>forma</strong>; a instância são os <strong>dados</strong> dentro dela. Uma tabela de leitores sem nenhum leitor cadastrado já tem esquema (as colunas existem), mas a instância está vazia.</p>
+</div>
+<h2 id="exercícios">5.7 Exercícios</h2>
+<h3 id="exercício-1-croqui-planta-ou-obra">Exercício 1 (croqui, planta ou obra?)</h3>
+<p>Em qual etapa acontece cada coisa?</p>
+<ul>
+<li><ol type="a">
+<li>Decidir que a biblioteca guarda leitores, livros e empréstimos, e que leitor pega livro emprestado.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Criar a tabela de leitores dentro do SQLite.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Decidir que a tabela de empréstimos terá as colunas Carteirinha, Código do livro e Data.</li>
+</ol></li>
+</ul>
+<h3 id="exercício-2-colocar-em-ordem">Exercício 2 (colocar em ordem)</h3>
+<p>Coloque na ordem certa: projeto físico, conversa com quem vai usar, modelo conceitual, modelo lógico.</p>
+<h3 id="exercício-3-esquema-ou-instância">Exercício 3 (esquema ou instância?)</h3>
+<ul>
+<li><ol type="a">
+<li>A tabela de livros tem as colunas Código, Título e Autor.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Hoje há 312 livros cadastrados.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>O livro de código 15 é “Iracema”, de José de Alencar.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>Todo empréstimo precisa ter uma data.</li>
+</ol></li>
+</ul>
+<h3 id="exercício-4-perguntas-da-conversa">Exercício 4 (perguntas da conversa)</h3>
+<p>Uma horta comunitária quer um banco de dados para controlar quem planta o quê em cada canteiro. Escreva <strong>três perguntas</strong> que você faria na conversa inicial, antes de desenhar qualquer coisa.</p>
+<h3 id="exercício-5-seu-primeiro-croqui">Exercício 5 (seu primeiro croqui)</h3>
+<p>Faça um croqui (com retângulos e um losango, como o do Losângelo) para esta frase: <strong>“Um voluntário cuida de um canteiro.”</strong> Não precisa de régua: um rabisco serve.</p>
+<h2 id="gabarito-comentado">5.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> a) Croqui (conceitual): são as coisas e a ligação entre elas. b) Obra (físico): é a criação dentro de um SGBD de verdade. c) Planta (lógico): são as tabelas com suas colunas.</p>
+<p><strong>Exercício 2:</strong> conversa com quem vai usar → modelo conceitual → modelo lógico → projeto físico.</p>
+<p><strong>Exercício 3:</strong> a) Esquema: descreve a forma da tabela. b) Instância: é uma contagem dos dados de hoje, e amanhã pode ser outra. c) Instância: é um dado preenchido. d) Esquema: é uma regra que faz parte do formulário.</p>
+<p><strong>Exercício 4:</strong> exemplos de boas perguntas: “Quantos canteiros existem?”; “Um voluntário pode cuidar de mais de um canteiro?”; “O que vocês querem saber depois, por exemplo, o que foi plantado em cada mês?”; “Precisam guardar a data da colheita?”. Boas perguntas são as que descobrem <strong>o que guardar</strong> e <strong>quais são as regras</strong>.</p>
+<p><strong>Exercício 5:</strong> um retângulo escrito <strong>Voluntário</strong>, um losango escrito <strong>cuida de</strong> e um retângulo escrito <strong>Canteiro</strong>, ligados por linhas, igual ao croqui da biblioteca. Se ficou torto, não tem problema: croqui é para ser rabiscado.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>Construir um banco de dados é como construir uma casa: primeiro a <strong>conversa</strong>, depois o <strong>croqui</strong>, a <strong>planta</strong> e a <strong>obra</strong>.</li>
+<li><strong>Croqui = modelo conceitual</strong>: quais coisas existem e como se ligam. Não depende de computador. (Parte 2)</li>
+<li><strong>Planta = modelo lógico</strong>: as tabelas e suas colunas. (Parte 3)</li>
+<li><strong>Obra = projeto físico</strong>: as tabelas criadas dentro de um SGBD de verdade. (Parte 4)</li>
+<li><strong>Esquema</strong> é o formulário em branco: muda pouco.</li>
+<li><strong>Instância</strong> são as fichas preenchidas de hoje: muda o tempo todo.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Falamos tanto de tabelas… mas quem teve a ideia de guardar os dados em tabelas? No <strong>Capítulo 6: Codd e os balõezinhos</strong>, você vai conhecer o matemático que, em 1970, olhou para os conjuntos da matemática da escola (aqueles balõezinhos com elementos dentro) e mudou a história dos bancos de dados.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Balõezinhos! Já estou apaixonado por esse capítulo.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. O capítulo 1 descreve as três etapas do projeto: a modelagem conceitual, o projeto lógico e o projeto físico.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. Explica as fases do projeto de banco de dados e a diferença entre o esquema e o estado (instância) do banco.</li>
+<li><strong>UNIVERSIDADE DE SÃO PAULO (IME).</strong> <em>Modelo Entidade-Relacionamento</em>, slides da disciplina CBD5951. Lista as etapas do projeto: levantamento e análise de requisitos, projeto conceitual, projeto lógico e projeto físico. <a href="https://www.ime.usp.br/~kellyrb/CBD5951/modelo_entidade_relacionamento.pdf">Abrir os slides</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE SANTA CATARINA (UFSC).</strong> Aula do professor Alexandre Gonçalves Silva. Mostra que o modelo conceitual não depende do SGBD, enquanto o modelo físico depende. <a href="https://www.inf.ufsc.br/~alexandre.goncalves.silva/courses/15s1/ine5223/slides/aula0602.pdf">Abrir a aula</a>.</li>
+<li><strong>INSTITUTO FEDERAL DO RIO GRANDE DO NORTE (IFRN).</strong> <em>Modelos de bancos de dados</em>, slides do professor Eliézio Soares. Define esquema como a descrição formal da estrutura de um banco de dados. <a href="https://docente.ifrn.edu.br/elieziosoares/disciplinas/programacao-com-acesso-a-banco-de-dados/2-modelos-de-bancos-de-dados">Abrir os slides</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-4.html">← A bibliotecária do banco</a><a href="capitulo-6.html">Codd e os balõezinhos →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

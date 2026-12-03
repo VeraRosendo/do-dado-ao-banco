@@ -4,7 +4,7 @@ parte: Parte 1 · Antes das tabelas
 numero: Capítulo 3
 arquivo: capitulo-3.html
 anterior: capitulo-2.html|Do caderno à planilha
-proximo: |A bibliotecária do banco
+proximo: capitulo-4.html|A bibliotecária do banco
 ---
 
 No capítulo 2, o caderno bagunçado virou uma planilha arrumada. Tudo lindo. Agora vamos ver o que acontece quando a planilha **cresce**, quando **várias pessoas** mexem nela e quando o tempo passa.

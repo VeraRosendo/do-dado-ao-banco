@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para os curiosos · Do Dado ao Banco</title>
+<meta name="description" content="Parte 1 · Antes das tabelas, Capítulo 7: Para os curiosos. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Para os curiosos · Do Dado ao Banco">
+<meta property="og:description" content="Parte 1 · Antes das tabelas, Capítulo 7. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-7.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 1 · Antes das tabelas · Capítulo 7</span>
+<h1>Para os curiosos</h1>
+<p>Este capítulo é um passeio. Não tem palavra difícil para decorar nem conta para fazer: são curiosidades para quem gosta de saber <strong>como as coisas funcionam por aí</strong>. Se quiser, pode até pular e voltar depois. Mas aposto que você vai ler.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Curiosidade é comigo mesmo! Posso fazer todas as perguntas?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Pode. Uma de cada vez. E sem mexer na estante.</p>
+</div>
+</div>
+<h2 id="quem-trabalha-em-volta-do-banco">7.1 Quem trabalha em volta do banco</h2>
+<p>Um banco de dados de verdade envolve várias pessoas, cada uma com um papel. Na Vira-Página, seria mais ou menos assim:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Papel</strong></th>
+<th><strong>O que faz</strong></th>
+<th><strong>Na Vira-Página</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Usuário final</td>
+<td>Usa o aplicativo no dia a dia, sem pensar no banco</td>
+<td>O Dado, registrando empréstimos no balcão</td>
+</tr>
+<tr class="even">
+<td>Projetista do banco</td>
+<td>Conversa com as pessoas e desenha o croqui e a planta</td>
+<td>O Losângelo</td>
+</tr>
+<tr class="odd">
+<td>Programador</td>
+<td>Cria o aplicativo que conversa com o SGBD</td>
+<td>Quem fez a telinha do balcão</td>
+</tr>
+<tr class="even">
+<td>Administrador do banco</td>
+<td>Cuida da saúde do banco: cópias de segurança, permissões, velocidade</td>
+<td>A coordenação, junto com a Dona Íntegra</td>
+</tr>
+</tbody>
+</table>
+<p>O administrador do banco tem até um apelido internacional: <strong>DBA</strong>, as iniciais de <em>database administrator</em> (“administrador de banco de dados”, em inglês).</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Então eu sou o usuário final? Gostei. Parece nome de chefe.</p>
+</div>
+</div>
+<h2 id="onde-o-banco-mora">7.2 Onde o banco mora</h2>
+<p>Um banco de dados pode morar em lugares bem diferentes:</p>
+<p><strong>Dentro do próprio aparelho.</strong> Alguns SGBDs são tão pequenos que vivem dentro de outros programas, no seu celular, na televisão, no carro. É o caso do <strong>SQLite</strong>, que, segundo os próprios criadores, está em todo celular Android e na maioria das televisões. Ele não precisa de um computador separado: lê e escreve direto num arquivo.</p>
+<p><strong>Num computador central (servidor).</strong> Quando muita gente precisa usar o mesmo banco ao mesmo tempo, ele fica num computador potente, o <strong>servidor</strong>, e os aplicativos mandam os pedidos para lá. Pense num restaurante: os clientes (os aplicativos) fazem os pedidos ao garçom, que leva tudo para <strong>uma cozinha só</strong> (o servidor). Ninguém cozinha na própria mesa. Esse arranjo se chama <strong>cliente-servidor</strong>.</p>
+<p><strong>Na nuvem.</strong> “Nuvem” é só um apelido para servidores de grandes empresas, alugados pela internet. Em vez de ter a própria cozinha, o restaurante aluga a cozinha de outra pessoa.</p>
+<h2 id="bancos-que-não-usam-tabelas">7.3 Bancos que não usam tabelas</h2>
+<p>Tudo o que vimos até aqui usa <strong>tabelas</strong>, a ideia de Codd. Esse é o tipo mais usado para os dados de empresas. Mas existem outros tipos de banco, criados para necessidades especiais. Eles são chamados, em conjunto, de <strong>NoSQL</strong>. Os mais conhecidos são quatro:</p>
+<p><strong>Banco de documentos.</strong> Em vez de espalhar os dados por várias tabelas, guarda <strong>tudo de uma coisa junto, numa ficha só</strong>, como uma pasta com todos os papéis de um cliente dentro. Muito usado em blogs, lojas virtuais e sites.</p>
+<p><strong>Banco chave-valor.</strong> É o mais simples de todos: funciona como o <strong>guarda-volumes</strong> do supermercado. Você entrega o número da ficha (a chave) e recebe de volta o que guardou (o valor). Rápido e sem complicação.</p>
+<p><strong>Banco de grafos.</strong> Guarda as coisas e as <strong>ligações</strong> entre elas, como uma teia. É ótimo para redes sociais (“quem é amigo de quem”) e para sistemas de recomendação (“quem comprou isto também comprou aquilo”).</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Um banco feito só de ligações? É o paraíso dos casamenteiros!</p>
+</div>
+</div>
+<p><strong>Banco de colunas largas.</strong> Parece uma tabela, mas cada linha pode ter colunas diferentes da outra. É usado para quantidades gigantescas de dados.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Nenhum tipo de banco é “melhor” que os outros. Cada um foi feito para um tipo de trabalho, como as ferramentas de uma caixa: martelo para prego, chave de fenda para parafuso.</p>
+<p>Esta apostila ensina o <strong>banco de tabelas (relacional)</strong> porque ele é o mais usado e porque, quem entende de tabelas, aprende os outros com muito mais facilidade.</p>
+</div>
+<h2 id="uma-caixinha-de-curiosidades">7.4 Uma caixinha de curiosidades</h2>
+<ul>
+<li><strong>SQLite está em toda parte.</strong> Os criadores do SQLite estimam que ele é o banco de dados mais usado do mundo, mais do que todos os outros juntos, justamente porque mora dentro de bilhões de aparelhos.</li>
+<li><strong>A língua tem dois apelidos.</strong> SQL pode ser lida letra por letra (“ésse-quê-éle”) ou como “síquel”, porque, quando foi criada na IBM, se chamava SEQUEL.</li>
+<li><strong>Os balõezinhos venceram.</strong> O modelo de tabelas de Codd foi proposto em 1970 e, mais de cinquenta anos depois, continua sendo o mais usado para os dados de empresas.</li>
+</ul>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Mais de cinquenta anos! Mais velho que eu! (Bom, eu sou um dado. Tenho a idade da última vez que alguém me jogou.)</p>
+</div>
+</div>
+<h2 id="pegadinhas">7.5 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: “NoSQL é a versão nova e melhor”</strong></p>
+<p>Não é “novo que substitui o velho”. Os bancos NoSQL resolvem problemas específicos, e os bancos de tabelas continuam sendo a escolha principal para dados com regras e ligações bem definidas, como os da biblioteca. Muitas empresas usam os dois tipos ao mesmo tempo, cada um no seu trabalho.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: “Nuvem é um lugar no céu”</strong></p>
+<p>A nuvem é feita de computadores bem reais, em prédios bem reais, de empresas bem reais. “Nuvem” é só o apelido de “computador de outra pessoa, que você usa pela internet”.</p>
+</div>
+<h2 id="exercícios">7.6 Exercícios</h2>
+<h3 id="exercício-1-quem-é-quem">Exercício 1 (quem é quem)</h3>
+<p>Ligue cada pessoa ao papel dela:</p>
+<ul>
+<li><ol type="a">
+<li>A Rita, que todo dia confere se a cópia de segurança do banco foi feita.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>O Seu Jorge, que só usa o aplicativo para marcar consulta.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>A Bia, que conversou com a equipe do posto de saúde e desenhou o croqui do banco.</li>
+</ol></li>
+<li><ol start="4" type="a">
+<li>O Caio, que criou o aplicativo de marcar consulta.</li>
+</ol></li>
+</ul>
+<p>Papéis: usuário final, projetista, programador, administrador (DBA).</p>
+<h3 id="exercício-2-qual-banco">Exercício 2 (qual banco?)</h3>
+<p>Que tipo de banco combina mais com cada caso?</p>
+<ul>
+<li><ol type="a">
+<li>Uma rede social que quer sugerir “pessoas que você talvez conheça”.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>O cadastro de leitores, livros e empréstimos de uma biblioteca, com regras bem definidas.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Um site que só precisa lembrar, pelo número do visitante, quais produtos ele colocou no carrinho.</li>
+</ol></li>
+</ul>
+<h3 id="exercício-3-onde-mora">Exercício 3 (onde mora?)</h3>
+<p>O aplicativo de anotações do seu celular funciona mesmo sem internet. Onde, provavelmente, mora o banco de dados dele: dentro do aparelho ou num servidor?</p>
+<h2 id="gabarito-comentado">7.7 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> a) Rita: administradora (DBA). b) Seu Jorge: usuário final. c) Bia: projetista. d) Caio: programador.</p>
+<p><strong>Exercício 2:</strong> a) Banco de grafos: o forte dele é a teia de ligações entre pessoas. b) Banco de tabelas (relacional): dados com regras e ligações bem definidas. c) Banco chave-valor: uma chave (o número do visitante) e um valor (o carrinho). Se você pensou num banco de documentos para o carrinho, também faz sentido: o importante é perceber que não é um caso que exige muitas tabelas ligadas.</p>
+<p><strong>Exercício 3:</strong> dentro do aparelho. Se funciona sem internet, os dados precisam estar guardados no próprio celular, muito provavelmente num banco pequeno como o SQLite.</p>
+</details>
+<h2 id="o-que-você-aprendeu-na-parte-1">O que você aprendeu na Parte 1</h2>
+<p>Chegamos ao fim da primeira parte! Veja o caminho que você fez:</p>
+<ol type="1">
+<li><strong>Dado</strong> é o registro solto; com contexto, vira <strong>informação</strong>. (capítulo 1)</li>
+<li>A <strong>tabela</strong> organiza os dados em linhas, colunas e células; a <strong>planilha</strong> é a tabela no computador. (capítulo 2)</li>
+<li>Com muitos dados e muitas pessoas, a planilha sofre com <strong>redundância</strong> e <strong>inconsistência</strong>. A saída é guardar <strong>cada dado num lugar só</strong>. (capítulo 3)</li>
+<li>O <strong>SGBD</strong> é a bibliotecária que cuida do banco de dados, confere as regras e protege tudo. (capítulo 4)</li>
+<li>Construir um banco tem três etapas: <strong>croqui (conceitual), planta (lógico) e obra (físico)</strong>. (capítulo 5)</li>
+<li>A ideia das tabelas veio de <strong>Codd</strong> e dos <strong>conjuntos</strong> da matemática: domínio, tupla, relação. (capítulo 6)</li>
+<li>Existem várias pessoas, lugares e tipos de banco em volta dessa história. (este capítulo)</li>
+</ol>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Primeira parte concluída. Ninguém mexeu na estante. Estou orgulhosa.</p>
+</div>
+</div>
+<h2 id="na-próxima-parte">Na próxima parte</h2>
+<p>Na <strong>Parte 2: Desenhar antes de construir</strong>, o lápis é do Losângelo. Você vai aprender a fazer o <strong>croqui</strong> de um banco de dados, passo a passo: descobrir as “coisas” que precisam ser guardadas (as <strong>entidades</strong>), as características delas (os <strong>atributos</strong>) e as ligações entre elas (os <strong>relacionamentos</strong>).</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Finalmente, minha parte! Tragam papel, lápis e o coração aberto.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 1 apresenta as pessoas que trabalham com bancos de dados (administradores, projetistas, usuários finais e desenvolvedores) e o capítulo 2 explica a arquitetura cliente-servidor.</li>
+<li><strong>SQLITE.</strong> <em>About SQLite</em> e <em>Most widely deployed and used database engine</em>. Páginas oficiais (em inglês) que explicam que o SQLite não tem um servidor separado, lê e escreve direto em arquivos comuns e está presente em bilhões de aparelhos. <a href="https://sqlite.org/about.html">Sobre o SQLite</a> · <a href="https://sqlite.org/mostdeployed.html">Onde ele está</a>.</li>
+<li><strong>GOOGLE CLOUD.</strong> <em>O que é um banco de dados NoSQL?</em> Página em português que apresenta os tipos de banco NoSQL: documentos, chave-valor, colunas largas e grafos. <a href="https://cloud.google.com/discover/what-is-nosql?hl=pt-BR">Abrir a página</a>.</li>
+<li><strong>MICROSOFT AZURE.</strong> <em>O que é um banco de dados NoSQL?</em> Página em português com exemplos de uso, como os bancos de grafos em redes sociais e sistemas de recomendação. <a href="https://azure.microsoft.com/pt-br/overview/nosql-database/">Abrir a página</a>.</li>
+<li><strong>CHAMBERLIN, Don.</strong> 50 years of queries. <em>Communications of the ACM</em>. Artigo (em inglês) que lembra que o modelo relacional, proposto em 1970, é o formato mais usado para os dados de empresas. <a href="https://cacm.acm.org/research/50-years-of-queries">Ler o artigo</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-6.html">← Codd e os balõezinhos</a><span class="embreve">Próximo: Parte 2: Entidades e atributos</span></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

@@ -278,3 +278,14 @@ details.gabarito summary {
 
 /* Destaque amarelo em células */
 .destaque { background: #ffe066; padding: 0.1em 0.35em; border-radius: 4px; font-weight: 700; }
+
+/* Código */
+pre {
+  background: #2b2420;
+  color: #fbe3d6;
+  padding: 0.9em 1.1em;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+main p img, main figure img { margin: 0 auto; }
