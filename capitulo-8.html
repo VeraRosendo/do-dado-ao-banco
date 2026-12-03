@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entidades e atributos · Do Dado ao Banco</title>
+<meta name="description" content="Parte 2 · Desenhar antes de construir, Capítulo 8: Entidades e atributos. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Entidades e atributos · Do Dado ao Banco">
+<meta property="og:description" content="Parte 2 · Desenhar antes de construir, Capítulo 8. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-8.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 2 · Desenhar antes de construir · Capítulo 8</span>
+<h1>Entidades e atributos</h1>
+<p>Na Parte 1, você descobriu <strong>por que</strong> a biblioteca precisa de um banco de dados. Agora começa a parte boa: <strong>desenhar</strong> esse banco. Ainda sem computador, sem tabela, sem nada para instalar. Só papel, lápis e um pouco de atenção.</p>
+<p>Lembra do capítulo 5? Antes de construir uma casa, alguém faz um <strong>croqui</strong>: um rascunho que mostra quais cômodos existem e como eles se ligam. Esta Parte 2 inteira é sobre fazer o croqui do banco de dados. E quem vai conduzir a aula é alguém que esperou muito por este momento.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Senhoras e senhores, chegou a minha hora! Durante sete capítulos eu fiquei quietinho no canto. Agora o palco é meu. Eu sou o Losângelo, e o meu trabalho é <strong>juntar as coisas que combinam</strong>.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ele ensaiou essa entrada a semana inteira. No espelho.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>3 palavras novas</strong>: entidade, atributo e dicionário de dados. Também vai reencontrar uma palavra do capítulo 5: <strong>ocorrência</strong> (a ficha preenchida). Todas serão explicadas com calma, uma de cada vez.</p>
+</div>
+<h2 id="o-desenho-tem-nome-mer">8.1 O desenho tem nome: MER</h2>
+<p>O croqui do banco de dados tem um nome técnico: <strong>MER</strong>, as iniciais de <strong>Modelo Entidade-Relacionamento</strong>. Ele foi criado por um pesquisador chamado <strong>Peter Chen</strong> e publicado em 1976, numa revista científica de computação. Quase cinquenta anos depois, continua sendo o jeito mais usado de desenhar um banco antes de construí-lo.</p>
+<p>Quando o MER vira figura, com retângulos e losangos, ela também ganha um nome: <strong>DER</strong>, de <strong>Diagrama Entidade-Relacionamento</strong>. Na prática, muita gente usa as duas siglas como se fossem a mesma coisa. Sem problema: o <strong>modelo</strong> é a ideia, o <strong>diagrama</strong> é o desenho da ideia.</p>
+<p>O MER tem só <strong>quatro peças</strong>. Aprenda estas quatro e você consegue ler qualquer croqui de banco de dados:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Peça</strong></th>
+<th><strong>O que é</strong></th>
+<th><strong>Como se desenha</strong></th>
+<th><strong>Na Vira-Página</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entidade</td>
+<td>Uma coisa que a biblioteca precisa lembrar, com várias ocorrências</td>
+<td>Retângulo</td>
+<td>Leitor, Livro, Editora</td>
+</tr>
+<tr class="even">
+<td>Atributo</td>
+<td>Uma informação que descreve a coisa</td>
+<td>Bolinha presa por um traço</td>
+<td>nome, telefone, título</td>
+</tr>
+<tr class="odd">
+<td>Relacionamento</td>
+<td>Uma ligação entre duas coisas</td>
+<td>Losango</td>
+<td>Leitor <em>pega emprestado</em> Livro</td>
+</tr>
+<tr class="even">
+<td>Cardinalidade</td>
+<td>Quantos de um lado combinam com quantos do outro</td>
+<td>Números entre parênteses nas linhas</td>
+<td>Uma editora publica muitos livros</td>
+</tr>
+</tbody>
+</table>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Repare na terceira linha. O losango sou eu! Eu sou, literalmente, a peça que une os casais.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Uma peça de quatro. Vinte e cinco por cento do desenho. Calma.</p>
+</div>
+</div>
+<p>Neste capítulo, ficamos com as duas primeiras peças: <strong>entidade</strong> e <strong>atributo</strong>. O relacionamento é o capítulo 9. A cardinalidade, o capítulo 10.</p>
+<h3 id="a-ferramenta-que-vamos-usar">A ferramenta que vamos usar</h3>
+<p>Você pode desenhar o MER no papel, e no começo é até melhor. Mas, para deixar bonito e guardar, existe uma ferramenta gratuita feita no Brasil: o <strong>brModelo</strong>. Ele foi criado pelo Grupo de Banco de Dados da <strong>Universidade Federal de Santa Catarina (UFSC)</strong>, a partir de 2005, justamente para ajudar no ensino de modelagem. A versão atual, o <strong>brModeloWeb</strong>, funciona direto no navegador, sem instalar nada: <a href="https://www.brmodeloweb.com">www.brmodeloweb.com</a>.</p>
+<p>Os desenhos desta apostila seguem o <strong>mesmo estilo do brModelo</strong>: retângulo para entidade, losango para relacionamento, bolinha para atributo. Assim, o que você vê aqui é o que vai ver lá.</p>
+<h2 id="entidade-as-coisas-que-a-biblioteca-precisa-lembrar">8.2 Entidade: as coisas que a biblioteca precisa lembrar</h2>
+<p>Comece pelo dia a dia. Imagine que a Dona Íntegra pediu à coordenação uma lista das <strong>coisas</strong> que a Vira-Página precisa lembrar. A resposta veio assim:</p>
+<blockquote>
+<p>“Precisamos lembrar quem são os <strong>leitores</strong>, quais <strong>livros</strong> temos e de quais <strong>editoras</strong> eles vieram.”</p>
+</blockquote>
+<p>Leitores, livros, editoras. Cada uma dessas coisas tem três características em comum:</p>
+<ol type="1">
+<li><strong>Existe mais de uma.</strong> Não é um leitor só: são dezenas. Não é um livro só: são centenas.</li>
+<li><strong>Cada uma tem as suas informações.</strong> Cada leitor tem o seu nome, o seu telefone. Cada livro tem o seu título.</li>
+<li><strong>Dá para fazer uma pilha de fichas.</strong> Uma ficha para cada leitor, uma ficha para cada livro, uma ficha para cada editora.</li>
+</ol>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: entidade</strong></p>
+<p><strong>Entidade</strong> é uma <strong>coisa</strong> sobre a qual queremos guardar informações, e que tem <strong>várias ocorrências</strong>. No croqui, ela é desenhada como um <strong>retângulo</strong> com o nome dentro.</p>
+<p>Na Vira-Página: <strong>Leitor</strong>, <strong>Livro</strong> e <strong>Editora</strong> são entidades.</p>
+<p>Truque para reconhecer: se dá para fazer <strong>uma pilha de fichas</strong> daquela coisa, uma ficha para cada uma, ela provavelmente é uma entidade.</p>
+</div>
+<p>A entidade pode ser uma coisa que se pega com a mão (um livro, uma pessoa) ou uma coisa que não se pega, mas existe (um curso, um empréstimo, um departamento). O que importa é que a biblioteca precise <strong>lembrar</strong> dela.</p>
+<h3 id="a-ficha-e-a-pilha-de-fichas">A ficha e a pilha de fichas</h3>
+<p>Agora a palavra que volta do capítulo 5. Quando você pensa em <strong>Leitor</strong>, está pensando no <strong>tipo</strong> de coisa: a pilha inteira. Quando você pensa na <strong>Ana</strong>, que mora na Vila Nova e tem a carteirinha número 1, está pensando numa <strong>ficha</strong> dessa pilha.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra que volta: ocorrência</strong></p>
+<p><strong>Ocorrência</strong> é <strong>uma ficha preenchida</strong> da pilha. A entidade é Leitor; a Ana é uma ocorrência de Leitor; o Pedro é outra.</p>
+<p>Alguns livros chamam a ocorrência de <strong>instância</strong>, a mesma palavra que você viu no capítulo 5. É a mesma ideia: a entidade é o formulário em branco, a ocorrência é cada ficha preenchida.</p>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Então eu sou uma ocorrência de Dado? Achei que eu era único.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Você é único. É o único que sai rolando pela biblioteca. Isso não te tira da pilha.</p>
+</div>
+</div>
+<h3 id="como-dar-nome-a-uma-entidade">Como dar nome a uma entidade</h3>
+<p>Três costumes ajudam muito, e o brModelo segue todos:</p>
+<ul>
+<li><strong>No singular.</strong> Escreve-se <strong>Leitor</strong>, e não “Leitores”. O retângulo representa o tipo, e cada ficha é <strong>um</strong> leitor.</li>
+<li><strong>Com um substantivo.</strong> Entidade é coisa, então o nome é de coisa: Livro, Editora, Sala. Verbo (“emprestar”, “publicar”) é sinal de que aquilo é uma ligação, assunto do capítulo 9.</li>
+<li><strong>Com a primeira letra maiúscula.</strong> É só um costume, para o olho achar as entidades mais depressa no texto.</li>
+</ul>
+<h2 id="atributo-o-que-se-anota-em-cada-ficha">8.3 Atributo: o que se anota em cada ficha</h2>
+<p>Pegue a ficha de um leitor. O que está escrito nela? Nome, telefone, bairro, número da carteirinha. Cada um desses campos é uma <strong>informação que descreve</strong> o leitor.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: atributo</strong></p>
+<p><strong>Atributo</strong> é <strong>uma informação que descreve</strong> uma entidade. É cada <strong>campo</strong> da ficha.</p>
+<p>Na Vira-Página: <strong>nome</strong> e <strong>telefone</strong> são atributos de Leitor; <strong>título</strong> e <strong>ano</strong> são atributos de Livro.</p>
+<p>No croqui do brModelo, o atributo é desenhado como uma <strong>bolinha presa à entidade por um traço</strong>, com o nome do lado. Parece um pirulito.</p>
+</div>
+<p>Veja as três entidades da Vira-Página com alguns atributos:</p>
+<figure>
+<img src="imagens/p2-entidades-atributos.png" style="width:95.0%" alt="Três retângulos (Leitor, Livro e Editora), cada um com bolinhas presas por traços: Leitor tem carteirinha, nome e telefone; Livro tem código, título e ano; Editora tem CNPJ, nome e cidade" />
+<figcaption aria-hidden="true">Três retângulos (Leitor, Livro e Editora), cada um com bolinhas presas por traços: Leitor tem carteirinha, nome e telefone; Livro tem código, título e ano; Editora tem CNPJ, nome e cidade</figcaption>
+</figure>
+<p>Repare em duas coisas no desenho:</p>
+<ul>
+<li>Uma bolinha de cada entidade é <strong>pintada de preto</strong>. Ela é especial: é o atributo que <strong>diferencia uma ficha de todas as outras</strong>, como o número da carteirinha. Ela tem nome próprio, <strong>chave</strong>, e ganha um capítulo inteiro mais adiante (o 11). Por enquanto, basta saber que a bolinha preta existe e por quê.</li>
+<li><strong>Ainda não há linha ligando Leitor a Livro.</strong> As entidades estão soltas, cada uma com as suas informações. A ligação entre elas é o assunto do próximo capítulo.</li>
+</ul>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Três solteiros num salão de baile, cada um com seus pirulitos. Ninguém conversa com ninguém. Por enquanto!</p>
+</div>
+</div>
+<h3 id="o-atributo-é-a-etiqueta-não-o-conteúdo">O atributo é a etiqueta, não o conteúdo</h3>
+<p>Volte ao capítulo 1: um dado sozinho, como “Vila Nova”, não diz nada; ele precisa de uma <strong>etiqueta</strong> (“Bairro”) para virar informação. No croqui, o <strong>atributo é a etiqueta</strong>. No desenho escreve-se <strong>bairro</strong>, e não “Vila Nova”. O “Vila Nova” é o que vai ser escrito na ficha da Ana, lá na obra, quando o banco existir.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>No croqui (atributo)</strong></th>
+<th><strong>Na ficha da Ana (valor)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>carteirinha</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>nome</td>
+<td>Ana Souza</td>
+</tr>
+<tr class="odd">
+<td>telefone</td>
+<td>(27) 99999-0001</td>
+</tr>
+<tr class="even">
+<td>bairro</td>
+<td>Vila Nova</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p><strong>Entidade</strong> é a pilha de fichas. <strong>Ocorrência</strong> é uma ficha. <strong>Atributo</strong> é um campo da ficha. <strong>Valor</strong> é o que está escrito no campo.</p>
+<p>Leitor (entidade) → a ficha da Ana (ocorrência) → o campo bairro (atributo) → “Vila Nova” (valor).</p>
+</div>
+<h2 id="como-encontrar-entidades-e-atributos-num-texto">8.4 Como encontrar entidades e atributos num texto</h2>
+<p>No trabalho de verdade, ninguém entrega a lista pronta. O que chega é uma <strong>conversa</strong> (lembra do capítulo 5?) ou um texto contando como as coisas funcionam. O seu trabalho é garimpar esse texto. Existe um método simples, em três passos.</p>
+<p><strong>Passo 1: grife os substantivos.</strong> Entidades e atributos quase sempre são <strong>substantivos</strong> (palavras que dão nome às coisas). Grife todos.</p>
+<p><strong>Passo 2: pergunte “tem informações próprias?”.</strong> Para cada substantivo grifado, pergunte: a biblioteca precisa guardar <strong>várias informações sobre isso</strong>, e existem <strong>vários</strong> desses? Se sim, é candidato a <strong>entidade</strong>. Se for só <strong>uma informação sobre outra coisa</strong>, é candidato a <strong>atributo</strong>.</p>
+<p><strong>Passo 3: use a frase do “de”.</strong> Para confirmar que um atributo pertence a uma entidade, monte a frase “o ___ <strong>do(a)</strong> ___“. Se ela fizer sentido, achou o dono.”O telefone <strong>do</strong> leitor”: faz sentido, então telefone é atributo de Leitor. “O telefone <strong>do</strong> livro”: não faz sentido, então telefone não mora em Livro.</p>
+<p>Veja o método funcionando neste texto:</p>
+<div class="caixa caderno">
+<p><strong>📒 No caderno da biblioteca</strong></p>
+<p>A Vira-Página quer guardar o <strong>nome</strong> e o <strong>telefone</strong> de cada <strong>leitor</strong>. Cada <strong>livro</strong> tem um <strong>título</strong> e um <strong>ano</strong> de publicação. Os livros vêm de <strong>editoras</strong>, e a biblioteca quer saber o <strong>nome</strong> e a <strong>cidade</strong> de cada <strong>editora</strong>.</p>
+</div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Substantivo</strong></th>
+<th><strong>Tem informações próprias? Existem vários?</strong></th>
+<th><strong>Conclusão</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>leitor</td>
+<td>Sim: nome e telefone. Sim, muitos leitores.</td>
+<td>Entidade <strong>Leitor</strong></td>
+</tr>
+<tr class="even">
+<td>nome (do leitor)</td>
+<td>Não: é uma informação <strong>sobre</strong> o leitor</td>
+<td>Atributo de Leitor</td>
+</tr>
+<tr class="odd">
+<td>telefone</td>
+<td>Não: “o telefone <strong>do</strong> leitor”</td>
+<td>Atributo de Leitor</td>
+</tr>
+<tr class="even">
+<td>livro</td>
+<td>Sim: título e ano. Sim, muitos livros.</td>
+<td>Entidade <strong>Livro</strong></td>
+</tr>
+<tr class="odd">
+<td>título, ano</td>
+<td>Não: “o título <strong>do</strong> livro”</td>
+<td>Atributos de Livro</td>
+</tr>
+<tr class="even">
+<td>editora</td>
+<td>Sim: nome e cidade. Sim, várias editoras.</td>
+<td>Entidade <strong>Editora</strong></td>
+</tr>
+<tr class="odd">
+<td>nome (da editora), cidade</td>
+<td>Não: “a cidade <strong>da</strong> editora”</td>
+<td>Atributos de Editora</td>
+</tr>
+<tr class="even">
+<td>biblioteca</td>
+<td>Existe uma só: a própria Vira-Página</td>
+<td><strong>Nem uma coisa nem outra</strong> (é o dono do banco inteiro)</td>
+</tr>
+</tbody>
+</table>
+<p>Repare na última linha. A palavra “biblioteca” aparece no texto, mas <strong>não vira entidade</strong>: só existe uma Vira-Página, e o banco inteiro é dela. Não faz sentido uma pilha de fichas com uma ficha só.</p>
+<h3 id="o-caso-da-editora-entidade-ou-atributo">O caso da editora: entidade ou atributo?</h3>
+<p>Às vezes, a mesma palavra pode ser entidade num banco e atributo em outro. Tudo depende do que se quer <strong>guardar</strong>.</p>
+<ul>
+<li>Se a Vira-Página quiser saber <strong>só o nome</strong> da editora, “editora” pode ser um simples <strong>atributo de Livro</strong>, como o título: “a editora <strong>do</strong> livro é a Moderna”.</li>
+<li>Se ela quiser guardar <strong>várias informações da editora</strong> (nome, cidade, telefone, site), então Editora vira <strong>entidade</strong>, com os seus próprios atributos.</li>
+</ul>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: o teste da gaveta</strong></p>
+<p>Se uma palavra tem <strong>gaveta própria</strong>, com várias informações dentro, ela é <strong>entidade</strong>. Se ela cabe inteira <strong>num campo</strong> da ficha de outra coisa, ela é <strong>atributo</strong>.</p>
+<p>E tem mais um sinal forte: se a coisa precisa se <strong>ligar a outras</strong> (a editora publica livros, a editora tem representante), ela pede para ser entidade. Esse critério é ensinado, por exemplo, nas aulas de projeto de banco de dados da Universidade Federal de Pernambuco (veja em Para saber mais).</p>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Então a mesma palavra pode ser duas coisas? Igual a mim, que posso ser 3, 4 ou 41?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Não. Você é um dado com problema de identidade. A editora depende do que a biblioteca quer guardar. São situações diferentes.</p>
+</div>
+</div>
+<h2 id="o-dicionário-de-dados">8.5 O dicionário de dados</h2>
+<p>O desenho mostra <strong>o que existe</strong>. Mas um desenho sozinho deixa dúvidas: “ano” é o ano em que o livro foi publicado ou o ano em que chegou à biblioteca? “Código” é o código de barras ou o número escrito na lombada? Para não depender da memória de ninguém, o croqui vem acompanhado de uma tabela de explicações.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: dicionário de dados</strong></p>
+<p><strong>Dicionário de dados</strong> é uma tabela que <strong>explica cada atributo</strong> do desenho: o que ele significa e um exemplo de valor. É a <strong>legenda</strong> do croqui.</p>
+<p>Ele é tão importante quanto o desenho. Um desenho sem dicionário é um mapa sem legenda: bonito, mas cheio de dúvidas.</p>
+</div>
+<p>Nesta Parte 2, o dicionário terá <strong>quatro colunas</strong>. Mais adiante, na Parte 3, ele vai ganhar outras (o tipo de dado e as regras).</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leitor</td>
+<td>carteirinha</td>
+<td>Número único da carteirinha do leitor</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>nome</td>
+<td>Nome completo do leitor</td>
+<td>Ana Souza</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>telefone</td>
+<td>Telefone para avisar sobre devoluções</td>
+<td>(27) 99999-0001</td>
+</tr>
+<tr class="even">
+<td>Livro</td>
+<td>código</td>
+<td>Número escrito na etiqueta da lombada</td>
+<td>1024</td>
+</tr>
+<tr class="odd">
+<td>Livro</td>
+<td>título</td>
+<td>Título como aparece na capa</td>
+<td>Dom Casmurro</td>
+</tr>
+<tr class="even">
+<td>Livro</td>
+<td>ano</td>
+<td>Ano de publicação da edição que a biblioteca tem</td>
+<td>2019</td>
+</tr>
+<tr class="odd">
+<td>Editora</td>
+<td>CNPJ</td>
+<td>Número de registro da editora na Receita Federal</td>
+<td>00.000.000/0001-00</td>
+</tr>
+<tr class="even">
+<td>Editora</td>
+<td>nome</td>
+<td>Nome da editora</td>
+<td>Editora Exemplo</td>
+</tr>
+<tr class="odd">
+<td>Editora</td>
+<td>cidade</td>
+<td>Cidade onde fica a sede da editora</td>
+<td>São Paulo</td>
+</tr>
+</tbody>
+</table>
+<p>Repare na linha do <strong>ano</strong>: a coluna “O que significa” tirou a dúvida. É o ano <strong>de publicação</strong>, e não o de chegada. Sem o dicionário, cada voluntário da biblioteca poderia preencher de um jeito, e você já sabe, desde o capítulo 3, aonde isso leva: <strong>inconsistência</strong>.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Dicionário de dados é a minha leitura de cabeceira. Nada me tranquiliza mais do que um campo bem explicado.</p>
+</div>
+</div>
+<div class="caixa suavez">
+<p><strong>✏️ Sua vez</strong></p>
+<p>Pense na sua própria geladeira. Escolha uma coisa que você poderia controlar com um banco de dados (por exemplo, <strong>Alimento</strong>). Escreva três atributos dela e preencha uma linha do dicionário de dados para cada um.</p>
+</div>
+<h2 id="pegadinhas">8.6 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: “Ana é uma entidade”</strong></p>
+<p>Não é. <strong>Leitor</strong> é a entidade; a <strong>Ana</strong> é uma <strong>ocorrência</strong> (uma ficha). Se você desenhar um retângulo chamado “Ana”, vai precisar de outro chamado “Pedro”, outro “Carla”… e o croqui vira uma lista telefônica. No desenho só entram <strong>tipos</strong> de coisas, nunca pessoas ou objetos específicos.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: escrever o valor no lugar do atributo</strong></p>
+<p>No croqui, escreve-se <strong>bairro</strong>, e não “Vila Nova”. Escreve-se <strong>título</strong>, e não “Dom Casmurro”. O atributo é a etiqueta do campo; o valor é o que alguém vai escrever no campo depois. Os valores só aparecem no dicionário, na coluna <strong>Exemplo</strong>.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: todo substantivo vira entidade</strong></p>
+<p>Não vira. “Biblioteca”, no texto da Vira-Página, é a dona do banco inteiro: existe uma só. “Nome”, “título” e “cidade” são substantivos, mas são informações <strong>sobre</strong> outras coisas: atributos. Grifar os substantivos é só o <strong>primeiro</strong> passo; os passos 2 e 3 é que decidem.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: nome de entidade no plural</strong></p>
+<p>“Leitores”, “Livros”, “Editoras”: evite. A entidade representa o <strong>tipo</strong>, e cada ficha é <strong>um</strong> leitor. No singular, a leitura do desenho fica natural: “<strong>um</strong> Leitor pega emprestado <strong>um</strong> Livro”.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 5: atributo solto no desenho</strong></p>
+<p>Toda bolinha precisa estar <strong>presa a alguém</strong> por um traço. Um atributo sozinho, sem dono, é como um campo de formulário caído no chão: ninguém sabe de que ficha ele é. Use a frase do “de” para achar o dono.</p>
+</div>
+<h2 id="exercícios">8.7 Exercícios</h2>
+<p>Os exercícios vão do mais guiado ao mais livre. No primeiro, você só acompanha a resolução. No segundo, completa o que falta. Do terceiro em diante, faz sozinho. Tente <strong>antes</strong> de abrir o gabarito: errar aqui é barato e ensina muito.</p>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<blockquote>
+<p>“A Padaria Pão Quentinho quer guardar o <strong>nome</strong> e o <strong>preço</strong> de cada <strong>pão</strong> que vende, e o <strong>nome</strong> e o <strong>telefone</strong> de cada <strong>cliente</strong> que faz encomenda.”</p>
+</blockquote>
+<p><strong>Passo 1 (grifar):</strong> padaria, nome, preço, pão, nome, telefone, cliente, encomenda.</p>
+<p><strong>Passo 2 (tem informações próprias?):</strong> pão tem nome e preço, e são vários pães: <strong>entidade Pão</strong>. Cliente tem nome e telefone, e são vários: <strong>entidade Cliente</strong>. “Padaria” existe uma só: não vira entidade. “Encomenda” é uma <strong>ação</strong> que liga cliente e pão: fica para o capítulo 9.</p>
+<p><strong>Passo 3 (frase do “de”):</strong> “o preço <strong>do</strong> pão”, “o telefone <strong>do</strong> cliente”.</p>
+<p><strong>Dicionário de dados:</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pão</td>
+<td>nome</td>
+<td>Nome do pão no cardápio</td>
+<td>Pão de queijo</td>
+</tr>
+<tr class="even">
+<td>Pão</td>
+<td>preço</td>
+<td>Preço de uma unidade, em reais</td>
+<td>2,50</td>
+</tr>
+<tr class="odd">
+<td>Cliente</td>
+<td>nome</td>
+<td>Nome de quem encomenda</td>
+<td>Bruno Lima</td>
+</tr>
+<tr class="even">
+<td>Cliente</td>
+<td>telefone</td>
+<td>Telefone para avisar que a encomenda está pronta</td>
+<td>(27) 98888-0002</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<blockquote>
+<p>“Uma escola de música quer guardar o <strong>nome</strong> e a <strong>data de nascimento</strong> de cada <strong>aluno</strong>, e o <strong>nome</strong> e o <strong>tipo</strong> de cada <strong>instrumento</strong> (corda, sopro ou percussão). Cada aluno estuda um instrumento.”</p>
+</blockquote>
+<p>Os dois primeiros passos já estão feitos: as entidades são <strong>Aluno</strong> e <strong>Instrumento</strong>. Complete o dicionário de dados:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aluno</td>
+<td>nome</td>
+<td>Nome completo do aluno</td>
+<td>Carla Dias</td>
+</tr>
+<tr class="even">
+<td>Aluno</td>
+<td>________</td>
+<td>________</td>
+<td>________</td>
+</tr>
+<tr class="odd">
+<td>Instrumento</td>
+<td>________</td>
+<td>Nome do instrumento</td>
+<td>________</td>
+</tr>
+<tr class="even">
+<td>Instrumento</td>
+<td>tipo</td>
+<td>________</td>
+<td>________</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-3-sozinho-duas-entidades-e-uma-ligação">Exercício 3 (sozinho: duas entidades e uma ligação)</h3>
+<blockquote>
+<p>“Um condomínio quer controlar as suas <strong>vagas</strong> de garagem. Cada vaga tem um <strong>número</strong> e fica num <strong>andar</strong> da garagem. Cada <strong>morador</strong> tem <strong>nome</strong>, <strong>apartamento</strong> e <strong>telefone</strong>. Cada morador aluga uma vaga.”</p>
+</blockquote>
+<ol type="a">
+<li><p>Quais são as entidades?</p></li>
+<li><p>Quais são os atributos de cada uma?</p></li>
+<li><p>Qual palavra do texto indica a <strong>ligação</strong> entre as entidades? (Você vai desenhar essa ligação no próximo capítulo. Por enquanto, só aponte a palavra.)</p></li>
+<li><p>Monte o dicionário de dados.</p></li>
+</ol>
+<h3 id="exercício-4-entidade-atributo-ou-nenhum-dos-dois">Exercício 4 (entidade, atributo ou nenhum dos dois?)</h3>
+<p>Para cada palavra destacada, diga se, no banco descrito, ela é <strong>entidade</strong>, <strong>atributo</strong> ou <strong>nenhum dos dois</strong>:</p>
+<blockquote>
+<p>“A <strong>Clínica Bem-Estar</strong> quer guardar o <strong>nome</strong> e o <strong>CRM</strong> de cada <strong>médico</strong>, e o <strong>nome</strong>, o <strong>CPF</strong> e o <strong>plano de saúde</strong> de cada <strong>paciente</strong>. Do plano de saúde, a clínica só precisa saber o nome.”</p>
+</blockquote>
+<h3 id="exercício-5-o-mesmo-substantivo-dois-bancos">Exercício 5 (o mesmo substantivo, dois bancos)</h3>
+<p>Na clínica do exercício 4, o plano de saúde era só um nome. Agora imagine que a clínica mudou de ideia e quer guardar, de cada plano, o <strong>nome</strong>, o <strong>telefone da central</strong> e a <strong>porcentagem de desconto</strong>. O que muda no seu croqui? Explique com o teste da gaveta.</p>
+<h3 id="exercício-6-caça-ao-erro">Exercício 6 (caça ao erro)</h3>
+<p>O Dado fez este croqui da Vira-Página e entregou todo orgulhoso. Encontre <strong>quatro</strong> erros:</p>
+<ul>
+<li>Um retângulo chamado <strong>Leitores</strong>.</li>
+<li>Um retângulo chamado <strong>Ana</strong>.</li>
+<li>Uma bolinha chamada <strong>Dom Casmurro</strong>, presa ao retângulo Livro.</li>
+<li>Uma bolinha chamada <strong>telefone</strong>, sem traço, sozinha no canto da folha.</li>
+</ul>
+<h2 id="gabarito-comentado">8.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que “encomenda” <strong>não</strong> virou entidade nem atributo: é uma ação que liga Cliente e Pão. Ações costumam virar <strong>relacionamentos</strong>, o assunto do capítulo 9.</p>
+<p><strong>Exercício 2:</strong> uma resposta possível:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aluno</td>
+<td>nome</td>
+<td>Nome completo do aluno</td>
+<td>Carla Dias</td>
+</tr>
+<tr class="even">
+<td>Aluno</td>
+<td>data de nascimento</td>
+<td>Dia, mês e ano em que o aluno nasceu</td>
+<td>15/03/2012</td>
+</tr>
+<tr class="odd">
+<td>Instrumento</td>
+<td>nome</td>
+<td>Nome do instrumento</td>
+<td>Violão</td>
+</tr>
+<tr class="even">
+<td>Instrumento</td>
+<td>tipo</td>
+<td>Família do instrumento: corda, sopro ou percussão</td>
+<td>corda</td>
+</tr>
+</tbody>
+</table>
+<p>Repare: a escola guarda a <strong>data de nascimento</strong>, e não a idade. Lembra do capítulo 1? A data não muda; a idade muda todo ano.</p>
+<p><strong>Exercício 3:</strong> a) <strong>Vaga</strong> e <strong>Morador</strong>. b) Vaga: número e andar. Morador: nome, apartamento e telefone. c) A palavra é <strong>aluga</strong>: “cada morador <strong>aluga</strong> uma vaga”. d) Uma resposta possível:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vaga</td>
+<td>número</td>
+<td>Número pintado no chão da vaga</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>Vaga</td>
+<td>andar</td>
+<td>Andar da garagem onde fica a vaga</td>
+<td>Subsolo 1</td>
+</tr>
+<tr class="odd">
+<td>Morador</td>
+<td>nome</td>
+<td>Nome completo do morador</td>
+<td>Bruno Lima</td>
+</tr>
+<tr class="even">
+<td>Morador</td>
+<td>apartamento</td>
+<td>Número do apartamento onde mora</td>
+<td>302</td>
+</tr>
+<tr class="odd">
+<td>Morador</td>
+<td>telefone</td>
+<td>Telefone para contato</td>
+<td>(27) 98888-0002</td>
+</tr>
+</tbody>
+</table>
+<p>Se você pensou em “garagem” como entidade, boa pergunta! Mas o texto não pede nenhuma informação <strong>sobre</strong> a garagem (ela é uma só, como a biblioteca). O andar é uma informação sobre a vaga.</p>
+<p><strong>Exercício 4:</strong> Clínica Bem-Estar: <strong>nenhum dos dois</strong> (é a dona do banco, existe uma só). Médico: <strong>entidade</strong>. Nome e CRM: <strong>atributos de Médico</strong>. Paciente: <strong>entidade</strong>. Nome, CPF e plano de saúde: <strong>atributos de Paciente</strong>. O plano de saúde é atributo porque o texto diz que a clínica só precisa do nome dele: cabe num campo da ficha do paciente.</p>
+<p><strong>Exercício 5:</strong> o plano de saúde agora tem <strong>gaveta própria</strong>, com três informações dentro (nome, telefone da central e porcentagem de desconto). Pelo teste da gaveta, ele <strong>vira entidade</strong>: <strong>Plano de Saúde</strong>, com esses três atributos. Na ficha do paciente, o atributo “plano de saúde” sai, e no lugar dele vai existir uma <strong>ligação</strong> entre Paciente e Plano de Saúde (como desenhar essa ligação é o capítulo 9). Se você respondeu isso, entendeu o ponto mais difícil do capítulo.</p>
+<p><strong>Exercício 6:</strong> 1) <strong>Leitores</strong> está no plural: o certo é <strong>Leitor</strong>. 2) <strong>Ana</strong> é uma ocorrência, não uma entidade: ela é uma ficha da pilha Leitor. 3) <strong>Dom Casmurro</strong> é um valor: o atributo é <strong>título</strong>. 4) A bolinha <strong>telefone</strong> está solta: precisa de um traço até o seu dono (Leitor). Se achou os quatro, a Dona Íntegra aprovaria.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>O croqui do banco se chama <strong>MER</strong> (Modelo Entidade-Relacionamento), criado por <strong>Peter Chen</strong> em 1976. O desenho dele é o <strong>DER</strong>.</li>
+<li>O MER tem <strong>quatro peças</strong>: entidade, atributo, relacionamento e cardinalidade.</li>
+<li><strong>Entidade</strong> é uma coisa sobre a qual se guardam informações, com várias ocorrências. Desenho: <strong>retângulo</strong>. Nome no <strong>singular</strong>.</li>
+<li><strong>Ocorrência</strong> é uma ficha da pilha: a Ana é uma ocorrência de Leitor.</li>
+<li><strong>Atributo</strong> é uma informação que descreve a entidade, um campo da ficha. Desenho no brModelo: <strong>bolinha presa por um traço</strong>.</li>
+<li>Para garimpar um texto: <strong>grife os substantivos</strong>, pergunte <strong>“tem informações próprias?”</strong> e confirme com a <strong>frase do “de”</strong>.</li>
+<li><strong>Teste da gaveta:</strong> se tem várias informações próprias, é entidade; se cabe num campo, é atributo.</li>
+<li>O <strong>dicionário de dados</strong> é a legenda do croqui: explica cada atributo, com um exemplo.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>As entidades estão no salão, cada uma com os seus pirulitos, mas ninguém se conhece. No <strong>Capítulo 9: Relacionamentos</strong>, o Losângelo finalmente entra em ação: você vai aprender a desenhar a <strong>ligação</strong> entre as entidades, a ler essa ligação nos dois sentidos e a descobrir, num texto, a palavra que denuncia um relacionamento.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Preparem os corações. E os losangos.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>As quatro peças do MER, os critérios para separar entidade de atributo e o estilo de desenho usado aqui vêm do artigo original de Chen, do livro mais adotado nas universidades brasileiras e de materiais abertos de universidades públicas.</p>
+<ul>
+<li><strong>CHEN, Peter Pin-Shan.</strong> The entity-relationship model: toward a unified view of data. <em>ACM Transactions on Database Systems</em>, v. 1, n. 1, p. 9-36, mar. 1976. É o artigo que criou o MER. <a href="https://www.csc.lsu.edu/~chen/pdf/erd-5-pages.pdf">Ler o artigo no site do autor</a> (em inglês).</li>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. (Série Livros Didáticos Informática UFRGS, v. 4). O capítulo 2 apresenta a abordagem entidade-relacionamento com a notação usada no brModelo.</li>
+<li><strong>MELLO, Ronaldo dos Santos; CÂNDIDO, Carlos Henrique; NETO, Milton Bittencourt S.</strong> brModelo: an initiative for aiding database design. <em>Journal of Information and Data Management</em>, v. 12, n. 2, 2021. Conta a história e os objetivos da ferramenta, feita pelo Grupo de Banco de Dados da UFSC. <a href="https://journals-sol.sbc.org.br/index.php/jidm/article/download/1983/1810/7461">Ler o artigo</a> (em inglês). A ferramenta: <a href="https://www.brmodeloweb.com">www.brmodeloweb.com</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO (Ufes), Departamento de Informática.</strong> <em>Banco de dados: modelagem conceitual</em>, slides de Vítor E. Silva Souza, adaptados do livro de Heuser. Usa justamente o exemplo de uma biblioteca, com livros, autores e usuários. <a href="https://www.inf.ufes.br/~vitorsouza/archive/2020/wp-content/uploads/academia-br-bdep-modelagem.pdf">Abrir os slides</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE PERNAMBUCO (UFPE), Centro de Informática.</strong> <em>Construção de diagramas ER</em>. Discute “atributo ou entidade?” com o critério: se a coisa se liga a outras, é entidade; senão, atributo. <a href="https://www.cin.ufpe.br/~if685/ConstrucaoDiagramaER.pdf">Abrir os slides</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-7.html">← Para os curiosos</a><a href="capitulo-9.html">Relacionamentos →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

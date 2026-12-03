@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relacionamentos · Do Dado ao Banco</title>
+<meta name="description" content="Parte 2 · Desenhar antes de construir, Capítulo 9: Relacionamentos. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Relacionamentos · Do Dado ao Banco">
+<meta property="og:description" content="Parte 2 · Desenhar antes de construir, Capítulo 9. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-9.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 2 · Desenhar antes de construir · Capítulo 9</span>
+<h1>Relacionamentos</h1>
+<p>No capítulo anterior, as entidades chegaram ao salão: Leitor, Livro e Editora, cada uma com os seus atributos. Mas ficaram paradas, cada uma no seu canto. Um banco de dados onde nada se liga a nada é como uma agenda de telefones sem nenhum telefone: tem nomes, mas não serve para ligar para ninguém.</p>
+<p>Neste capítulo, as entidades vão se conhecer.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Este é o capítulo mais importante da apostila inteira.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Ele disse isso de todos os capítulos em que aparece.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>E sempre foi verdade!</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>2 palavras novas</strong>: relacionamento e ocorrência de relacionamento. Também vai aprender a <strong>ler</strong> uma ligação em voz alta, nos dois sentidos, e a achar num texto a palavra que denuncia uma ligação.</p>
+</div>
+<h2 id="ligações-do-dia-a-dia">9.1 Ligações do dia a dia</h2>
+<p>Pense nas frases que você fala sem perceber:</p>
+<ul>
+<li>“A Ana <strong>pegou emprestado</strong> o Dom Casmurro.”</li>
+<li>“A Editora Exemplo <strong>publicou</strong> esse livro.”</li>
+<li>“O Bruno <strong>coordena</strong> a sala de leitura.”</li>
+</ul>
+<p>Em cada frase, há <strong>duas coisas</strong> e uma <strong>ação</strong> que liga uma à outra. A Ana e o livro, ligados por “pegou emprestado”. A editora e o livro, ligados por “publicou”. A ação é a cola.</p>
+<p>No banco de dados é igual. Não basta saber quem são os leitores e quais são os livros: a biblioteca precisa saber <strong>quem pegou qual livro</strong>. Essa cola tem nome.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: relacionamento</strong></p>
+<p><strong>Relacionamento</strong> é uma <strong>ligação</strong> entre entidades, que a biblioteca precisa lembrar. Ele quase sempre nasce de um <strong>verbo</strong>: publica, pega emprestado, coordena, escreve.</p>
+<p>No croqui, o relacionamento é desenhado como um <strong>losango</strong>, com o verbo dentro, ligado por linhas às entidades que ele une.</p>
+</div>
+<h2 id="desenhando-o-primeiro-losango">9.2 Desenhando o primeiro losango</h2>
+<p>Comece pela ligação mais simples da Vira-Página: <strong>as editoras publicam livros</strong>.</p>
+<figure>
+<img src="imagens/p2-relacionamento.png" style="width:95.0%" alt="Retângulo Editora ligado por uma linha a um losango com a palavra publica, que por sua vez se liga ao retângulo Livro. Embaixo, a frase: Lê-se: uma Editora publica um Livro (e o Livro é publicado pela Editora)" />
+<figcaption aria-hidden="true">Retângulo Editora ligado por uma linha a um losango com a palavra publica, que por sua vez se liga ao retângulo Livro. Embaixo, a frase: Lê-se: uma Editora publica um Livro (e o Livro é publicado pela Editora)</figcaption>
+</figure>
+<p>Repare na construção:</p>
+<ol type="1">
+<li>As duas entidades continuam sendo retângulos, como no capítulo 8.</li>
+<li>Entre elas, um <strong>losango</strong> com o verbo <strong>publica</strong>.</li>
+<li>Uma <strong>linha</strong> liga a Editora ao losango; outra linha liga o losango ao Livro.</li>
+</ol>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: a regra do sanduíche</strong></p>
+<p>No croqui, uma entidade <strong>nunca se liga direto</strong> a outra entidade. Entre dois retângulos sempre existe um losango, como o recheio de um sanduíche:</p>
+<p><strong>retângulo → losango → retângulo</strong></p>
+<p>O losango é quem diz <strong>qual é</strong> a ligação. Sem ele, a linha não conta nada: as duas coisas se conhecem, mas ninguém sabe de onde.</p>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Viram? Ninguém se casa sem padrinho. O padrinho sou eu.</p>
+</div>
+</div>
+<h2 id="ler-em-voz-alta-nos-dois-sentidos">9.3 Ler em voz alta, nos dois sentidos</h2>
+<p>Um relacionamento se lê como uma frase, da esquerda para a direita: <strong>“Editora publica Livro”</strong>. Mas ele também vale <strong>ao contrário</strong>: <strong>“Livro é publicado por Editora”</strong>. As duas frases dizem a mesma coisa, só que vista de cada lado.</p>
+<p>Ler nos dois sentidos não é enfeite: é a melhor forma de conferir se o losango está certo. Faça sempre o teste:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Ligação</strong></th>
+<th><strong>Da esquerda para a direita</strong></th>
+<th><strong>Da direita para a esquerda</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Editora ◇ Livro</td>
+<td>Uma editora <strong>publica</strong> livros</td>
+<td>Um livro <strong>é publicado por</strong> uma editora</td>
+</tr>
+<tr class="even">
+<td>Leitor ◇ Livro</td>
+<td>Um leitor <strong>pega emprestado</strong> livros</td>
+<td>Um livro <strong>é emprestado a</strong> leitores</td>
+</tr>
+<tr class="odd">
+<td>Voluntário ◇ Sala</td>
+<td>Um voluntário <strong>coordena</strong> uma sala</td>
+<td>Uma sala <strong>é coordenada por</strong> um voluntário</td>
+</tr>
+</tbody>
+</table>
+<p>Se, ao ler de algum lado, a frase soar estranha ou mentirosa, desconfie: talvez a ligação esteja entre as entidades erradas, ou o verbo não seja bem esse.</p>
+<h3 id="como-escolher-o-verbo">Como escolher o verbo</h3>
+<ul>
+<li><strong>Use um verbo que conte a história.</strong> “publica”, “pega emprestado”, “coordena”. Evite verbos vagos, como “tem” ou “possui”, que servem para tudo e não explicam nada. “Editora <strong>tem</strong> Livro” é verdade, mas esconde se ela publica, vende ou guarda.</li>
+<li><strong>Pode ser mais de uma palavra.</strong> “pega emprestado”, “é escrito por” são ótimos nomes.</li>
+<li><strong>Escolha um sentido e mantenha.</strong> No brModelo, o nome do losango é lido na direção que você escolheu. O outro sentido fica para a leitura em voz alta.</li>
+</ul>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>E se eu escrever só “liga”? Editora liga Livro. Leitor liga Livro. Tudo liga tudo!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Então o seu croqui vai dizer que tudo tem a ver com tudo, e não vai dizer nada. Verbo vago é ficha sem etiqueta.</p>
+</div>
+</div>
+<h2 id="cada-ligação-de-verdade-é-uma-ocorrência">9.4 Cada ligação de verdade é uma ocorrência</h2>
+<p>No capítulo 8, você viu que a entidade Leitor é a pilha de fichas, e a Ana é uma ficha (uma ocorrência). Com o relacionamento acontece a mesma coisa.</p>
+<p>O losango <strong>pega emprestado</strong> representa o <strong>tipo</strong> de ligação. Cada vez que um leitor de verdade pega um livro de verdade, nasce uma <strong>ocorrência</strong> desse relacionamento: um <strong>par</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Leitor</strong></th>
+<th><strong>Livro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana</td>
+<td>Dom Casmurro</td>
+</tr>
+<tr class="even">
+<td>Ana</td>
+<td>O Cortiço</td>
+</tr>
+<tr class="odd">
+<td>Pedro</td>
+<td>Dom Casmurro</td>
+</tr>
+</tbody>
+</table>
+<p>Cada linha desta tabela é uma ocorrência do relacionamento: o par (Ana, Dom Casmurro), o par (Ana, O Cortiço), o par (Pedro, Dom Casmurro).</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: ocorrência de relacionamento</strong></p>
+<p><strong>Ocorrência de relacionamento</strong> é <strong>um par de ligação de verdade</strong>: uma ocorrência de uma entidade ligada a uma ocorrência da outra. “A Ana pegou o Dom Casmurro” é uma ocorrência do relacionamento <strong>pega emprestado</strong>.</p>
+<p>O losango é o tipo de ligação. Cada par é uma ocorrência.</p>
+</div>
+<p>Olhe de novo a tabela dos pares. A Ana aparece <strong>duas vezes</strong>. O Dom Casmurro também. Isso é normal: uma leitora pode pegar vários livros, e um livro pode passar pela mão de vários leitores. <strong>Quantas vezes</strong> cada um pode aparecer é exatamente a pergunta do próximo capítulo, a <strong>cardinalidade</strong>.</p>
+<h2 id="como-achar-relacionamentos-num-texto">9.5 Como achar relacionamentos num texto</h2>
+<p>No capítulo 8, você grifou os <strong>substantivos</strong> para achar entidades e atributos. Agora, grife os <strong>verbos</strong> que ligam duas entidades.</p>
+<p><strong>Passo 1: grife os verbos.</strong> Use uma cor diferente da dos substantivos.</p>
+<p><strong>Passo 2: veja quem está de cada lado.</strong> Para cada verbo, pergunte: <strong>quem</strong> faz? <strong>o quê</strong> recebe? Se dos dois lados houver <strong>entidades</strong>, você achou um relacionamento.</p>
+<p><strong>Passo 3: leia nos dois sentidos.</strong> Monte as duas frases e confira se fazem sentido.</p>
+<div class="caixa caderno">
+<p><strong>📒 No caderno da biblioteca</strong></p>
+<p>Cada <strong>livro</strong> é publicado por uma <strong>editora</strong>. Os <strong>leitores</strong> pegam livros emprestados. Cada <strong>sala</strong> de leitura é coordenada por um <strong>voluntário</strong>.</p>
+</div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Verbo grifado</strong></th>
+<th><strong>Quem está de cada lado</strong></th>
+<th><strong>Relacionamento</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>é publicado por</td>
+<td>Livro e Editora</td>
+<td>Editora <strong>publica</strong> Livro</td>
+</tr>
+<tr class="even">
+<td>pegam emprestados</td>
+<td>Leitor e Livro</td>
+<td>Leitor <strong>pega emprestado</strong> Livro</td>
+</tr>
+<tr class="odd">
+<td>é coordenada por</td>
+<td>Sala e Voluntário</td>
+<td>Voluntário <strong>coordena</strong> Sala</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verbo-que-não-é-relacionamento">Verbo que não é relacionamento</h3>
+<p>Nem todo verbo vira losango. Veja esta frase:</p>
+<blockquote>
+<p>“A biblioteca <strong>quer guardar</strong> o telefone de cada leitor.”</p>
+</blockquote>
+<p>“Quer guardar” é um verbo, mas não liga duas entidades: ele só conta <strong>o que</strong> a biblioteca deseja. De um lado está a biblioteca (que não é entidade, lembra?) e do outro um atributo (telefone). Não há losango aqui.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p><strong>Substantivos</strong> apontam para entidades e atributos. <strong>Verbos entre duas entidades</strong> apontam para relacionamentos. Verbos que só falam do desejo de guardar (“quer saber”, “precisa registrar”) <strong>não</strong> viram losango.</p>
+</div>
+<h2 id="duas-ligações-entre-as-mesmas-entidades">9.6 Duas ligações entre as mesmas entidades</h2>
+<p>Duas entidades podem ter <strong>mais de um</strong> relacionamento entre elas, cada um com o seu sentido. Imagine que a Vira-Página também deixe o leitor <strong>reservar</strong> um livro que está emprestado para outra pessoa:</p>
+<ul>
+<li>Leitor <strong>pega emprestado</strong> Livro: o livro já está na mão do leitor.</li>
+<li>Leitor <strong>reserva</strong> Livro: o leitor está na fila, esperando.</li>
+</ul>
+<p>São dois losangos diferentes, ligando os mesmos dois retângulos. Não dá para juntar em um só, porque contam histórias diferentes: a Ana pode ter reservado o Dom Casmurro sem nunca tê-lo pego.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>É como ser padrinho de casamento e padrinho de batizado da mesma pessoa. Dois papéis, duas cerimônias!</p>
+</div>
+</div>
+<h2 id="uma-curiosidade-ligações-de-três">9.7 Uma curiosidade: ligações de três</h2>
+<p>Quase todos os relacionamentos que você vai desenhar ligam <strong>duas</strong> entidades. Eles se chamam <strong>binários</strong> (de “dois”). Mas existem, mais raramente, ligações que precisam de <strong>três</strong> entidades ao mesmo tempo, chamadas <strong>ternárias</strong>. Exemplo: “um professor ensina uma disciplina numa sala”. O losango fica no meio, com três linhas.</p>
+<p>Nesta apostila, vamos ficar com as ligações de dois. Quando parecer que uma ligação precisa de três, o capítulo 12 mostra uma saída mais simples: a <strong>entidade associativa</strong>.</p>
+<h2 id="pegadinhas">9.8 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: ligar retângulo com retângulo</strong></p>
+<p>Uma linha direto de Editora até Livro, sem losango no meio. Parece economia, mas é erro: a linha não diz <strong>qual</strong> é a ligação. Regra do sanduíche: sempre retângulo, losango, retângulo.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: losango com nome de coisa</strong></p>
+<p>Um losango escrito <strong>Empréstimo</strong> (um substantivo). O losango guarda <strong>ações</strong>, então o nome é verbo: <strong>pega emprestado</strong>. “Empréstimo” vira assunto especial no capítulo 12, quando você vai descobrir que, às vezes, uma ligação precisa virar coisa. Até lá: losango é verbo.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: “tem”, “possui”, “relaciona”</strong></p>
+<p>Verbos vagos passam no teste da gramática, mas reprovam no teste da clareza. “Leitor <strong>tem</strong> Livro” pode significar que ele pegou emprestado, que reservou, que doou ou que é o dono. Escolha o verbo que conta a história.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: ligar o losango a um atributo</strong></p>
+<p>As linhas do losango só vão até <strong>retângulos</strong>. Nunca até uma bolinha. “Leitor mora no bairro” não vira losango ligando Leitor a “bairro”: bairro é atributo, e atributo se pendura na entidade com um traço, como no capítulo 8.</p>
+</div>
+<h2 id="exercícios">9.9 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<blockquote>
+<p>“Uma academia quer guardar o nome e o telefone de cada <strong>aluno</strong>, e o nome e o horário de cada <strong>turma</strong>. Os alunos <strong>se matriculam</strong> nas turmas.”</p>
+</blockquote>
+<ul>
+<li><strong>Entidades:</strong> Aluno e Turma.</li>
+<li><strong>Verbo entre as duas:</strong> “se matriculam”.</li>
+<li><strong>Relacionamento:</strong> Aluno <strong>se matricula em</strong> Turma.</li>
+<li><strong>Leitura nos dois sentidos:</strong> “um aluno se matricula em turmas” e “uma turma recebe a matrícula de alunos”. As duas fazem sentido.</li>
+<li><strong>Desenho:</strong> retângulo Aluno, losango <strong>se matricula em</strong>, retângulo Turma, com os atributos pendurados em cada retângulo.</li>
+</ul>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<blockquote>
+<p>“Um pet shop guarda o nome e a raça de cada <strong>animal</strong>, e o nome e o telefone de cada <strong>tutor</strong>. Cada animal pertence a um tutor.”</p>
+</blockquote>
+<ul>
+<li><strong>Entidades:</strong> Animal e Tutor.</li>
+<li><strong>Verbo entre as duas:</strong> ________</li>
+<li><strong>Relacionamento:</strong> Tutor ________ Animal.</li>
+<li><strong>Leitura da esquerda para a direita:</strong> “um tutor ________ animais”.</li>
+<li><strong>Leitura da direita para a esquerda:</strong> “um animal ________ um tutor”.</li>
+</ul>
+<h3 id="exercício-3-sozinho-duas-entidades-e-um-relacionamento">Exercício 3 (sozinho: duas entidades e um relacionamento)</h3>
+<blockquote>
+<p>“Uma horta comunitária quer guardar o nome e o tamanho (em metros quadrados) de cada <strong>canteiro</strong>, e o nome e o telefone de cada <strong>voluntário</strong>. Cada voluntário cuida de canteiros.”</p>
+</blockquote>
+<ol type="a">
+<li><p>Quais são as entidades e os seus atributos?</p></li>
+<li><p>Qual é o relacionamento?</p></li>
+<li><p>Escreva a leitura nos dois sentidos.</p></li>
+<li><p>Desenhe o croqui no papel (ou no brModelo), com os atributos.</p></li>
+<li><p>Monte o dicionário de dados (Entidade, Atributo, O que significa, Exemplo).</p></li>
+</ol>
+<h3 id="exercício-4-três-entidades-dois-relacionamentos">Exercício 4 (três entidades, dois relacionamentos)</h3>
+<blockquote>
+<p>“Um cinema de bairro guarda o título e a duração de cada <strong>filme</strong>, o número e a quantidade de lugares de cada <strong>sala</strong>, e o nome de cada <strong>funcionário</strong>. Cada sala exibe filmes. Cada funcionário limpa salas.”</p>
+</blockquote>
+<ol type="a">
+<li><p>Quais são as entidades?</p></li>
+<li><p>Quais são os dois relacionamentos? Escreva cada um no formato <strong>Entidade verbo Entidade</strong>.</p></li>
+<li><p>Qual entidade aparece nos dois relacionamentos?</p></li>
+</ol>
+<h3 id="exercício-5-relacionamento-ou-não">Exercício 5 (relacionamento ou não?)</h3>
+<p>Para cada frase, diga se ela gera um relacionamento. Se gerar, escreva qual.</p>
+<ol type="a">
+<li><p>“Cada médico atende pacientes.”</p></li>
+<li><p>“A clínica quer saber o telefone de cada paciente.”</p></li>
+<li><p>“Cada paciente mora num bairro.” (O bairro é só um nome escrito na ficha do paciente.)</p></li>
+<li><p>“Cada receita é assinada por um médico.”</p></li>
+</ol>
+<h3 id="exercício-6-caça-ao-erro">Exercício 6 (caça ao erro)</h3>
+<p>O Dado fez o croqui de uma escola. Encontre os <strong>três</strong> erros:</p>
+<ul>
+<li>Uma linha ligando direto o retângulo <strong>Aluno</strong> ao retângulo <strong>Turma</strong>.</li>
+<li>Um losango escrito <strong>Matrícula</strong> entre Aluno e Disciplina.</li>
+<li>Um losango escrito <strong>tem</strong> entre Professor e Disciplina.</li>
+</ul>
+<h2 id="gabarito-comentado">9.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que o verbo “se matriculam” estava no plural no texto, e no losango virou <strong>se matricula em</strong>, no singular. É o mesmo costume do capítulo 8: lemos “<strong>um</strong> aluno se matricula em turmas”.</p>
+<p><strong>Exercício 2:</strong> verbo: <strong>pertence</strong>. Relacionamento: Tutor <strong>cuida de</strong> Animal (ou Tutor <strong>é dono de</strong> Animal; ou, no outro sentido, Animal <strong>pertence a</strong> Tutor). Leitura: “um tutor <strong>cuida de</strong> animais” e “um animal <strong>pertence a</strong> um tutor”. Qualquer verbo que conte essa história está certo.</p>
+<p><strong>Exercício 3:</strong> a) <strong>Canteiro</strong>: nome e tamanho. <strong>Voluntário</strong>: nome e telefone. b) Voluntário <strong>cuida de</strong> Canteiro. c) “Um voluntário cuida de canteiros” e “um canteiro é cuidado por voluntários”. d) Retângulo Voluntário, losango <strong>cuida de</strong>, retângulo Canteiro, com os atributos pendurados. e) Uma resposta possível:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canteiro</td>
+<td>nome</td>
+<td>Nome dado ao canteiro na horta</td>
+<td>Canteiro das ervas</td>
+</tr>
+<tr class="even">
+<td>Canteiro</td>
+<td>tamanho</td>
+<td>Área do canteiro, em metros quadrados</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Voluntário</td>
+<td>nome</td>
+<td>Nome completo do voluntário</td>
+<td>Carla Dias</td>
+</tr>
+<tr class="even">
+<td>Voluntário</td>
+<td>telefone</td>
+<td>Telefone para combinar os dias de rega</td>
+<td>(27) 97777-0003</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exercício 4:</strong> a) <strong>Filme</strong>, <strong>Sala</strong> e <strong>Funcionário</strong>. b) Sala <strong>exibe</strong> Filme; Funcionário <strong>limpa</strong> Sala. c) <strong>Sala</strong>: ela está nas duas ligações. Uma entidade pode participar de quantos relacionamentos for preciso.</p>
+<p><strong>Exercício 5:</strong> a) <strong>Sim</strong>: Médico <strong>atende</strong> Paciente. b) <strong>Não</strong>: “quer saber” só conta o desejo da clínica; telefone é atributo de Paciente. c) <strong>Não</strong>: o bairro é só um nome na ficha, então é atributo de Paciente. (Se a clínica quisesse guardar várias informações de cada bairro, o bairro viraria entidade, e aí sim haveria um relacionamento. É o teste da gaveta do capítulo 8.) d) <strong>Sim</strong>, se Receita for uma entidade (com data, medicamentos e outras informações): Médico <strong>assina</strong> Receita.</p>
+<p><strong>Exercício 6:</strong> 1) Linha direto de Aluno a Turma: falta o losango no meio (regra do sanduíche). 2) <strong>Matrícula</strong> é substantivo: o losango deve ter um verbo, como <strong>se matricula em</strong>. 3) <strong>tem</strong> é verbo vago: Professor <strong>ensina</strong> Disciplina conta a história. Se achou os três, o Losângelo vai querer você de madrinha.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>Relacionamento</strong> é uma ligação entre entidades. Nasce de um <strong>verbo</strong>. Desenho: <strong>losango</strong> com o verbo dentro.</li>
+<li><strong>Regra do sanduíche:</strong> entre dois retângulos sempre há um losango. Retângulo nunca se liga direto a retângulo.</li>
+<li>Todo relacionamento se <strong>lê nos dois sentidos</strong>: “Editora publica Livro” e “Livro é publicado por Editora”.</li>
+<li>Prefira <strong>verbos que contam a história</strong>. Evite “tem”, “possui”, “relaciona”.</li>
+<li><strong>Ocorrência de relacionamento</strong> é um par de verdade: (Ana, Dom Casmurro).</li>
+<li>Para achar relacionamentos: grife os <strong>verbos</strong> e veja se há <strong>entidades dos dois lados</strong>.</li>
+<li>Duas entidades podem ter <strong>mais de um</strong> relacionamento entre elas (pega emprestado e reserva).</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Na tabela dos pares, a Ana apareceu duas vezes, e o Dom Casmurro também. Será que pode? Quantos livros um leitor pode pegar? Um livro pode ter duas editoras? Uma editora pode existir sem nenhum livro? No <strong>Capítulo 10: Cardinalidade, as quatro perguntas</strong>, você vai aprender a fazer as quatro perguntas certas e a escrever as respostas no desenho com dois numerozinhos.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Números! Finalmente uma coisa da minha área!</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>O losango como símbolo do relacionamento, a leitura nos dois sentidos e a ideia de ocorrência como “par” vêm do artigo de Chen e estão em todos os livros de projeto de banco de dados.</p>
+<ul>
+<li><strong>CHEN, Peter Pin-Shan.</strong> The entity-relationship model: toward a unified view of data. <em>ACM Transactions on Database Systems</em>, v. 1, n. 1, p. 9-36, mar. 1976. Na seção que define o relacionamento, Chen o descreve como uma associação entre entidades, e cada ocorrência como uma lista com uma entidade de cada lado. <a href="https://www.csc.lsu.edu/~chen/pdf/erd-5-pages.pdf">Ler o artigo no site do autor</a> (em inglês).</li>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. O capítulo 2 explica o relacionamento, a ocorrência de relacionamento e o autorrelacionamento, com diagramas no estilo do brModelo.</li>
+<li><strong>UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO (Ufes), Departamento de Informática.</strong> <em>Banco de dados: modelagem conceitual</em>, slides de Vítor E. Silva Souza. Os slides sobre relacionamento usam o exemplo de uma biblioteca. <a href="https://www.inf.ufes.br/~vitorsouza/archive/2020/wp-content/uploads/academia-br-bdep-modelagem.pdf">Abrir os slides</a>.</li>
+<li><strong>UNIVERSIDADE DE SÃO PAULO (USP), e-Disciplinas.</strong> <em>Engenharia de Software, aula 7: diagrama entidade-relacionamento</em>. Mostra o relacionamento como losango identificado por um verbo, com o exemplo “Usuário retira Livro”, de um sistema de biblioteca. <a href="https://edisciplinas.usp.br/pluginfile.php/5769869/mod_resource/content/1/ENGSOFT_Aula_07.pdf">Abrir a aula</a>.</li>
+<li><strong>brModeloWeb</strong>, ferramenta gratuita do Grupo de Banco de Dados da UFSC, para desenhar e testar os seus próprios croquis: <a href="https://www.brmodeloweb.com">www.brmodeloweb.com</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-8.html">← Entidades e atributos</a><a href="capitulo-10.html">Cardinalidade: as quatro perguntas →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

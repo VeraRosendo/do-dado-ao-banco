@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardinalidade: as quatro perguntas · Do Dado ao Banco</title>
+<meta name="description" content="Parte 2 · Desenhar antes de construir, Capítulo 10: Cardinalidade: as quatro perguntas. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Cardinalidade: as quatro perguntas · Do Dado ao Banco">
+<meta property="og:description" content="Parte 2 · Desenhar antes de construir, Capítulo 10. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-10.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 2 · Desenhar antes de construir · Capítulo 10</span>
+<h1>Cardinalidade: as quatro perguntas</h1>
+<p>Você já sabe desenhar as coisas (retângulos), as informações (bolinhas) e as ligações (losangos). Falta uma peça, a quarta do MER, e ela é a que mais confunde quem está começando. Por isso, este capítulo vai bem devagar, com um método que não tem como errar: <strong>quatro perguntas</strong>, sempre as mesmas, sempre na mesma ordem.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu já sei a resposta de todas: 3, 4 ou 41!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Neste capítulo, as respostas possíveis são só três: zero, um e “muitos”. E nenhuma delas é 41.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>4 palavras novas</strong>: cardinalidade, cardinalidade mínima, cardinalidade máxima e o “n”. Também vai aprender a dar nome aos três tipos de ligação: <strong>um para um</strong>, <strong>um para muitos</strong> e <strong>muitos para muitos</strong>.</p>
+</div>
+<h2 id="quantos-com-quantos">10.1 Quantos com quantos?</h2>
+<p>No capítulo 9, você viu a tabela dos pares do empréstimo: a Ana apareceu duas vezes, o Dom Casmurro também. A pergunta que ficou no ar foi: <strong>pode?</strong> Quantas vezes cada um pode aparecer?</p>
+<p>Isso não é detalhe. Pense em três regras que a coordenação da Vira-Página poderia ter:</p>
+<ul>
+<li>“Cada livro vem de <strong>uma</strong> editora só.”</li>
+<li>“Cada sala de leitura tem <strong>um</strong> voluntário coordenando, e cada voluntário coordena <strong>no máximo uma</strong> sala.”</li>
+<li>“Um livro pode ter <strong>vários</strong> autores, e um autor pode ter escrito <strong>vários</strong> livros.”</li>
+</ul>
+<p>Repare nas palavras grifadas: uma, no máximo uma, vários. São <strong>quantidades</strong>. São regras sobre <strong>quantos de um lado</strong> podem se ligar a <strong>quantos do outro lado</strong>. Se o croqui não mostrar essas regras, quem construir o banco vai ter que adivinhar. E você já sabe, desde o capítulo 3, o que acontece quando cada um adivinha de um jeito.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: cardinalidade</strong></p>
+<p><strong>Cardinalidade</strong> é a regra que diz <strong>quantas ocorrências de uma entidade</strong> podem se ligar a <strong>uma ocorrência da outra</strong>, através de um relacionamento.</p>
+<p>Em português bem simples: <strong>quantos com quantos</strong>.</p>
+<p>A palavra vem de <strong>número cardinal</strong>, o número que serve para contar (um, dois, três), aquele que você aprendeu na escola.</p>
+</div>
+<h2 id="o-mínimo-e-o-máximo">10.2 O mínimo e o máximo</h2>
+<p>Cada regra de quantidade tem <strong>duas partes</strong>. Pense no elevador do prédio: a plaquinha diz “<strong>mínimo</strong> de 1 pessoa para funcionar, <strong>máximo</strong> de 8 pessoas”. Duas informações: o piso e o teto.</p>
+<p>Na cardinalidade é igual.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: cardinalidade mínima</strong></p>
+<p><strong>Cardinalidade mínima</strong> é o <strong>piso</strong>: o menor número de ligações que uma ocorrência precisa ter. Ela só pode ser:</p>
+<ul>
+<li><strong>0</strong> (zero): a ligação é <strong>opcional</strong>. A ocorrência pode existir sem nenhum par.</li>
+<li><strong>1</strong> (um): a ligação é <strong>obrigatória</strong>. A ocorrência só existe se tiver pelo menos um par.</li>
+</ul>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: cardinalidade máxima</strong></p>
+<p><strong>Cardinalidade máxima</strong> é o <strong>teto</strong>: o maior número de ligações que uma ocorrência pode ter. Ela só pode ser:</p>
+<ul>
+<li><strong>1</strong> (um): no máximo um par.</li>
+<li><strong>n</strong>: <strong>muitos</strong>, sem um limite fixo.</li>
+</ul>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: o “n”</strong></p>
+<p>A letrinha <strong>n</strong> quer dizer <strong>“muitos”</strong>, <strong>“quantos forem”</strong>, <strong>“sem limite combinado”</strong>. Pode ser 2, pode ser 50, pode ser 3.000. O croqui não diz o número exato porque ele não importa: importa saber que <strong>pode ser mais de um</strong>.</p>
+<p>Alguns livros escrevem <strong>N</strong> maiúsculo, outros <strong>M</strong>, outros um asterisco (<strong>*</strong>). Todos querem dizer a mesma coisa: muitos.</p>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Então o “n” pode ser 41!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Pode. Pode ser 3, pode ser 4, pode ser 41. Por isso ele se chama “n”: para você parar de discutir o número.</p>
+</div>
+</div>
+<p>No croqui, o mínimo e o máximo são escritos <strong>juntos</strong>, entre parênteses, separados por vírgula: <strong>(mínimo, máximo)</strong>. Só existem <strong>quatro combinações</strong> possíveis:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Par</strong></th>
+<th><strong>Como se lê</strong></th>
+<th><strong>Exemplo do dia a dia</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(0,1)</td>
+<td>nenhum ou um</td>
+<td>Uma pessoa e o seu passaporte: pode não ter; se tiver, é um só (válido).</td>
+</tr>
+<tr class="even">
+<td>(1,1)</td>
+<td>exatamente um</td>
+<td>Uma pessoa e o seu CPF: tem, e é um só.</td>
+</tr>
+<tr class="odd">
+<td>(0,n)</td>
+<td>nenhum ou muitos</td>
+<td>Uma pessoa e os seus netos: pode não ter nenhum, pode ter vários.</td>
+</tr>
+<tr class="even">
+<td>(1,n)</td>
+<td>um ou muitos</td>
+<td>Um livro e os seus autores: tem pelo menos um, pode ter vários.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="as-quatro-perguntas">10.3 As quatro perguntas</h2>
+<p>Agora o método. Para cada relacionamento entre duas entidades, que vamos chamar de <strong>A</strong> e <strong>B</strong>, faça <strong>quatro perguntas</strong>, sempre nesta ordem. Use a ligação mais simples da Vira-Página: <strong>Editora publica Livro</strong>.</p>
+<p>Antes de começar, um truque: em cada pergunta, <strong>escolha UMA ocorrência</strong> de um lado (um livro qualquer, uma editora qualquer) e pergunte quantas do <strong>outro</strong> lado ela pode ter. Pensar em <strong>uma só</strong> é o segredo para não se perder.</p>
+<h3 id="as-duas-primeiras-perguntas-olhando-a-partir-de-um-livro">As duas primeiras perguntas: olhando a partir de um livro</h3>
+<p>Pegue <strong>um</strong> livro qualquer da estante. Por exemplo, o Dom Casmurro.</p>
+<p><strong>Pergunta 1: “Um livro pode existir sem nenhuma editora?”</strong> Na Vira-Página, todo livro cadastrado tem editora. Então <strong>não pode</strong>: o mínimo é <strong>1</strong>.</p>
+<p><strong>Pergunta 2: “Um livro pode ter mais de uma editora?”</strong> Pela regra da coordenação, não: cada livro vem de uma editora só. O máximo é <strong>1</strong>.</p>
+<p>Resposta das duas: <strong>(1,1)</strong>. Esse par conta <strong>quantas editoras</strong> cada livro tem, então ele é escrito <strong>ao lado de Editora</strong>.</p>
+<h3 id="as-duas-últimas-perguntas-olhando-a-partir-de-uma-editora">As duas últimas perguntas: olhando a partir de uma editora</h3>
+<p>Agora pegue <strong>uma</strong> editora qualquer do cadastro.</p>
+<p><strong>Pergunta 3: “Uma editora pode estar cadastrada sem nenhum livro?”</strong> Pode: às vezes a biblioteca cadastra a editora antes de o livro chegar, ou o único livro dela foi doado para outra biblioteca. O mínimo é <strong>0</strong>.</p>
+<p><strong>Pergunta 4: “Uma editora pode ter muitos livros?”</strong> Claro, uma editora publica muitos livros. O máximo é <strong>n</strong>.</p>
+<p>Resposta das duas: <strong>(0,n)</strong>. Esse par conta <strong>quantos livros</strong> cada editora tem, então ele é escrito <strong>ao lado de Livro</strong>.</p>
+<figure>
+<img src="imagens/p2-card-1-n.png" style="width:95.0%" alt="Editora ligada ao losango publica, ligado a Livro. Ao lado de Editora está escrito (1,1); ao lado de Livro, (0,n). Embaixo: Tipo 1:N" />
+<figcaption aria-hidden="true">Editora ligada ao losango publica, ligado a Livro. Ao lado de Editora está escrito (1,1); ao lado de Livro, (0,n). Embaixo: Tipo 1:N</figcaption>
+</figure>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: o par fica ao lado de quem está sendo contado</strong></p>
+<p>Nesta apostila, como no livro de Carlos Heuser e no brModelo, cada par fica <strong>perto da entidade que está sendo contada</strong>.</p>
+<ul>
+<li>O <strong>(1,1)</strong> ao lado de Editora conta <strong>editoras</strong>: “cada livro tem de 1 a 1 editora”.</li>
+<li>O <strong>(0,n)</strong> ao lado de Livro conta <strong>livros</strong>: “cada editora tem de 0 a n livros”.</li>
+</ul>
+<p>Para ler, olhe o par e diga o nome da entidade que está <strong>colada nele</strong>: (1,1) <strong>Editora</strong> quer dizer “uma editora, exatamente”.</p>
+</div>
+<h3 id="a-leitura-completa-em-voz-alta">A leitura completa, em voz alta</h3>
+<p>Depois das quatro perguntas, escreva as duas frases da ligação. É a prova dos nove:</p>
+<ul>
+<li>“Cada <strong>livro</strong> é publicado por <strong>exatamente uma</strong> editora.”</li>
+<li>“Cada <strong>editora</strong> publica <strong>de zero a muitos</strong> livros.”</li>
+</ul>
+<p>Se as duas frases forem verdadeiras para a biblioteca, a cardinalidade está certa.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Que lindo! Uma editora, muitos livros. Uma família numerosa, todos com o mesmo sobrenome.</p>
+</div>
+</div>
+<h3 id="o-roteiro-das-quatro-perguntas">O roteiro das quatro perguntas</h3>
+<p>Guarde este roteiro. Ele funciona para <strong>qualquer</strong> relacionamento:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Pergunta</strong></th>
+<th><strong>A partir de</strong></th>
+<th><strong>O que pergunta</strong></th>
+<th><strong>A resposta vai</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>uma ocorrência de B</td>
+<td>Pode existir sem nenhum A? (0 ou 1)</td>
+<td>mínimo, ao lado de <strong>A</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>uma ocorrência de B</td>
+<td>Pode ter mais de um A? (1 ou n)</td>
+<td>máximo, ao lado de <strong>A</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>uma ocorrência de A</td>
+<td>Pode existir sem nenhum B? (0 ou 1)</td>
+<td>mínimo, ao lado de <strong>B</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>uma ocorrência de A</td>
+<td>Pode ter mais de um B? (1 ou n)</td>
+<td>máximo, ao lado de <strong>B</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Se pode existir sem: <strong>0</strong>. Se não pode: <strong>1</strong>. Se pode ter mais de um: <strong>n</strong>. Se não pode: <strong>1</strong>.</p>
+<h2 id="os-três-tipos-de-ligação">10.4 Os três tipos de ligação</h2>
+<p>Depois de escrever os quatro números, olhe <strong>só para os máximos</strong> (o segundo número de cada par). Eles dão o <strong>apelido</strong> da ligação.</p>
+<h3 id="um-para-um-11">Um para um (1:1)</h3>
+<p>Os <strong>dois máximos são 1</strong>. Cada um de um lado se liga a, no máximo, um do outro lado.</p>
+<p>Na Vira-Página: cada sala de leitura é coordenada por <strong>um</strong> voluntário, e cada voluntário coordena <strong>no máximo uma</strong> sala (há voluntários que não coordenam sala nenhuma: eles ajudam no balcão).</p>
+<figure>
+<img src="imagens/p2-card-1-1.png" style="width:95.0%" alt="Sala ligada ao losango é coordenada por, ligado a Voluntário. Ao lado de Sala, (0,1); ao lado de Voluntário, (1,1). Embaixo: Tipo 1:1" />
+<figcaption aria-hidden="true">Sala ligada ao losango é coordenada por, ligado a Voluntário. Ao lado de Sala, (0,1); ao lado de Voluntário, (1,1). Embaixo: Tipo 1:1</figcaption>
+</figure>
+<p>Leitura: “Cada <strong>sala</strong> é coordenada por <strong>exatamente um</strong> voluntário” (o (1,1) ao lado de Voluntário). “Cada <strong>voluntário</strong> coordena <strong>nenhuma ou uma</strong> sala” (o (0,1) ao lado de Sala).</p>
+<h3 id="um-para-muitos-1n">Um para muitos (1:N)</h3>
+<p>Um máximo é <strong>1</strong> e o outro é <strong>n</strong>. É o tipo mais comum de todos.</p>
+<p>Na Vira-Página: <strong>Editora publica Livro</strong>, que você acabou de ver. Uma editora, muitos livros; cada livro, uma editora só.</p>
+<h3 id="muitos-para-muitos-nn">Muitos para muitos (N:N)</h3>
+<p>Os <strong>dois máximos são n</strong>. Muitos de um lado se ligam a muitos do outro.</p>
+<p>Na Vira-Página: um livro pode ter <strong>vários</strong> autores (pense num livro de contos escrito por cinco pessoas), e um autor pode ter escrito <strong>vários</strong> livros.</p>
+<figure>
+<img src="imagens/p2-card-n-n.png" style="width:95.0%" alt="Livro ligado ao losango é escrito por, ligado a Autor. Ao lado de Livro, (0,n); ao lado de Autor, (1,n). Embaixo: Tipo N:N" />
+<figcaption aria-hidden="true">Livro ligado ao losango é escrito por, ligado a Autor. Ao lado de Livro, (0,n); ao lado de Autor, (1,n). Embaixo: Tipo N:N</figcaption>
+</figure>
+<p>Leitura: “Cada <strong>livro</strong> é escrito por <strong>um ou muitos</strong> autores” (o (1,n) ao lado de Autor). “Cada <strong>autor</strong> escreveu <strong>de zero a muitos</strong> livros do acervo” (o (0,n) ao lado de Livro). O zero está ali porque a biblioteca pode cadastrar um autor antes de chegar algum livro dele.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>O <strong>tipo</strong> da ligação vem só dos <strong>máximos</strong>:</p>
+<ul>
+<li>1 e 1 → <strong>um para um</strong> (1:1)</li>
+<li>1 e n → <strong>um para muitos</strong> (1:N)</li>
+<li>n e n → <strong>muitos para muitos</strong> (N:N)</li>
+</ul>
+<p>Os <strong>mínimos</strong> (0 ou 1) não mudam o tipo. Eles dizem se a ligação é <strong>opcional</strong> ou <strong>obrigatória</strong>.</p>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Monogamia, família numerosa e… bom, o terceiro tipo é uma festa. Todo mundo dança com todo mundo.</p>
+</div>
+</div>
+<h2 id="quem-decide-os-números">10.5 Quem decide os números?</h2>
+<p>Esta é a parte que surpreende: <strong>não existe cardinalidade certa no abstrato</strong>. Ela depende das <strong>regras de quem usa o banco</strong>. A mesma ligação pode ter números diferentes em lugares diferentes.</p>
+<p>Veja <strong>Editora publica Livro</strong>:</p>
+<ul>
+<li>Na Vira-Página, a coordenação decidiu: “cada livro, uma editora”. Então é (1,1) ao lado de Editora.</li>
+<li>Numa livraria especializada em livros raros, pode existir <strong>coedição</strong> (dois editores lançando o mesmo livro juntos). Lá, a regra seria (1,n) ao lado de Editora, e a ligação viraria muitos para muitos.</li>
+</ul>
+<p>Nenhuma das duas está errada. Cada uma está certa <strong>para o seu lugar</strong>. Por isso, as quatro perguntas são feitas <strong>para as pessoas</strong> que vão usar o banco, na conversa do capítulo 5, e não respondidas de cabeça por quem desenha.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Quando eu não sei a regra, eu não chuto. Eu pergunto. Depois eu exijo que cumpram.</p>
+</div>
+</div>
+<h2 id="pegadinhas">10.6 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: escrever o par do lado errado</strong></p>
+<p>É o erro número um. Lembre: o par fica <strong>ao lado da entidade que está sendo contada</strong>. “Cada livro tem uma editora” conta <strong>editoras</strong>, então o (1,1) vai <strong>ao lado de Editora</strong>, mesmo que a pergunta tenha começado olhando para o livro.</p>
+<p>Um aviso honesto: <strong>outros livros e ferramentas</strong> usam o costume contrário, ou desenham “pés de galinha” no lugar dos números. Não é que um esteja certo e outro errado: são convenções diferentes, como dirigir do lado direito ou do esquerdo. Nesta apostila seguimos sempre a de Heuser e do brModelo. Quando ler outro material, procure a legenda antes de ler os números.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: olhar para a pilha inteira</strong></p>
+<p>“Uma editora pode ter um livro?” Pensando na pilha inteira de editoras, alguma tem um livro só, outra tem cinquenta… e a cabeça dá nó. Em cada pergunta, pense em <strong>uma ocorrência só</strong>: <strong>esta</strong> editora aqui, a que eu estou segurando. Quantos livros <strong>ela</strong> pode ter?</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: “n é um número grande”</strong></p>
+<p>Não é. <strong>n</strong> quer dizer <strong>mais de um, sem limite combinado</strong>. Se um leitor pode pegar no máximo 3 livros, o croqui ainda diz <strong>n</strong>: o limite de 3 é uma regra que entra mais adiante, no dicionário ou na construção do banco. O croqui só quer saber: é <strong>um</strong> ou é <strong>mais de um</strong>?</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: confundir o mínimo com o tipo</strong></p>
+<p>“Tem um zero, então é zero para muitos?” Não existe esse tipo. O tipo vem <strong>só dos máximos</strong>. (0,1) e (1,n) é um para muitos, do mesmo jeito que (1,1) e (0,n). O zero só diz que a ligação é opcional daquele lado.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 5: chutar a regra</strong></p>
+<p>“Acho que cada voluntário coordena uma sala só.” Acha ou sabe? Cardinalidade é regra da biblioteca. Na dúvida, <strong>pergunte</strong> e anote a resposta no dicionário de dados. Uma cardinalidade chutada vira uma regra errada que o banco vai cobrar de todo mundo, todos os dias.</p>
+</div>
+<h2 id="exercícios">10.7 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<blockquote>
+<p>“Na academia, cada <strong>aluno</strong> tem <strong>um</strong> armário só dele, e cada <strong>armário</strong> é de <strong>no máximo um</strong> aluno. Há armários vagos, e todo aluno tem armário.”</p>
+</blockquote>
+<p>Relacionamento: Aluno <strong>usa</strong> Armário.</p>
+<ul>
+<li><strong>Pergunta 1</strong> (a partir de um armário): pode existir sem aluno? <strong>Sim</strong>, há armários vagos: <strong>0</strong>.</li>
+<li><strong>Pergunta 2</strong> (a partir de um armário): pode ter mais de um aluno? <strong>Não</strong>: <strong>1</strong>. Par <strong>(0,1)</strong>, ao lado de <strong>Aluno</strong>.</li>
+<li><strong>Pergunta 3</strong> (a partir de um aluno): pode existir sem armário? <strong>Não</strong>, todo aluno tem: <strong>1</strong>.</li>
+<li><strong>Pergunta 4</strong> (a partir de um aluno): pode ter mais de um armário? <strong>Não</strong>: <strong>1</strong>. Par <strong>(1,1)</strong>, ao lado de <strong>Armário</strong>.</li>
+</ul>
+<p>Desenho: <strong>Aluno (0,1)</strong> ◇ usa ◇ <strong>(1,1) Armário</strong>. Máximos 1 e 1: <strong>um para um</strong>.</p>
+<p>Leitura: “Cada aluno usa exatamente um armário. Cada armário é usado por nenhum ou um aluno.”</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<blockquote>
+<p>“No pet shop, cada <strong>animal</strong> pertence a <strong>um</strong> tutor. Um <strong>tutor</strong> pode ter <strong>vários</strong> animais, e só é cadastrado quando traz pelo menos um.”</p>
+</blockquote>
+<p>Relacionamento: Tutor <strong>cuida de</strong> Animal.</p>
+<ul>
+<li><strong>Pergunta 1</strong> (a partir de um animal): pode existir sem tutor? ____ → mínimo ____.</li>
+<li><strong>Pergunta 2</strong> (a partir de um animal): pode ter mais de um tutor? ____ → máximo ____. Par ________, ao lado de ________.</li>
+<li><strong>Pergunta 3</strong> (a partir de um tutor): pode existir sem animal? ____ → mínimo ____.</li>
+<li><strong>Pergunta 4</strong> (a partir de um tutor): pode ter mais de um animal? ____ → máximo ____. Par ________, ao lado de ________.</li>
+<li>Tipo da ligação: ________.</li>
+</ul>
+<h3 id="exercício-3-sozinho-duas-entidades-um-relacionamento-a-cardinalidade">Exercício 3 (sozinho: duas entidades, um relacionamento, a cardinalidade)</h3>
+<blockquote>
+<p>“Uma escola de idiomas guarda o nome e o e-mail de cada <strong>professor</strong>, e o idioma e o horário de cada <strong>turma</strong>. Cada turma tem <strong>um</strong> professor responsável. Um professor pode ser responsável por <strong>várias</strong> turmas, mas alguns professores só dão aulas particulares e não têm turma nenhuma.”</p>
+</blockquote>
+<ol type="a">
+<li><p>Quais são as entidades e os seus atributos?</p></li>
+<li><p>Qual é o relacionamento?</p></li>
+<li><p>Faça as quatro perguntas e escreva as respostas.</p></li>
+<li><p>Desenhe o croqui com a cardinalidade.</p></li>
+<li><p>Escreva a leitura em voz alta, nos dois sentidos.</p></li>
+<li><p>Qual é o tipo da ligação?</p></li>
+<li><p>Monte o dicionário de dados.</p></li>
+</ol>
+<h3 id="exercício-4-muitos-para-muitos">Exercício 4 (muitos para muitos)</h3>
+<blockquote>
+<p>“Numa faculdade, cada <strong>aluno</strong> se matricula em <strong>uma ou mais</strong> disciplinas. Cada <strong>disciplina</strong> pode ter <strong>muitos</strong> alunos, mas pode acontecer de uma disciplina nova ainda não ter nenhum aluno matriculado.”</p>
+</blockquote>
+<p>Faça as quatro perguntas, escreva os pares no lugar certo e diga o tipo.</p>
+<h3 id="exercício-5-só-o-tipo">Exercício 5 (só o tipo)</h3>
+<p>Diga apenas o tipo (1:1, 1:N ou N:N) de cada ligação, pensando no mundo real:</p>
+<ol type="a">
+<li><p>País <strong>tem como capital</strong> Cidade.</p></li>
+<li><p>Mãe <strong>deu à luz</strong> Filho. (Pense em mãe biológica.)</p></li>
+<li><p>Ator <strong>atua em</strong> Filme.</p></li>
+<li><p>Carro <strong>tem</strong> Placa (a placa em uso hoje).</p></li>
+</ol>
+<h3 id="exercício-6-caça-ao-erro">Exercício 6 (caça ao erro)</h3>
+<p>O Dado desenhou: <strong>Editora (0,n)</strong> ◇ publica ◇ <strong>(1,1) Livro</strong>, e leu em voz alta: “cada editora publica muitos livros”. A Dona Íntegra devolveu o desenho com um bilhete: “A leitura está certa. O desenho, não.” Explique o que o Dado errou e como fica o desenho correto.</p>
+<h2 id="gabarito-comentado">10.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que a regra “há armários vagos” deu o <strong>zero</strong>, e a regra “todo aluno tem armário” deu o <strong>um</strong>. Cada frase da regra vira um número.</p>
+<p><strong>Exercício 2:</strong> Pergunta 1: <strong>não</strong> pode existir sem tutor → mínimo <strong>1</strong>. Pergunta 2: <strong>não</strong> pode ter mais de um → máximo <strong>1</strong>. Par <strong>(1,1)</strong>, ao lado de <strong>Tutor</strong>. Pergunta 3: <strong>não</strong>, o tutor só é cadastrado quando traz um animal → mínimo <strong>1</strong>. Pergunta 4: <strong>sim</strong>, vários animais → máximo <strong>n</strong>. Par <strong>(1,n)</strong>, ao lado de <strong>Animal</strong>. Tipo: <strong>um para muitos</strong> (1:N).</p>
+<p><strong>Exercício 3:</strong> a) <strong>Professor</strong>: nome e e-mail. <strong>Turma</strong>: idioma e horário. b) Professor <strong>é responsável por</strong> Turma. c) Pergunta 1 (a partir de uma turma): pode existir sem professor? Não → 1. Pergunta 2: pode ter mais de um? Não → 1. Par <strong>(1,1)</strong> ao lado de <strong>Professor</strong>. Pergunta 3 (a partir de um professor): pode existir sem turma? Sim (os que só dão aula particular) → 0. Pergunta 4: pode ter várias? Sim → n. Par <strong>(0,n)</strong> ao lado de <strong>Turma</strong>. d) <strong>Professor (1,1)</strong> ◇ é responsável por ◇ <strong>(0,n) Turma</strong>. e) “Cada turma tem exatamente um professor responsável. Cada professor é responsável por nenhuma ou muitas turmas.” f) <strong>Um para muitos</strong> (1:N). g) Uma resposta possível:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Professor</td>
+<td>nome</td>
+<td>Nome completo do professor</td>
+<td>Lúcia Prado</td>
+</tr>
+<tr class="even">
+<td>Professor</td>
+<td>e-mail</td>
+<td>Endereço de e-mail para contato</td>
+<td>lucia@escola.exemplo</td>
+</tr>
+<tr class="odd">
+<td>Turma</td>
+<td>idioma</td>
+<td>Idioma ensinado na turma</td>
+<td>Espanhol</td>
+</tr>
+<tr class="even">
+<td>Turma</td>
+<td>horário</td>
+<td>Dia da semana e hora da aula</td>
+<td>Terça, 19h</td>
+</tr>
+</tbody>
+</table>
+<p>Se você quis anotar a regra “cada turma tem um professor responsável” no dicionário, excelente ideia: na Parte 3 o dicionário ganha um espaço para as regras.</p>
+<p><strong>Exercício 4:</strong> Pergunta 1 (a partir de uma disciplina): pode existir sem aluno? Sim (disciplina nova) → 0. Pergunta 2: pode ter vários alunos? Sim → n. Par <strong>(0,n)</strong> ao lado de <strong>Aluno</strong>. Pergunta 3 (a partir de um aluno): pode existir sem disciplina? Não (“uma ou mais”) → 1. Pergunta 4: pode ter várias? Sim → n. Par <strong>(1,n)</strong> ao lado de <strong>Disciplina</strong>. Desenho: <strong>Aluno (0,n)</strong> ◇ se matricula em ◇ <strong>(1,n) Disciplina</strong>. Tipo: <strong>muitos para muitos</strong> (N:N).</p>
+<p><strong>Exercício 5:</strong> a) <strong>1:1</strong>: cada país tem uma capital, e cada cidade é capital de no máximo um país. b) <strong>1:N</strong>: uma mãe pode ter vários filhos; cada filho tem uma mãe biológica. c) <strong>N:N</strong>: um ator atua em vários filmes; um filme tem vários atores. d) <strong>1:1</strong>: cada carro tem uma placa em uso, e cada placa está em um carro só. Se em alguma você pensou diferente e soube explicar a regra que imaginou, ótimo: lembre que a cardinalidade depende da regra.</p>
+<p><strong>Exercício 6:</strong> o Dado trocou os lados. A frase “cada editora publica muitos livros” conta <strong>livros</strong>, então o <strong>(0,n)</strong> tem que ficar ao lado de <strong>Livro</strong>. E “cada livro tem uma editora” conta <strong>editoras</strong>, então o <strong>(1,1)</strong> fica ao lado de <strong>Editora</strong>. Correto: <strong>Editora (1,1)</strong> ◇ publica ◇ <strong>(0,n) Livro</strong>. Do jeito que o Dado desenhou, o croqui diria que cada livro tem muitas editoras e cada editora publica exatamente um livro: o contrário da regra.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>Cardinalidade</strong> é a regra de <strong>quantos com quantos</strong> numa ligação.</li>
+<li>Ela tem duas partes: <strong>mínimo</strong> (0 = opcional, 1 = obrigatório) e <strong>máximo</strong> (1 ou <strong>n</strong>, que quer dizer muitos).</li>
+<li>Escreve-se <strong>(mínimo, máximo)</strong>: só existem quatro pares, (0,1), (1,1), (0,n) e (1,n).</li>
+<li><strong>As quatro perguntas:</strong> a partir de <strong>uma</strong> ocorrência de cada lado, pergunte “pode existir sem?” e “pode ter mais de um?”.</li>
+<li>Nesta apostila (como em Heuser e no brModelo), <strong>o par fica ao lado da entidade que está sendo contada</strong>.</li>
+<li>O <strong>tipo</strong> vem só dos máximos: <strong>1:1</strong>, <strong>1:N</strong> ou <strong>N:N</strong>.</li>
+<li>A cardinalidade <strong>depende das regras de quem usa o banco</strong>. Na dúvida, pergunte.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Lembra das bolinhas pretas do capítulo 8? Elas ficaram esperando explicação. No <strong>Capítulo 11: Tipos de atributo e a chave</strong>, você vai descobrir que nem todo atributo é igual: há os que se dividem em pedaços, os que podem ter vários valores, os que podem ficar vazios, os que se calculam sozinhos. E vai conhecer a bolinha mais importante de todas: a <strong>chave</strong>, que impede que duas fichas se confundam.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>A chave. Finalmente alguém vai falar da minha ferramenta de trabalho favorita.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>A ideia de cardinalidade com mínimo e máximo, e o costume de escrever o par ao lado da entidade contada, seguem o livro de Heuser, que é a base da notação do brModelo. Os materiais abaixo mostram o assunto com outros exemplos.</p>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. O capítulo 2 apresenta a cardinalidade máxima e a mínima, com a notação (mínimo, máximo) usada nesta apostila.</li>
+<li><strong>UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO (Ufes), Departamento de Informática.</strong> <em>Banco de dados: modelagem conceitual</em>, slides de Vítor E. Silva Souza, adaptados de Heuser. Define a cardinalidade como o número de ocorrências de uma entidade que podem estar associadas por um relacionamento, e explica que o mínimo é 0 (opcional) ou 1 (obrigatório). <a href="https://www.inf.ufes.br/~vitorsouza/archive/2020/wp-content/uploads/academia-br-bdep-modelagem.pdf">Abrir os slides</a>.</li>
+<li><strong>UNIVERSIDADE DE SÃO PAULO (USP), e-Disciplinas.</strong> <em>Engenharia de Software, aula 7: diagrama entidade-relacionamento</em>. Mostra os relacionamentos 1:1, 1:N e N:N com pares como (1,1) e (0,1). <a href="https://edisciplinas.usp.br/pluginfile.php/5769869/mod_resource/content/1/ENGSOFT_Aula_07.pdf">Abrir a aula</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE PERNAMBUCO (UFPE), Centro de Informática.</strong> <em>Modelagem conceitual</em>. Apresenta a cardinalidade como a quantidade mínima e máxima de ocorrências numa ligação, e lembra que a representação pode variar entre autores. <a href="https://www.cin.ufpe.br/~asf2/gdi/material/ModelagemConceitual_if685.pdf">Abrir os slides</a>.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 3 apresenta as mesmas ideias com outra convenção de desenho. Bom para comparar e treinar a leitura das legendas.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-9.html">← Relacionamentos</a><a href="capitulo-11.html">Tipos de atributo e a chave →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

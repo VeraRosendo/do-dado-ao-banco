@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos especiais · Do Dado ao Banco</title>
+<meta name="description" content="Parte 2 · Desenhar antes de construir, Capítulo 13: Casos especiais. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Casos especiais · Do Dado ao Banco">
+<meta property="og:description" content="Parte 2 · Desenhar antes de construir, Capítulo 13. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-13.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 2 · Desenhar antes de construir · Capítulo 13</span>
+<h1>Casos especiais</h1>
+<p>Com as quatro peças do MER (entidade, atributo, relacionamento e cardinalidade), mais o atributo de relacionamento e a entidade associativa, você já consegue desenhar a grande maioria dos bancos de dados do mundo. Este capítulo traz <strong>dois casos especiais</strong> que aparecem com frequência e costumam assustar no primeiro encontro. Não precisa: os dois usam peças que você já conhece, só que arrumadas de um jeito diferente.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>“Casos especiais” parece nome de capítulo difícil.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>“Especial” quer dizer que acontece menos. Não que é mais difícil. Respire.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>4 palavras novas</strong>: autorrelacionamento, papel, especialização e generalização. E vai reencontrar a palavra <strong>herança</strong>, que você conhece da vida, num sentido bem parecido.</p>
+</div>
+<h2 id="quando-a-entidade-se-liga-com-ela-mesma">13.1 Quando a entidade se liga com ela mesma</h2>
+<p>A coordenação da Vira-Página teve uma ideia para trazer mais gente: <strong>“indique um amigo”</strong>. Todo leitor pode indicar outras pessoas para se cadastrar. Quem indica três amigos ganha um marcador de página exclusivo.</p>
+<p>Para isso, o banco precisa guardar <strong>quem indicou quem</strong>. Mas repare: quem indica é um <strong>leitor</strong>. Quem é indicado também é um <strong>leitor</strong>. A ligação é entre <strong>Leitor e Leitor</strong>.</p>
+<p>Não precisa criar duas entidades (“Leitor que indica” e “Leitor indicado”). A Ana, que indicou o Pedro, também pode ter sido indicada pela Carla. Ela é uma só, com uma ficha só. O que muda é o <strong>papel</strong> que ela faz em cada indicação.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: autorrelacionamento</strong></p>
+<p><strong>Autorrelacionamento</strong> é um relacionamento que liga <strong>uma entidade com ela mesma</strong>. “Auto” quer dizer “a si mesmo”, como em autorretrato.</p>
+<p>No desenho, as <strong>duas linhas</strong> do losango voltam para o <strong>mesmo retângulo</strong>.</p>
+<p>Na Vira-Página: <strong>Leitor indica Leitor</strong>.</p>
+</div>
+<figure>
+<img src="imagens/p2-autorrelacionamento.png" style="width:95.0%" alt="O retângulo Leitor tem duas linhas que saem dele e chegam ao mesmo losango indica, uma por cima e outra por baixo. Na linha de cima está escrito quem indicou (0,1); na de baixo, indicado (0,n)" />
+<figcaption aria-hidden="true">O retângulo Leitor tem duas linhas que saem dele e chegam ao mesmo losango indica, uma por cima e outra por baixo. Na linha de cima está escrito quem indicou (0,1); na de baixo, indicado (0,n)</figcaption>
+</figure>
+<h3 id="os-papéis-quem-é-quem-na-ligação">Os papéis: quem é quem na ligação</h3>
+<p>Num autorrelacionamento, o desenho precisa dizer <strong>qual linha é qual</strong>. Senão, ninguém sabe se a Ana indicou o Pedro ou se o Pedro indicou a Ana. Para isso, cada linha ganha um nome: o <strong>papel</strong>.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: papel</strong></p>
+<p><strong>Papel</strong> é o nome que diz <strong>como</strong> uma ocorrência participa de uma ligação. É como um crachá numa festa: a mesma pessoa pode estar com o crachá de “anfitriã” numa festa e de “convidada” em outra.</p>
+<p>Na Vira-Página: na ligação <strong>indica</strong>, um leitor faz o papel de <strong>quem indicou</strong> e o outro, o papel de <strong>indicado</strong>.</p>
+</div>
+<h3 id="a-cardinalidade-com-as-quatro-perguntas">A cardinalidade, com as quatro perguntas</h3>
+<p>A cardinalidade funciona igual, só que agora cada par fica <strong>na linha do papel que está sendo contado</strong>:</p>
+<ul>
+<li><strong>Pergunta 1</strong> (a partir de um leitor indicado): ele pode ter chegado sem indicação de ninguém? Sim, a maioria chega sozinha → <strong>0</strong>.</li>
+<li><strong>Pergunta 2</strong>: ele pode ter sido indicado por mais de um leitor? A coordenação decidiu que não: conta só a primeira indicação → <strong>1</strong>. Par <strong>(0,1)</strong>, na linha de <strong>quem indicou</strong>.</li>
+<li><strong>Pergunta 3</strong> (a partir de um leitor que indica): ele pode não ter indicado ninguém? Sim → <strong>0</strong>.</li>
+<li><strong>Pergunta 4</strong>: pode ter indicado vários? Sim, quanto mais, melhor (o marcador!) → <strong>n</strong>. Par <strong>(0,n)</strong>, na linha de <strong>indicado</strong>.</li>
+</ul>
+<p>Leitura em voz alta: “Cada leitor foi indicado por <strong>nenhum ou um</strong> leitor. Cada leitor indicou <strong>de zero a muitos</strong> leitores.”</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma entidade que se liga com ela mesma! Eu já fiz casamento de todo tipo, mas este é o mais econômico: um retângulo só para os dois noivos.</p>
+</div>
+</div>
+<h3 id="outros-autorrelacionamentos-do-dia-a-dia">Outros autorrelacionamentos do dia a dia</h3>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Ligação</strong></th>
+<th><strong>Papéis</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Funcionário</td>
+<td>supervisiona</td>
+<td>supervisor e supervisionado</td>
+</tr>
+<tr class="even">
+<td>Pessoa</td>
+<td>é mãe de</td>
+<td>mãe e filho</td>
+</tr>
+<tr class="odd">
+<td>Disciplina</td>
+<td>é pré-requisito de</td>
+<td>a que vem antes e a que vem depois</td>
+</tr>
+<tr class="even">
+<td>Time</td>
+<td>joga contra</td>
+<td>mandante e visitante</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quando-várias-entidades-têm-muito-em-comum">13.2 Quando várias entidades têm muito em comum</h2>
+<p>A Vira-Página começou a receber <strong>revistas</strong> de doação. Revista é diferente de livro: tem <strong>número da edição</strong> e não tem um autor só. Mas revista também é parecida com livro: tem <strong>código</strong> da etiqueta, tem <strong>título</strong>, fica na estante, pode ser emprestada.</p>
+<p>Se você criar duas entidades separadas, Livro e Revista, vai repetir as mesmas bolinhas (código, título) nas duas, e vai precisar de dois losangos de empréstimo (Leitor pega emprestado Livro, Leitor pega emprestado Revista). Se você juntar tudo numa entidade só, a ficha do livro vai ter um campo “número da edição” sempre vazio, e a da revista, um campo “autor” sempre vazio.</p>
+<p>Existe um caminho do meio, muito elegante: uma entidade <strong>geral</strong>, com o que todos têm em comum, e entidades <strong>específicas</strong>, com o que só cada um tem.</p>
+<figure>
+<img src="imagens/p2-especializacao.png" style="width:95.0%" alt="Um retângulo Item do acervo, com as bolinhas código (preta) e título, está no alto. Abaixo dele, um triângulo com a legenda é um tipo de liga Item do acervo a dois retângulos: Livro, com a bolinha autor, e Revista, com a bolinha edição" />
+<figcaption aria-hidden="true">Um retângulo Item do acervo, com as bolinhas código (preta) e título, está no alto. Abaixo dele, um triângulo com a legenda é um tipo de liga Item do acervo a dois retângulos: Livro, com a bolinha autor, e Revista, com a bolinha edição</figcaption>
+</figure>
+<p>Leia de cima para baixo: <strong>Livro é um tipo de Item do acervo</strong>. <strong>Revista é um tipo de Item do acervo</strong>. O triângulo é a peça nova do desenho, e o seu significado está na própria legenda: <strong>“é um tipo de”</strong>.</p>
+<p>(No desenho, para simplificar, o autor aparece como um atributo de Livro. No croqui completo da Vira-Página, você já sabe, desde o capítulo 10, que Autor é uma entidade, ligada a Livro por uma ligação muitos para muitos.)</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: especialização</strong></p>
+<p><strong>Especialização</strong> é dividir uma entidade geral em <strong>tipos mais específicos</strong>, cada um com os seus atributos próprios. Desenho: um <strong>triângulo</strong> ligando a entidade geral às específicas.</p>
+<p>Na Vira-Página: <strong>Item do acervo</strong> se especializa em <strong>Livro</strong> e <strong>Revista</strong>.</p>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: generalização</strong></p>
+<p><strong>Generalização</strong> é o caminho contrário: juntar entidades parecidas numa entidade geral, com o que elas têm em comum. O desenho é <strong>o mesmo triângulo</strong>.</p>
+<p>Especializar é olhar de cima para baixo (“que tipos de item existem?”). Generalizar é olhar de baixo para cima (“o que livro e revista têm em comum?”). Por isso, muitos livros falam das duas juntas: <strong>generalização/especialização</strong>.</p>
+</div>
+<h3 id="a-herança">A herança</h3>
+<p>Agora vem a parte mais bonita. A entidade Livro, no desenho, só tem a bolinha <strong>autor</strong>. Mas um livro tem código e título, não tem? Tem: ele <strong>herda</strong> esses atributos de Item do acervo.</p>
+<p>É como herança de família: você não precisa comprar de novo a mesa que veio da sua avó. Ela já é sua. Livro não precisa de bolinhas de código e título: elas já são dele, porque ele <strong>é um tipo de</strong> Item do acervo.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: a herança</strong></p>
+<p>Tudo o que está na entidade geral <strong>vale para todas as específicas</strong>: os atributos, a chave e também as ligações.</p>
+<ul>
+<li>Livro <strong>tem</strong> código, título e autor.</li>
+<li>Revista <strong>tem</strong> código, título e edição.</li>
+<li>E o melhor: se você ligar <strong>Leitor pega emprestado Item do acervo</strong>, livros e revistas podem ser emprestados com <strong>um losango só</strong>.</li>
+</ul>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Um losango de empréstimo para tudo o que está na estante. Isso, sim, é organização.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma cerimônia coletiva! Todos os itens do acervo, de uma vez! Economia de bolo!</p>
+</div>
+</div>
+<h3 id="duas-perguntas-sobre-a-especialização">Duas perguntas sobre a especialização</h3>
+<p>Quando desenhar uma especialização, duas perguntas ajudam a deixar a regra clara. Heuser e o brModelo permitem anotar as respostas no desenho:</p>
+<p><strong>Pergunta 1: todo item precisa ser de algum tipo?</strong> Se todo item do acervo for, obrigatoriamente, livro ou revista, a especialização é <strong>total</strong>. Se puder existir um item que não é nenhum dos dois (um mapa, um jogo de tabuleiro), ela é <strong>parcial</strong>.</p>
+<p><strong>Pergunta 2: um item pode ser de dois tipos ao mesmo tempo?</strong> Se não puder (um item é livro <strong>ou</strong> revista, nunca os dois), a especialização é <strong>exclusiva</strong>. Se puder (pense em Pessoa, que pode ser, ao mesmo tempo, Leitor e Voluntário), ela é <strong>compartilhada</strong>.</p>
+<p>Na Vira-Página: a especialização de Item do acervo é <strong>parcial</strong> (a biblioteca também guarda alguns jogos) e <strong>exclusiva</strong> (nada é livro e revista ao mesmo tempo).</p>
+<h3 id="quando-vale-a-pena-especializar">Quando vale a pena especializar</h3>
+<p>Especializar dá trabalho, então só vale a pena quando os tipos têm <strong>atributos próprios</strong> ou <strong>ligações próprias</strong>. Se a única diferença entre livro e revista fosse a palavra “livro” ou “revista”, bastaria um atributo <strong>tipo</strong> em Item do acervo. As aulas de projeto de banco de dados da UFPE trazem esse critério: atributo ou especialização? Se o tipo traz informações e ligações próprias, especialize; se não, use um atributo.</p>
+<h2 id="para-os-curiosos-a-entidade-que-depende-de-outra">13.3 Para os curiosos: a entidade que depende de outra</h2>
+<div class="caixa guarde">
+<p><strong>💡 Uma curiosidade, sem cobrança</strong></p>
+<p>Alguns livros falam de <strong>entidade fraca</strong>: uma entidade que <strong>só existe por causa de outra</strong> e que, sozinha, não tem uma chave própria. Exemplo clássico: os <strong>dependentes</strong> de um funcionário num plano de saúde. O dependente “Joãozinho” só faz sentido ligado ao funcionário; dois funcionários diferentes podem ter, cada um, um dependente chamado Joãozinho. Ele é identificado pelo <strong>funcionário</strong> mais o <strong>nome</strong>.</p>
+<p>Na notação de Heuser e do brModelo, isso aparece como um <strong>identificador externo</strong>: parte da chave vem da entidade da qual ela depende. Você não vai precisar disso na Vira-Página, mas, se encontrar a expressão por aí, já sabe do que se trata.</p>
+</div>
+<h2 id="pegadinhas">13.4 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: criar duas entidades iguais</strong></p>
+<p>“Leitor que indica” e “Leitor indicado” como dois retângulos. É a mesma pessoa, com a mesma ficha: duplicar cria <strong>redundância</strong> (capítulo 3). Uma entidade só, com o autorrelacionamento.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: autorrelacionamento sem papéis</strong></p>
+<p>As duas linhas saindo do mesmo retângulo, sem nome. Ninguém sabe quem indicou quem. Num autorrelacionamento, os <strong>papéis são obrigatórios</strong>.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: repetir os atributos herdados</strong></p>
+<p>Desenhar código e título em Item do acervo <strong>e de novo</strong> em Livro e em Revista. Herança quer dizer que não precisa: o que está em cima vale para baixo. Repetir confunde e pode gerar <strong>inconsistência</strong> (e se alguém mudar um e esquecer o outro?).</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: especializar sem motivo</strong></p>
+<p>Criar Livro Infantil, Livro Adulto e Livro Juvenil como especializações, sem que nenhum deles tenha atributo ou ligação própria. Isso é um atributo <strong>faixa etária</strong> em Livro, e não três retângulos novos.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 5: especialização é relacionamento</strong></p>
+<p>O triângulo não é um losango. O losango diz que duas coisas <strong>diferentes</strong> se ligam (“Leitor pega emprestado Livro”). O triângulo diz que uma coisa <strong>é um tipo da outra</strong> (“Livro é um Item do acervo”). Teste com a frase: se a frase “<strong>X é um tipo de Y</strong>” fizer sentido, é especialização. Se precisar de um verbo de ação, é relacionamento.</p>
+</div>
+<h2 id="exercícios">13.5 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<blockquote>
+<p>“Numa empresa, cada <strong>funcionário</strong> pode ter um supervisor, que também é funcionário. Um supervisor pode supervisionar vários funcionários. O diretor não tem supervisor.”</p>
+</blockquote>
+<ul>
+<li><strong>Entidade:</strong> Funcionário (uma só).</li>
+<li><strong>Autorrelacionamento:</strong> Funcionário <strong>supervisiona</strong> Funcionário.</li>
+<li><strong>Papéis:</strong> supervisor e supervisionado.</li>
+<li><strong>Quatro perguntas:</strong> um funcionário pode não ter supervisor? Sim (o diretor) → 0. Pode ter mais de um? Não → 1. <strong>(0,1)</strong> na linha de <strong>supervisor</strong>. Um funcionário pode não supervisionar ninguém? Sim → 0. Vários? Sim → n. <strong>(0,n)</strong> na linha de <strong>supervisionado</strong>.</li>
+<li><strong>Leitura:</strong> “Cada funcionário tem nenhum ou um supervisor. Cada funcionário supervisiona de zero a muitos funcionários.”</li>
+</ul>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<blockquote>
+<p>“Num curso, algumas disciplinas exigem que o aluno já tenha feito outras antes. Uma disciplina pode exigir várias anteriores, e pode ser exigida por várias seguintes. Há disciplinas que não exigem nenhuma, e disciplinas que não são exigidas por nenhuma.”</p>
+</blockquote>
+<ul>
+<li><strong>Entidade:</strong> ________</li>
+<li><strong>Autorrelacionamento:</strong> Disciplina ________ Disciplina.</li>
+<li><strong>Papéis:</strong> ________ e ________.</li>
+<li><strong>Cardinalidade:</strong> (____,____) e (____,____).</li>
+<li><strong>Tipo da ligação:</strong> ________.</li>
+</ul>
+<h3 id="exercício-3-sozinho-especialização">Exercício 3 (sozinho: especialização)</h3>
+<blockquote>
+<p>“Uma clínica veterinária guarda, de cada <strong>animal</strong>, um código, o nome e a data de nascimento. Para os <strong>cães</strong>, guarda também o porte (pequeno, médio ou grande). Para os <strong>gatos</strong>, se ele sai de casa ou não. A clínica só atende cães e gatos.”</p>
+</blockquote>
+<ol type="a">
+<li><p>Qual é a entidade geral? Quais são as específicas?</p></li>
+<li><p>Que atributos ficam em cada uma?</p></li>
+<li><p>A especialização é total ou parcial? Exclusiva ou compartilhada?</p></li>
+<li><p>Desenhe o croqui.</p></li>
+<li><p>Se a clínica quiser registrar as <strong>consultas</strong>, com quem a entidade Veterinário se liga: com Animal, com Cão ou com Gato? Por quê?</p></li>
+</ol>
+<h3 id="exercício-4-autorrelacionamento-ou-não">Exercício 4 (autorrelacionamento ou não?)</h3>
+<p>Diga se cada caso é um autorrelacionamento. Se for, escreva os papéis.</p>
+<ol type="a">
+<li><p>Pessoa <strong>é casada com</strong> Pessoa.</p></li>
+<li><p>Leitor <strong>pega emprestado</strong> Livro.</p></li>
+<li><p>Cidade <strong>faz fronteira com</strong> Cidade.</p></li>
+<li><p>Usuário <strong>segue</strong> Usuário (numa rede social).</p></li>
+</ol>
+<h3 id="exercício-5-especializar-ou-usar-um-atributo">Exercício 5 (especializar ou usar um atributo?)</h3>
+<p>Para cada caso, diga se vale a pena especializar ou se basta um atributo <strong>tipo</strong>:</p>
+<ol type="a">
+<li><p>Funcionários <strong>CLT</strong> (com carteira assinada, salário e férias) e <strong>terceirizados</strong> (com a empresa terceirizada e o número do contrato).</p></li>
+<li><p>Produtos de cor <strong>azul</strong>, <strong>verde</strong> e <strong>vermelha</strong> numa loja de camisetas.</p></li>
+<li><p>Veículos de uma frota: <strong>carros</strong> (com número de portas) e <strong>caminhões</strong> (com capacidade de carga e número de eixos).</p></li>
+</ol>
+<h2 id="gabarito-comentado">13.6 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare como o diretor, “que não tem supervisor”, gerou o <strong>zero</strong> do mínimo. Uma única exceção no texto muda o número.</p>
+<p><strong>Exercício 2:</strong> entidade: <strong>Disciplina</strong>. Autorrelacionamento: Disciplina <strong>é pré-requisito de</strong> Disciplina. Papéis: <strong>pré-requisito</strong> (a que vem antes) e <strong>seguinte</strong> (a que vem depois). Cardinalidade: <strong>(0,n)</strong> e <strong>(0,n)</strong>: uma disciplina pode não exigir nenhuma ou exigir várias, e pode não ser exigida por nenhuma ou ser exigida por várias. Tipo: <strong>muitos para muitos</strong> (N:N), com a entidade ligada a ela mesma.</p>
+<p><strong>Exercício 3:</strong> a) Geral: <strong>Animal</strong>. Específicas: <strong>Cão</strong> e <strong>Gato</strong>. b) Animal: código (chave), nome, data de nascimento. Cão: porte. Gato: sai de casa. c) <strong>Total</strong>: a clínica só atende cães e gatos, então todo animal é um dos dois. <strong>Exclusiva</strong>: nenhum animal é cão e gato ao mesmo tempo. d) Retângulo <strong>Animal</strong> no alto, com as três bolinhas; triângulo com a legenda <strong>é um tipo de</strong>; retângulos <strong>Cão</strong> (bolinha porte) e <strong>Gato</strong> (bolinha sai de casa). e) Com <strong>Animal</strong>: veterinário atende cães e gatos. Ligando com a entidade geral, um losango só resolve, e Cão e Gato herdam a ligação.</p>
+<p><strong>Exercício 4:</strong> a) <strong>Sim</strong>: papéis <strong>cônjuge</strong> e <strong>cônjuge</strong>. É um caso curioso, em que os dois papéis têm o mesmo nome, porque a ligação é igual dos dois lados. b) <strong>Não</strong>: são duas entidades diferentes. c) <strong>Sim</strong>: papéis <strong>cidade</strong> e <strong>cidade vizinha</strong>. d) <strong>Sim</strong>: papéis <strong>seguidor</strong> e <strong>seguido</strong>. E repare: aqui a ligação não é igual dos dois lados (eu posso seguir alguém que não me segue).</p>
+<p><strong>Exercício 5:</strong> a) <strong>Especializar</strong>: cada tipo tem atributos próprios (salário e férias de um lado; empresa e contrato do outro). b) <strong>Atributo</strong>: cor não traz nenhuma informação nova nem ligação própria; é só um campo <strong>cor</strong> em Produto. c) <strong>Especializar</strong>: carros e caminhões têm atributos próprios.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>Autorrelacionamento:</strong> uma entidade ligada com <strong>ela mesma</strong>. As duas linhas voltam ao mesmo retângulo. Ex.: Leitor indica Leitor.</li>
+<li><strong>Papel:</strong> o nome de cada linha num autorrelacionamento (quem indicou, indicado). É <strong>obrigatório</strong> nesse caso.</li>
+<li>A cardinalidade funciona igual, com o par na linha do papel que está sendo contado.</li>
+<li><strong>Especialização/generalização:</strong> uma entidade geral e tipos específicos, ligados por um <strong>triângulo</strong> (“é um tipo de”).</li>
+<li><strong>Herança:</strong> os atributos e as ligações da entidade geral valem para todas as específicas.</li>
+<li>A especialização pode ser <strong>total ou parcial</strong> e <strong>exclusiva ou compartilhada</strong>.</li>
+<li>Só vale a pena especializar se os tipos tiverem <strong>atributos ou ligações próprias</strong>. Senão, basta um atributo <strong>tipo</strong>.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Você já tem todas as peças. Falta juntar tudo. No <strong>Capítulo 14: Do texto ao diagrama</strong>, o último da Parte 2, você vai receber um texto contando como a Vira-Página funciona e vai transformá-lo, em <strong>quatro passos</strong>, no croqui completo da biblioteca, com o dicionário de dados inteiro. É o seu primeiro projeto de banco de dados de verdade.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Projeto de verdade! Vou chamar a minha família toda para ver!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>A sua família toda é você mesmo, Dado. Em três números diferentes.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>O autorrelacionamento com papéis e a generalização/especialização estão no livro de Heuser e nos slides abertos baseados nele.</p>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. O capítulo 2 apresenta o autorrelacionamento com papéis, a generalização/especialização (total ou parcial, exclusiva ou compartilhada) e o identificador externo.</li>
+<li><strong>UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO (Ufes), Departamento de Informática.</strong> <em>Banco de dados: modelagem conceitual</em>, slides de Vítor E. Silva Souza. Trazem o autorrelacionamento e a generalização/especialização. <a href="https://www.inf.ufes.br/~vitorsouza/archive/2020/wp-content/uploads/academia-br-bdep-modelagem.pdf">Abrir os slides</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE PERNAMBUCO (UFPE), Centro de Informática.</strong> <em>Construção de diagramas ER</em>. Discute “atributo ou generalização/especialização?”, com o exemplo do tipo de cliente. <a href="https://www.cin.ufpe.br/~if685/ConstrucaoDiagramaER.pdf">Abrir os slides</a>.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 3 apresenta os papéis nos relacionamentos recursivos (como supervisor e supervisionado) e as entidades fracas; o capítulo 4 trata da especialização e da generalização, com outra notação.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-12.html">← Quando a informação é da ligação</a><a href="capitulo-14.html">Do texto ao diagrama →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

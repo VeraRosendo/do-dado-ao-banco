@@ -4,7 +4,7 @@ parte: Parte 1 · Antes das tabelas
 numero: Capítulo 7
 arquivo: capitulo-7.html
 anterior: capitulo-6.html|Codd e os balõezinhos
-proximo: |Parte 2: Entidades e atributos
+proximo: capitulo-8.html|Entidades e atributos
 ---
 
 Este capítulo é um passeio. Não tem palavra difícil para decorar nem conta para fazer: são curiosidades para quem gosta de saber **como as coisas funcionam por aí**. Se quiser, pode até pular e voltar depois. Mas aposto que você vai ler.

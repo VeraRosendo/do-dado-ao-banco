@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando a informação é da ligação · Do Dado ao Banco</title>
+<meta name="description" content="Parte 2 · Desenhar antes de construir, Capítulo 12: Quando a informação é da ligação. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Quando a informação é da ligação · Do Dado ao Banco">
+<meta property="og:description" content="Parte 2 · Desenhar antes de construir, Capítulo 12. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-12.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 2 · Desenhar antes de construir · Capítulo 12</span>
+<h1>Quando a informação é da ligação</h1>
+<p>Desde o capítulo 2, a Vira-Página anota no caderno: quem pegou, qual livro, <strong>em que dia</strong>. O “quem” virou a entidade Leitor. O “qual livro” virou a entidade Livro. A ligação entre os dois virou o losango <strong>pega emprestado</strong>. Mas e o “em que dia”? Até agora, a <strong>data do empréstimo</strong> não tem onde morar.</p>
+<p>Este capítulo resolve esse mistério. E, de quebra, mostra o momento em que um losango cresce tanto que precisa virar retângulo.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Fácil! A data vai na ficha do leitor.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>A Ana pegou cinco livros este ano. Em cinco datas diferentes. Qual delas vai na ficha dela?</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>…a mais bonita?</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>2 palavras novas</strong>: atributo de relacionamento e entidade associativa. E vai aprender um teste muito útil para descobrir <strong>de quem é</strong> uma informação: o <strong>teste do fixa e varia</strong>.</p>
+</div>
+<h2 id="uma-informação-que-não-é-de-ninguém-sozinho">12.1 Uma informação que não é de ninguém sozinho</h2>
+<p>Olhe para a tabela de empréstimos da Vira-Página:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Leitor</strong></th>
+<th><strong>Livro</strong></th>
+<th><strong>Data do empréstimo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana</td>
+<td>Dom Casmurro</td>
+<td>03/03</td>
+</tr>
+<tr class="even">
+<td>Ana</td>
+<td>O Cortiço</td>
+<td>15/04</td>
+</tr>
+<tr class="odd">
+<td>Pedro</td>
+<td>Dom Casmurro</td>
+<td>20/05</td>
+</tr>
+</tbody>
+</table>
+<p>Tente colocar a data na ficha da <strong>Ana</strong>. Qual data? 03/03 ou 15/04? Ela tem duas. Não cabe.</p>
+<p>Tente colocar a data na ficha do <strong>Dom Casmurro</strong>. Qual? 03/03 (com a Ana) ou 20/05 (com o Pedro)? Também tem duas. Também não cabe.</p>
+<p>Agora olhe para o <strong>par</strong>: (Ana, Dom Casmurro). Esse par tem <strong>uma</strong> data: 03/03. O par (Ana, O Cortiço) tem uma: 15/04. O par (Pedro, Dom Casmurro), uma: 20/05.</p>
+<p>A data não é da Ana. Não é do livro. É <strong>do encontro dos dois</strong>.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma data que só existe porque os dois se encontraram! Como o aniversário de namoro! Não é dele, não é dela: é deles!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Pela primeira vez, a comparação romântica está tecnicamente correta.</p>
+</div>
+</div>
+<h2 id="o-teste-do-fixa-e-varia">12.2 O teste do fixa e varia</h2>
+<p>Para descobrir <strong>de quem</strong> é uma informação, existe um teste simples. Você <strong>fixa</strong> um lado e <strong>varia</strong> o outro, e observa se a informação muda.</p>
+<p><strong>Rodada 1: fixe o leitor.</strong> Fique só com a Ana e varie os livros. A data mudou? Sim: 03/03 com um livro, 15/04 com outro. Então a data <strong>não é só da Ana</strong>.</p>
+<p><strong>Rodada 2: fixe o livro.</strong> Fique só com o Dom Casmurro e varie os leitores. A data mudou? Sim: 03/03 com a Ana, 20/05 com o Pedro. Então a data <strong>não é só do livro</strong>.</p>
+<p><strong>Rodada 3: fixe os dois.</strong> Ana <strong>e</strong> Dom Casmurro juntos. Quantas datas? <strong>Uma</strong>. Então a data <strong>é do par</strong>, ou seja, <strong>da ligação</strong>.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: o teste do fixa e varia</strong></p>
+<ul>
+<li>Se a informação <strong>não muda</strong> quando você fixa <strong>um lado</strong>, ela é <strong>daquele lado</strong> (atributo da entidade).</li>
+<li>Se ela <strong>muda</strong> dos dois jeitos, mas <strong>fica uma só</strong> quando você fixa <strong>os dois</strong>, ela é <strong>da ligação</strong> (atributo do relacionamento).</li>
+</ul>
+<p>Faça o teste com o <strong>nome</strong> da Ana: fixe a Ana e varie os livros. O nome muda? Não: é sempre Ana. Então o nome é dela, do Leitor. Funciona.</p>
+</div>
+<h2 id="o-atributo-que-mora-no-losango">12.3 O atributo que mora no losango</h2>
+<p>Agora que você sabe que a data é da ligação, o desenho é simples: a bolinha fica <strong>presa ao losango</strong>, e não a um retângulo.</p>
+<figure>
+<img src="imagens/p2-atributo-relacionamento.png" style="width:95.0%" alt="Leitor ligado ao losango pega emprestado, ligado a Livro, com (0,n) dos dois lados. Uma bolinha chamada data do empréstimo está presa ao losango" />
+<figcaption aria-hidden="true">Leitor ligado ao losango pega emprestado, ligado a Livro, com (0,n) dos dois lados. Uma bolinha chamada data do empréstimo está presa ao losango</figcaption>
+</figure>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: atributo de relacionamento</strong></p>
+<p><strong>Atributo de relacionamento</strong> é uma informação que <strong>pertence à ligação</strong>, e não a nenhuma das entidades sozinha. No desenho, a bolinha fica <strong>presa ao losango</strong>.</p>
+<p>Na Vira-Página: <strong>data do empréstimo</strong>, presa ao losango <strong>pega emprestado</strong>.</p>
+</div>
+<p>Repare também na cardinalidade do desenho: <strong>(0,n)</strong> dos dois lados. Faça as quatro perguntas do capítulo 10:</p>
+<ul>
+<li>Um livro pode nunca ter sido emprestado? Sim (chegou ontem) → 0. Pode ter sido emprestado a vários leitores? Sim, ao longo do tempo → n. Par <strong>(0,n)</strong> ao lado de Leitor.</li>
+<li>Um leitor pode nunca ter pegado nada? Sim (acabou de se cadastrar) → 0. Pode ter pegado vários? Sim → n. Par <strong>(0,n)</strong> ao lado de Livro.</li>
+</ul>
+<p>É uma ligação <strong>muitos para muitos</strong> (N:N). E não é por acaso: atributos de relacionamento aparecem principalmente nas ligações muitos para muitos, porque é nelas que a informação não cabe em nenhum dos lados.</p>
+<p>Outros exemplos do dia a dia:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Ligação</strong></th>
+<th><strong>Informação da ligação</strong></th>
+<th><strong>Por que não é de um lado só</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aluno <strong>cursa</strong> Disciplina</td>
+<td>nota</td>
+<td>A Carla tem uma nota em cada disciplina; cada disciplina tem uma nota para cada aluno</td>
+</tr>
+<tr class="even">
+<td>Ator <strong>atua em</strong> Filme</td>
+<td>nome do personagem</td>
+<td>O mesmo ator faz personagens diferentes em cada filme</td>
+</tr>
+<tr class="odd">
+<td>Cliente <strong>compra</strong> Produto</td>
+<td>quantidade</td>
+<td>O mesmo cliente compra quantidades diferentes de cada produto</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quando-o-losango-não-dá-conta">12.4 Quando o losango não dá conta</h2>
+<p>O atributo no losango resolveu a data. Mas a coordenação da Vira-Página trouxe duas novidades:</p>
+<p><strong>Novidade 1: “A Ana gostou tanto do Dom Casmurro que pegou de novo em outubro.”</strong> Agora o par (Ana, Dom Casmurro) apareceu <strong>duas vezes</strong>: uma em março, outra em outubro. Só que um losango guarda <strong>cada par uma vez só</strong>: ele diz se a Ana e o Dom Casmurro estão ligados ou não. Não tem como dizer “estão ligados duas vezes, em duas datas”.</p>
+<p><strong>Novidade 2: “Queremos saber qual voluntário registrou cada empréstimo.”</strong> Para isso, o empréstimo precisaria se <strong>ligar</strong> ao Voluntário. Mas lembre da regra do sanduíche, do capítulo 9: losangos só se ligam a <strong>retângulos</strong>. Um losango não pode se ligar a outro losango.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Socorro! Eu não posso ter um losango como padrinho! Seria um padrinho de padrinho! A cerimônia viraria uma bagunça!</p>
+</div>
+</div>
+<p>As duas novidades pedem a mesma coisa: que o empréstimo deixe de ser só uma ligação e passe a ser tratado como <strong>uma coisa</strong>, com ficha própria. Uma coisa pode se repetir (dois empréstimos, duas fichas) e pode se ligar a outras coisas (ao voluntário que registrou).</p>
+<h2 id="a-entidade-associativa-o-losango-que-vira-retângulo">12.5 A entidade associativa: o losango que vira retângulo</h2>
+<p>A solução tem um nome e um desenho muito expressivo: você <strong>desenha um retângulo em volta do losango</strong>. O losango continua ali, porque a ligação entre Leitor e Livro continua existindo. Mas agora, por fora, ele é também um retângulo, e retângulos podem se ligar a outros losangos.</p>
+<figure>
+<img src="imagens/p2-entidade-associativa.png" style="width:95.0%" alt="O losango Empréstimo aparece dentro de um retângulo, ligado a Leitor e a Livro com (0,n) dos dois lados. Uma bolinha data está presa ao retângulo. Abaixo, o retângulo-losango Empréstimo se liga ao losango registra, que se liga a Voluntário: (0,n) perto de Empréstimo e (1,1) perto de Voluntário" />
+<figcaption aria-hidden="true">O losango Empréstimo aparece dentro de um retângulo, ligado a Leitor e a Livro com (0,n) dos dois lados. Uma bolinha data está presa ao retângulo. Abaixo, o retângulo-losango Empréstimo se liga ao losango registra, que se liga a Voluntário: (0,n) perto de Empréstimo e (1,1) perto de Voluntário</figcaption>
+</figure>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: entidade associativa</strong></p>
+<p><strong>Entidade associativa</strong> é um <strong>relacionamento que passa a ser tratado como entidade</strong>. Ele continua ligando as entidades de antes, mas agora também pode ter a sua própria ficha e se <strong>ligar a outras entidades</strong>.</p>
+<p>No brModelo, ela é desenhada como <strong>um losango dentro de um retângulo</strong>.</p>
+<p>Na Vira-Página: <strong>Empréstimo</strong>, que liga Leitor e Livro e, ao mesmo tempo, se liga a Voluntário pelo losango <strong>registra</strong>.</p>
+</div>
+<p>Leia o desenho com calma, parte por parte:</p>
+<ol type="1">
+<li><strong>Empréstimo liga Leitor e Livro</strong>, com (0,n) dos dois lados: a mesma ligação muitos para muitos de antes.</li>
+<li><strong>Empréstimo tem o atributo data</strong>: cada empréstimo tem a sua data. Como a Ana pode pegar o mesmo livro em datas diferentes, cada empréstimo é reconhecido pelo <strong>leitor, pelo livro e pela data</strong> juntos. São duas fichas diferentes: (Ana, Dom Casmurro, março) e (Ana, Dom Casmurro, outubro).</li>
+<li><strong>Empréstimo se liga a Voluntário</strong> pelo losango <strong>registra</strong>. As quatro perguntas: um empréstimo pode existir sem voluntário? Não → 1. Pode ter mais de um? Não → 1. Par <strong>(1,1)</strong> ao lado de Voluntário. Um voluntário pode não ter registrado nenhum? Sim → 0. Pode ter registrado vários? Sim → n. Par <strong>(0,n)</strong> ao lado de Empréstimo.</li>
+</ol>
+<p>Leitura em voz alta: “Cada empréstimo é registrado por exatamente um voluntário. Cada voluntário registra de zero a muitos empréstimos.”</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Agora sim. Cada empréstimo tem ficha, data e responsável. Eu consigo dormir.</p>
+</div>
+</div>
+<h3 id="um-outro-jeito-de-desenhar-a-mesma-coisa">Um outro jeito de desenhar a mesma coisa</h3>
+<p>Alguns professores e livros preferem não usar o losango dentro do retângulo. Eles desenham <strong>Empréstimo como uma entidade comum</strong> (um retângulo simples) e ligam ela a Leitor e a Livro com dois relacionamentos um para muitos:</p>
+<ul>
+<li>Leitor <strong>faz</strong> Empréstimo: cada empréstimo é de um leitor; cada leitor faz vários.</li>
+<li>Empréstimo <strong>inclui</strong> Livro: cada empréstimo é de um livro; cada livro aparece em vários empréstimos.</li>
+</ul>
+<p>Os dois desenhos dizem <strong>a mesma coisa</strong> e, na Parte 3, viram as mesmas tabelas. As aulas de projeto de banco de dados da Universidade Federal de Pernambuco, por exemplo, mostram essa equivalência. Use o que o seu professor ou a sua equipe preferir; nesta apostila, usamos o losango dentro do retângulo porque ele lembra, só de olhar, que a coisa nasceu de uma ligação.</p>
+<h2 id="como-decidir-atributo-losango-ou-retângulo">12.6 Como decidir: atributo, losango ou retângulo?</h2>
+<p>Você agora tem três lugares possíveis para uma informação. Use este roteiro, na ordem:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Pergunta</strong></th>
+<th><strong>Se a resposta for sim</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Fixando <strong>um lado</strong> só, a informação fica igual?</td>
+<td>Ela é <strong>atributo daquela entidade</strong></td>
+</tr>
+<tr class="even">
+<td>2. Ela só fica igual fixando <strong>os dois lados</strong>?</td>
+<td>Ela é <strong>atributo do relacionamento</strong> (bolinha no losango)</td>
+</tr>
+<tr class="odd">
+<td>3. O mesmo par pode se repetir no tempo, <strong>ou</strong> a ligação precisa se ligar a outra entidade?</td>
+<td>O relacionamento vira <strong>entidade associativa</strong> (losango dentro do retângulo)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pegadinhas">12.7 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: a data na ficha do leitor</strong></p>
+<p>É o primeiro impulso de todo mundo, inclusive do Dado. Mas o leitor tem várias datas, uma para cada empréstimo. Faça o teste do fixa e varia: fixou a Ana, a data mudou? Então não é dela.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: “data do último empréstimo” na ficha do livro</strong></p>
+<p>Parece esperto: cada livro tem um último empréstimo só. Mas você perde todo o histórico. Quem pegou antes? Quantas vezes o livro saiu? E, se a data é a do último, ela é <strong>derivada</strong> (capítulo 11): dá para descobrir olhando os empréstimos. Guarde todos os empréstimos e calcule o último.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: ligar losango com losango</strong></p>
+<p>“Pega emprestado” ligado direto ao losango “registra”. Não pode: a regra do sanduíche vale sempre. Se uma ligação precisa se ligar a outra coisa, ela primeiro vira <strong>entidade associativa</strong> (ganha o retângulo em volta).</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: transformar todo losango em associativa</strong></p>
+<p>A entidade associativa é a solução para um problema específico (par que se repete ou ligação que precisa se ligar a outra). Se nenhum dos dois acontece, o losango simples, talvez com um atributo, resolve. Não complique o desenho sem motivo.</p>
+</div>
+<h2 id="exercícios">12.8 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<blockquote>
+<p>“Na escola, cada aluno cursa várias disciplinas, e cada disciplina tem vários alunos. A escola quer guardar a <strong>nota final</strong> de cada aluno em cada disciplina.”</p>
+</blockquote>
+<p>Teste do fixa e varia com a nota:</p>
+<ul>
+<li>Fixe a Carla e varie as disciplinas: a nota muda (8 em Matemática, 9 em História). <strong>Não é só da Carla.</strong></li>
+<li>Fixe Matemática e varie os alunos: a nota muda (8 da Carla, 6 do Bruno). <strong>Não é só da disciplina.</strong></li>
+<li>Fixe Carla <strong>e</strong> Matemática: uma nota só, 8. <strong>É da ligação.</strong></li>
+</ul>
+<p>Desenho: <strong>Aluno (0,n)</strong> ◇ cursa ◇ <strong>(1,n) Disciplina</strong>, com a bolinha <strong>nota final</strong> presa ao losango <strong>cursa</strong>. (A cardinalidade depende das regras da escola; aqui, toda disciplina pode estar vazia, e todo aluno cursa pelo menos uma.)</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<blockquote>
+<p>“Numa academia, os alunos se inscrevem em aulas (pilates, dança, natação). A academia quer guardar o <strong>nome</strong> de cada aula, o <strong>telefone</strong> de cada aluno e a <strong>data de inscrição</strong> de cada aluno em cada aula.”</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Informação</strong></th>
+<th><strong>Fixando o aluno, muda?</strong></th>
+<th><strong>Fixando a aula, muda?</strong></th>
+<th><strong>É de quem?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nome da aula</td>
+<td>________</td>
+<td>Não</td>
+<td>Aula</td>
+</tr>
+<tr class="even">
+<td>telefone</td>
+<td>Não</td>
+<td>________</td>
+<td>________</td>
+</tr>
+<tr class="odd">
+<td>data de inscrição</td>
+<td>________</td>
+<td>________</td>
+<td>________</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-3-sozinho-duas-entidades-um-relacionamento-com-atributo">Exercício 3 (sozinho: duas entidades, um relacionamento com atributo)</h3>
+<blockquote>
+<p>“Uma loja de roupas quer guardar o nome e o telefone de cada <strong>cliente</strong>, e a descrição e o preço de cada <strong>produto</strong>. Um cliente pode comprar vários produtos, e um produto pode ser comprado por vários clientes. A loja quer saber <strong>quantas unidades</strong> de cada produto cada cliente comprou.”</p>
+</blockquote>
+<ol type="a">
+<li><p>Quais são as entidades, os atributos de cada uma e o relacionamento?</p></li>
+<li><p>Escreva a cardinalidade (as quatro perguntas). Considere que um cliente só é cadastrado quando compra algo, e que há produtos que ninguém comprou ainda.</p></li>
+<li><p>Onde mora a <strong>quantidade</strong>? Use o teste do fixa e varia.</p></li>
+<li><p>Desenhe o croqui e monte o dicionário de dados (com a coluna Tipo).</p></li>
+</ol>
+<h3 id="exercício-4-agora-vira-associativa">Exercício 4 (agora vira associativa?)</h3>
+<p>Continue o exercício 3. A loja contou duas novidades:</p>
+<ul>
+<li>“O mesmo cliente volta e compra o mesmo produto outras vezes, e queremos guardar cada compra com a sua data.”</li>
+<li>“Queremos saber qual <strong>vendedor</strong> atendeu cada compra.”</li>
+</ul>
+<ol type="a">
+<li><p>Por que o losango simples não dá mais conta?</p></li>
+<li><p>Desenhe a solução com uma entidade associativa <strong>Compra</strong> e o relacionamento com <strong>Vendedor</strong>. Escreva a cardinalidade de Compra com Vendedor.</p></li>
+</ol>
+<h3 id="exercício-5-de-quem-é">Exercício 5 (de quem é?)</h3>
+<p>Para cada informação, diga se é atributo da primeira entidade, da segunda ou da ligação:</p>
+<ol type="a">
+<li><p>Médico <strong>atende</strong> Paciente: a <strong>especialidade</strong> do médico.</p></li>
+<li><p>Médico <strong>atende</strong> Paciente: a <strong>data da consulta</strong>.</p></li>
+<li><p>Ator <strong>atua em</strong> Filme: o <strong>ano de lançamento</strong> do filme.</p></li>
+<li><p>Ator <strong>atua em</strong> Filme: o <strong>cachê</strong> que o ator recebeu por aquele filme.</p></li>
+</ol>
+<h2 id="gabarito-comentado">12.9 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que a nota passou pelas três rodadas do teste do jeito clássico: muda fixando um lado, muda fixando o outro, fica uma só fixando os dois.</p>
+<p><strong>Exercício 2:</strong> nome da aula: fixando o aluno, <strong>muda</strong> (o mesmo aluno faz pilates e dança) → é da <strong>Aula</strong>. Telefone: fixando a aula, <strong>muda</strong> (cada aluno da aula tem o seu telefone) → é do <strong>Aluno</strong>. Data de inscrição: fixando o aluno, <strong>muda</strong>; fixando a aula, <strong>muda</strong> → é <strong>da ligação</strong> (atributo do relacionamento se inscreve em).</p>
+<p><strong>Exercício 3:</strong> a) <strong>Cliente</strong>: nome, telefone. <strong>Produto</strong>: descrição, preço. Relacionamento: Cliente <strong>compra</strong> Produto. b) Pergunta 1 (a partir de um produto): pode não ter cliente? Sim (ninguém comprou ainda) → 0. Vários? Sim → n. Par <strong>(0,n)</strong> ao lado de <strong>Cliente</strong>. Pergunta 3 (a partir de um cliente): pode não ter produto? Não (só é cadastrado quando compra) → 1. Vários? Sim → n. Par <strong>(1,n)</strong> ao lado de <strong>Produto</strong>. Tipo: <strong>N:N</strong>. c) Fixando o cliente, a quantidade muda (2 camisetas, 1 calça). Fixando o produto, muda (a Carla levou 2 camisetas, o Bruno levou 5). Fixando os dois, é uma só. Então a quantidade é <strong>atributo do relacionamento compra</strong>. d) <strong>Cliente (0,n)</strong> ◇ compra ◇ <strong>(1,n) Produto</strong>, com a bolinha <strong>quantidade</strong> no losango. Dicionário, uma resposta possível:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade ou relacionamento</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>Tipo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cliente</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome completo do cliente</td>
+<td>Carla Dias</td>
+</tr>
+<tr class="even">
+<td>Cliente</td>
+<td>telefone</td>
+<td>Comum</td>
+<td>Telefone para contato</td>
+<td>(27) 95555-0005</td>
+</tr>
+<tr class="odd">
+<td>Produto</td>
+<td>descrição</td>
+<td>Comum</td>
+<td>Como o produto aparece na etiqueta</td>
+<td>Camiseta branca P</td>
+</tr>
+<tr class="even">
+<td>Produto</td>
+<td>preço</td>
+<td>Comum</td>
+<td>Preço de uma unidade, em reais</td>
+<td>49,90</td>
+</tr>
+<tr class="odd">
+<td>compra (relacionamento)</td>
+<td>quantidade</td>
+<td>Comum</td>
+<td>Unidades daquele produto levadas pelo cliente</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Repare que a primeira coluna do dicionário agora pode ter o nome de um <strong>relacionamento</strong>, porque ele também tem atributo. E faltou uma chave em Cliente e em Produto! Se você criou um <strong>código</strong> para cada um, parabéns: aplicou o capítulo 11 sem ninguém pedir.</p>
+<p><strong>Exercício 4:</strong> a) Por dois motivos: o par (Carla, Camiseta) agora se <strong>repete</strong> em datas diferentes, e o losango guarda cada par uma vez só; e a compra precisa se <strong>ligar</strong> a Vendedor, mas losango não se liga a losango. b) Desenhe um retângulo em volta do losango, que passa a se chamar <strong>Compra</strong>, com os atributos <strong>data</strong> e <strong>quantidade</strong>. Ligue Compra ao losango <strong>atende</strong> (ou <strong>registra</strong>), e este a <strong>Vendedor</strong>. Cardinalidade: cada compra é atendida por exatamente um vendedor → <strong>(1,1)</strong> ao lado de Vendedor; cada vendedor atende de zero a muitas compras → <strong>(0,n)</strong> ao lado de Compra. Se você desenhou Compra como entidade comum, ligada a Cliente e a Produto por dois relacionamentos um para muitos, também está certo: é o outro jeito de desenhar a mesma coisa.</p>
+<p><strong>Exercício 5:</strong> a) Do <strong>Médico</strong>: fixando o médico, a especialidade não muda, qualquer que seja o paciente. b) <strong>Da ligação</strong>: o mesmo paciente vai a vários médicos, em várias datas. (E, se o mesmo paciente volta ao mesmo médico várias vezes, a ligação vira a entidade associativa <strong>Consulta</strong>.) c) Do <strong>Filme</strong>: fixando o filme, o ano é sempre o mesmo. d) <strong>Da ligação</strong>: o cachê muda de filme para filme e de ator para ator.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>Algumas informações não são de nenhuma entidade sozinha: são <strong>da ligação</strong>. Ex.: a data do empréstimo.</li>
+<li><strong>Teste do fixa e varia:</strong> fixe um lado e veja se a informação muda. Se só ficar uma fixando os dois lados, ela é da ligação.</li>
+<li><strong>Atributo de relacionamento:</strong> bolinha presa ao <strong>losango</strong>. Aparece principalmente nas ligações <strong>N:N</strong>.</li>
+<li>Quando o <strong>mesmo par se repete</strong> no tempo ou a ligação <strong>precisa se ligar a outra entidade</strong>, o relacionamento vira <strong>entidade associativa</strong>: um <strong>losango dentro de um retângulo</strong>.</li>
+<li>A mesma situação também pode ser desenhada como uma <strong>entidade comum</strong> ligada às outras por dois relacionamentos 1:N. Os dois desenhos são equivalentes.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Faltam dois casos que aparecem em muitos bancos e costumam assustar no primeiro encontro. O primeiro: quando uma entidade se liga <strong>com ela mesma</strong> (um leitor que indica outro leitor). O segundo: quando várias entidades têm muita coisa em comum (livros e revistas são, os dois, itens do acervo). No <strong>Capítulo 13: Casos especiais</strong>, você vai ver que os dois têm desenhos simples e muito lógicos.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma entidade que se casa com ela mesma? Eu já vi de tudo nesta profissão.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>O atributo de relacionamento e a entidade associativa, com o desenho do losango dentro do retângulo, fazem parte da abordagem de Heuser e do brModelo.</p>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. O capítulo 2 apresenta o atributo de relacionamento e a entidade associativa, com o exemplo clássico do relacionamento que precisa se ligar a outra entidade.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE PERNAMBUCO (UFPE), Centro de Informática.</strong> <em>Construção de diagramas ER</em>. Mostra que diferentes diagramas podem ser equivalentes, como o relacionamento muitos para muitos desenhado como entidade, e discute quando usar entidade associativa. <a href="https://www.cin.ufpe.br/~if685/ConstrucaoDiagramaER.pdf">Abrir os slides</a>.</li>
+<li><strong>CHEN, Peter Pin-Shan.</strong> The entity-relationship model: toward a unified view of data. <em>ACM Transactions on Database Systems</em>, v. 1, n. 1, p. 9-36, mar. 1976. Já no artigo original, os relacionamentos também podem ter atributos próprios. <a href="https://www.csc.lsu.edu/~chen/pdf/erd-5-pages.pdf">Ler o artigo no site do autor</a> (em inglês).</li>
+<li><strong>brModeloWeb</strong>, para desenhar a sua própria entidade associativa e ver como a ferramenta a representa: <a href="https://www.brmodeloweb.com">www.brmodeloweb.com</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-11.html">← Tipos de atributo e a chave</a><a href="capitulo-13.html">Casos especiais →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

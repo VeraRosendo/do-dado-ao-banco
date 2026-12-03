@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipos de atributo e a chave · Do Dado ao Banco</title>
+<meta name="description" content="Parte 2 · Desenhar antes de construir, Capítulo 11: Tipos de atributo e a chave. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Tipos de atributo e a chave · Do Dado ao Banco">
+<meta property="og:description" content="Parte 2 · Desenhar antes de construir, Capítulo 11. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-11.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 2 · Desenhar antes de construir · Capítulo 11</span>
+<h1>Tipos de atributo e a chave</h1>
+<p>No capítulo 8, todos os atributos pareciam iguais: uma bolinha, um traço, um nome. Mas pense na ficha de um leitor de verdade. O nome todo mundo tem, e é um só. Telefone, tem gente que tem dois. Apelido, nem todo mundo tem. O endereço é feito de vários pedaços: rua, número, bairro. E a idade? Essa nem precisa ser anotada: dá para calcular.</p>
+<p>Cada um desses casos é um <strong>tipo de atributo</strong>, e cada tipo tem o seu jeito de ser desenhado. No fim do capítulo, vem a bolinha mais importante de todas: a <strong>chave</strong>.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Este é o meu capítulo preferido. Nele se decide quem é quem. Sem chave, eu não consigo trabalhar.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ela fala de chave com o mesmo carinho que eu falo de pão de queijo.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>6 palavras novas</strong>: atributo opcional, atributo multivalorado, atributo composto, atributo derivado, chave (ou identificador) e chave composta. Parece muito, mas cada uma é só um jeito diferente de preencher um campo da ficha.</p>
+</div>
+<p>Veja, primeiro, a ficha completa do Leitor, com todos os tipos que vamos estudar:</p>
+<figure>
+<img src="imagens/p2-tipos-atributo.png" style="width:95.0%" alt="Retângulo Leitor com sete atributos: carteirinha (bolinha preta), nome, data de nascimento, telefone (1,n), apelido (0,1) e endereço (composto), que por sua vez tem três bolinhas próprias: rua, número e bairro" />
+<figcaption aria-hidden="true">Retângulo Leitor com sete atributos: carteirinha (bolinha preta), nome, data de nascimento, telefone (1,n), apelido (0,1) e endereço (composto), que por sua vez tem três bolinhas próprias: rua, número e bairro</figcaption>
+</figure>
+<p>Agora, um tipo de cada vez.</p>
+<h2 id="o-atributo-comum-um-campo-um-valor-sempre-preenchido">11.1 O atributo comum: um campo, um valor, sempre preenchido</h2>
+<p>O <strong>nome</strong> do leitor é o caso mais comum: todo leitor tem, e tem <strong>um só</strong>. Esse é o jeito “normal” de um atributo, e por isso o brModelo não escreve nada ao lado dele. Quando não há número ao lado da bolinha, leia assim: <strong>obrigatório e um só</strong>.</p>
+<p>Se quiser usar a linguagem do capítulo 10: é como se ele tivesse cardinalidade <strong>(1,1)</strong>. Mínimo 1 (todo leitor tem nome), máximo 1 (um nome só). Como é o caso mais comum, não se escreve: fica subentendido.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Atributo também tem cardinalidade? Eu sabia que o amor estava em toda parte!</p>
+</div>
+</div>
+<h2 id="o-atributo-opcional-pode-ficar-em-branco">11.2 O atributo opcional: pode ficar em branco</h2>
+<p>Nem todo leitor tem <strong>apelido</strong>. A Ana é “Aninha”, mas o Pedro é só Pedro. O campo apelido pode ficar <strong>vazio</strong> sem que a ficha esteja errada.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: atributo opcional</strong></p>
+<p><strong>Atributo opcional</strong> é aquele que <strong>pode ficar em branco</strong>. No brModelo, ele leva o par <strong>(0,1)</strong> ao lado do nome: mínimo zero (pode não ter), máximo um (se tiver, é um só).</p>
+<p>Na Vira-Página: <strong>apelido (0,1)</strong>.</p>
+</div>
+<p>Pergunta para decidir: <strong>“Existe algum leitor de verdade que não tem isso?”</strong> Se existe, o atributo é opcional. Na dúvida, pergunte para a biblioteca: talvez ela <strong>exija</strong> o dado (o telefone, por exemplo, para avisar sobre atrasos).</p>
+<h2 id="o-atributo-multivalorado-pode-ter-vários">11.3 O atributo multivalorado: pode ter vários</h2>
+<p>O <strong>telefone</strong> é diferente. Tem leitor com um telefone só, tem leitor com celular e telefone fixo, tem leitor que deixa o número da filha para recados. O mesmo leitor pode ter <strong>vários</strong> valores no mesmo campo.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: atributo multivalorado</strong></p>
+<p><strong>Atributo multivalorado</strong> é aquele que <strong>pode ter mais de um valor</strong> para a mesma ocorrência. “Multi” quer dizer vários; “valorado”, com valores.</p>
+<p>No brModelo, ele leva um par com máximo <strong>n</strong>: <strong>(1,n)</strong> se for obrigatório ter pelo menos um, <strong>(0,n)</strong> se puder não ter nenhum.</p>
+<p>Na Vira-Página: <strong>telefone (1,n)</strong>: todo leitor deixa pelo menos um, e pode deixar vários.</p>
+</div>
+<p>Por que não criar, simplesmente, os campos “telefone 1” e “telefone 2”? Porque um dia vai aparecer alguém com <strong>três</strong> telefones, e não haverá onde anotar. Ou, ao contrário, a maioria das fichas terá o “telefone 2” vazio, desperdiçando espaço. Marcar o atributo como multivalorado deixa a decisão para a hora certa: na Parte 3, você vai ver que ele ganha uma <strong>tabela só dele</strong>, onde cabem quantos telefones forem.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu tenho três telefones: um para cada número que eu posso ser. O do 3, o do 4 e o do 41.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Anotado como multivalorado. Não me peça para escolher o favorito.</p>
+</div>
+</div>
+<h2 id="o-atributo-composto-feito-de-pedaços">11.4 O atributo composto: feito de pedaços</h2>
+<p>O <strong>endereço</strong> é um atributo especial: ele é feito de <strong>pedaços</strong> que fazem sentido sozinhos. Rua, número, bairro. Se a Vira-Página quiser saber <strong>quantos leitores moram na Vila Nova</strong>, ela precisa olhar só o pedaço “bairro”. Se o endereço estiver escrito tudo junto (“Rua das Flores, 10, Vila Nova”), essa conta fica difícil, e você já sabe do capítulo 3 o que acontece: cada um escreve de um jeito.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: atributo composto</strong></p>
+<p><strong>Atributo composto</strong> é aquele <strong>formado por outros atributos menores</strong>, que fazem sentido sozinhos.</p>
+<p>No brModelo, ele é desenhado como uma bolinha que tem as <strong>suas próprias bolinhas</strong> penduradas.</p>
+<p>Na Vira-Página: <strong>endereço</strong>, composto por <strong>rua</strong>, <strong>número</strong> e <strong>bairro</strong>.</p>
+</div>
+<p>Pergunta para decidir: <strong>“Algum dia alguém vai precisar de um pedaço sozinho?”</strong> Se a biblioteca nunca vai procurar por bairro, nem separar por rua, o endereço pode ser um atributo comum, escrito inteiro. Se vai, divida.</p>
+<p>Outros exemplos do dia a dia: <strong>nome completo</strong> (nome e sobrenome, quando é preciso pôr em ordem alfabética pelo sobrenome), <strong>data e hora</strong> de um evento, <strong>telefone</strong> com DDD separado (para saber de que região é cada leitor).</p>
+<h2 id="o-atributo-derivado-o-que-se-calcula">11.5 O atributo derivado: o que se calcula</h2>
+<p>Lembra do capítulo 1? A Dona Íntegra cruzou os braços quando o Dado quis anotar a <strong>idade</strong> do leitor. A idade muda todo ano, e a ficha ficaria errada sem ninguém perceber. Ela pediu a <strong>data de nascimento</strong>, que nunca muda, e da qual se <strong>calcula</strong> a idade sempre que for preciso.</p>
+<p>Agora essa esperteza ganha nome.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: atributo derivado</strong></p>
+<p><strong>Atributo derivado</strong> é aquele cujo valor <strong>pode ser calculado</strong> a partir de outros atributos. Ele “deriva” (nasce) de outro dado.</p>
+<p>Na Vira-Página: a <strong>idade</strong> é derivada da <strong>data de nascimento</strong>. A <strong>quantidade de livros emprestados</strong> de um leitor é derivada da contagem dos empréstimos dele.</p>
+</div>
+<p>Regra de ouro: <strong>guarde o dado de origem, calcule o derivado</strong>. No croqui, a idade nem precisa aparecer. Se você quiser registrá-la para ninguém esquecer que ela existe, anote no dicionário de dados: “idade: <strong>calculada</strong> a partir da data de nascimento; não é guardada”.</p>
+<p>Alguns livros, como o de Elmasri e Navathe, desenham o atributo derivado com uma linha <strong>tracejada</strong>, para avisar que ele não é guardado. O brModelo não tem um desenho próprio para isso; por isso, aqui a informação vai para o dicionário.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Viu, Dado? Eu disse no capítulo 1 que isso ia voltar.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ela guarda tudo. Até as broncas. Principalmente as broncas.</p>
+</div>
+</div>
+<h2 id="a-chave-o-que-diferencia-uma-ficha-de-todas-as-outras">11.6 A chave: o que diferencia uma ficha de todas as outras</h2>
+<p>Agora a bolinha preta. Imagine que a Vira-Página tem duas leitoras chamadas <strong>Maria Silva</strong>. As duas moram na Vila Nova. Uma delas devolveu o livro; a outra está com ele atrasado. Quando o voluntário for ligar cobrando, <strong>qual Maria ele procura</strong>?</p>
+<p>Para isso existe a carteirinha. A primeira Maria Silva tem a carteirinha <strong>12</strong>; a segunda, a <strong>47</strong>. Pelo número, não tem confusão.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: chave (ou identificador)</strong></p>
+<p><strong>Chave</strong> é o atributo cujo valor <strong>nunca se repete</strong> entre duas ocorrências da mesma entidade. Ele serve para <strong>apontar uma ficha só</strong>, sem chance de confusão.</p>
+<p>Também se chama <strong>identificador</strong>, porque identifica cada ocorrência. No brModelo, ele é a <strong>bolinha pintada de preto</strong>.</p>
+<p>Na Vira-Página: <strong>carteirinha</strong> (Leitor), <strong>código</strong> (Livro), <strong>CNPJ</strong> (Editora).</p>
+</div>
+<h3 id="o-teste-das-três-perguntas">O teste das três perguntas</h3>
+<p>Para saber se um atributo serve como chave, faça três perguntas. Ele precisa passar nas três:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Pergunta</strong></th>
+<th><strong>A chave precisa…</strong></th>
+<th><strong>Por quê</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Pode <strong>repetir</strong>?</td>
+<td>…<strong>nunca</strong> repetir</td>
+<td>Senão, duas fichas ficam com o mesmo número, e a confusão volta</td>
+</tr>
+<tr class="even">
+<td>2. Pode <strong>mudar</strong>?</td>
+<td>…<strong>quase nunca</strong> mudar</td>
+<td>Se ela mudar, todo lugar que a usava fica apontando para o nada</td>
+</tr>
+<tr class="odd">
+<td>3. Pode ficar <strong>vazia</strong>?</td>
+<td>…<strong>nunca</strong> ficar vazia</td>
+<td>Uma ficha sem chave não pode ser apontada</td>
+</tr>
+</tbody>
+</table>
+<p>Veja os candidatos a chave do Leitor:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Candidato</strong></th>
+<th><strong>Repete?</strong></th>
+<th><strong>Muda?</strong></th>
+<th><strong>Fica vazio?</strong></th>
+<th><strong>Serve como chave?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nome</td>
+<td><strong>Sim</strong>: existem duas Marias Silva</td>
+<td>Pode (casamento, nome social)</td>
+<td>Não</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr class="even">
+<td>telefone</td>
+<td><strong>Pode</strong>: irmãos dividem o fixo de casa</td>
+<td><strong>Sim</strong>: troca-se de número</td>
+<td>Não</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr class="odd">
+<td>e-mail</td>
+<td>Raramente</td>
+<td><strong>Sim</strong>: troca-se de e-mail</td>
+<td><strong>Pode</strong>: nem todo leitor tem</td>
+<td><strong>Não</strong></td>
+</tr>
+<tr class="even">
+<td>carteirinha</td>
+<td><strong>Nunca</strong>: a biblioteca dá um número novo a cada leitor</td>
+<td><strong>Nunca</strong></td>
+<td><strong>Nunca</strong></td>
+<td><strong>Sim</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p><strong>Nome nunca é uma boa chave.</strong> Sempre existe outra Maria Silva.</p>
+<p>Quando nenhum atributo natural passa no teste, <strong>invente um número</strong>: carteirinha, código, matrícula. É isso que as escolas, os hospitais e as bibliotecas fazem há muito tempo.</p>
+</div>
+<h3 id="e-o-cpf">E o CPF?</h3>
+<p>O CPF passaria no teste das três perguntas: não repete, não muda, não fica vazio (para quem tem). Mas ele traz uma pergunta mais importante: <strong>a biblioteca precisa mesmo dele?</strong></p>
+<p>O CPF é um <strong>dado pessoal</strong> muito procurado por golpistas. A <strong>Lei Geral de Proteção de Dados Pessoais (LGPD)</strong>, a Lei nº 13.709, de 2018, tem um princípio chamado <strong>necessidade</strong>: só se deve tratar o <strong>mínimo de dados pessoais necessário</strong> para a finalidade. Uma biblioteca comunitária empresta livros: para isso, a carteirinha resolve, sem guardar um documento que, se vazar, pode causar prejuízo ao leitor.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Dado que não precisa ser guardado não pode vazar. É a segurança mais barata que existe.</p>
+</div>
+</div>
+<h3 id="a-pegadinha-do-isbn">A pegadinha do ISBN</h3>
+<p>Todo livro publicado no Brasil costuma ter um <strong>ISBN</strong>: um número de 13 dígitos, atribuído pela Agência Brasileira do ISBN, que identifica <strong>a edição</strong> de uma obra (título, autor, país, editora e edição). Parece a chave perfeita para Livro, não parece?</p>
+<p>Agora imagine que a Vira-Página recebeu de doação <strong>dois exemplares</strong> do mesmo Dom Casmurro, da mesma edição. Os dois têm <strong>o mesmo ISBN</strong>. A Ana pegou um; o outro está na estante. Se a chave fosse o ISBN, o banco não saberia <strong>qual dos dois</strong> está com a Ana.</p>
+<p>Por isso, a Vira-Página usa o <strong>código</strong> da etiqueta colada na lombada: cada exemplar ganha o seu, mesmo que os dois sejam iguais por dentro. O ISBN pode continuar na ficha, como um atributo comum, mas <strong>não serve como chave</strong> para os exemplares.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Gêmeos idênticos! Mesmo rosto, mesmo ISBN, destinos diferentes. Que drama!</p>
+</div>
+</div>
+<h3 id="quando-um-atributo-sozinho-não-basta-chave-composta">Quando um atributo sozinho não basta: chave composta</h3>
+<p>Às vezes, nenhum atributo sozinho diferencia as fichas, mas <strong>dois juntos</strong> diferenciam. Pense nos apartamentos de um condomínio com vários blocos: existe o apartamento 101 do bloco A e o 101 do bloco B. O número sozinho repete; o bloco sozinho também. Mas <strong>bloco + número</strong> nunca repete.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: chave composta</strong></p>
+<p><strong>Chave composta</strong> é uma chave formada por <strong>dois ou mais atributos juntos</strong>. Separados, eles podem repetir; juntos, nunca.</p>
+<p>No brModelo, todos os atributos que fazem parte da chave ficam com a bolinha preta.</p>
+</div>
+<p>Na prática, quando a chave composta fica complicada, muita gente prefere <strong>inventar um código</strong> simples, como a carteirinha. Os dois caminhos estão certos; o código costuma dar menos trabalho.</p>
+<h2 id="o-dicionário-de-dados-cresce">11.7 O dicionário de dados cresce</h2>
+<p>Com tantos tipos, o dicionário de dados ganha uma coluna nova: <strong>Tipo</strong>. Ela diz, em palavras, o que o desenho mostra com bolinhas e parênteses.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>Tipo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leitor</td>
+<td>carteirinha</td>
+<td>Chave</td>
+<td>Número único dado pela biblioteca a cada leitor</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome completo do leitor</td>
+<td>Maria Silva</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>data de nascimento</td>
+<td>Comum</td>
+<td>Dia, mês e ano de nascimento (a idade é calculada a partir dela)</td>
+<td>15/03/1990</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>telefone</td>
+<td>Multivalorado (1,n)</td>
+<td>Telefones para contato; pelo menos um</td>
+<td>(27) 99999-0001</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>apelido</td>
+<td>Opcional (0,1)</td>
+<td>Como o leitor gosta de ser chamado</td>
+<td>Aninha</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>endereço</td>
+<td>Composto</td>
+<td>Onde o leitor mora, dividido em rua, número e bairro</td>
+<td>ver abaixo</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>rua</td>
+<td>Parte de endereço</td>
+<td>Nome da rua</td>
+<td>Rua das Flores</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>número</td>
+<td>Parte de endereço</td>
+<td>Número da casa ou do prédio</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>bairro</td>
+<td>Parte de endereço</td>
+<td>Bairro, escrito sempre do mesmo jeito</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>idade</td>
+<td>Derivado</td>
+<td>Calculada a partir da data de nascimento; <strong>não é guardada</strong></td>
+<td>36</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pegadinhas">11.8 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: o nome como chave</strong></p>
+<p>É a mais comum de todas. “Ninguém aqui tem o mesmo nome.” Por enquanto. Numa cidade inteira, sempre aparece outra Maria Silva, outro José Santos. E nome muda: casamento, divórcio, nome social. Nome é para chamar a pessoa, não para identificar a ficha.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: telefone 1, telefone 2, telefone 3</strong></p>
+<p>Criar vários campos numerados para o mesmo tipo de informação é o sinal clássico de um <strong>atributo multivalorado disfarçado</strong>. Desenhe um atributo só, com <strong>(1,n)</strong> ou <strong>(0,n)</strong>, e deixe a solução para a Parte 3.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: guardar a idade</strong></p>
+<p>Já caiu no capítulo 1, e cai de novo. Idade, tempo de casa, quantidade de empréstimos: tudo isso <strong>se calcula</strong>. Guarde a origem (data de nascimento, data de entrada, os empréstimos) e calcule na hora.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: ISBN como chave do exemplar</strong></p>
+<p>O ISBN identifica a <strong>edição</strong>, não o <strong>exemplar</strong>. Dois livros iguais na estante têm o mesmo ISBN. Se a biblioteca precisa saber qual exemplar está com quem, a chave é o código da etiqueta.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 5: dividir tudo em pedaços</strong></p>
+<p>Composto é útil quando <strong>alguém vai usar o pedaço</strong>. Dividir o nome em “primeiro nome”, “nome do meio”, “último sobrenome” sem que ninguém precise disso só complica o preenchimento. Pergunte antes: alguém vai procurar, ordenar ou contar por esse pedaço?</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 6: guardar documento que não precisa</strong></p>
+<p>Pedir CPF, RG e data de nascimento “porque sempre pediram” não é boa prática. A LGPD pede o mínimo necessário. Antes de criar um atributo com dado pessoal, pergunte: <strong>para que</strong> a biblioteca precisa disso?</p>
+</div>
+<h2 id="exercícios">11.9 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<blockquote>
+<p>“A escola de música quer guardar, de cada <strong>aluno</strong>: a matrícula (número dado pela escola), o nome, a data de nascimento, os telefones dos responsáveis (pelo menos um), o nome social (se o aluno usar) e o endereço, porque organiza caronas por bairro.”</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Atributo</strong></th>
+<th><strong>Tipo</strong></th>
+<th><strong>Por quê</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>matrícula</td>
+<td>Chave</td>
+<td>Número dado pela escola: não repete, não muda, nunca fica vazio</td>
+</tr>
+<tr class="even">
+<td>nome</td>
+<td>Comum</td>
+<td>Todo aluno tem um nome</td>
+</tr>
+<tr class="odd">
+<td>data de nascimento</td>
+<td>Comum</td>
+<td>Todo aluno tem; a idade será calculada (derivada)</td>
+</tr>
+<tr class="even">
+<td>telefone do responsável</td>
+<td>Multivalorado (1,n)</td>
+<td>“Pelo menos um”, e podem ser vários</td>
+</tr>
+<tr class="odd">
+<td>nome social</td>
+<td>Opcional (0,1)</td>
+<td>“Se o aluno usar”: pode ficar vazio</td>
+</tr>
+<tr class="even">
+<td>endereço</td>
+<td>Composto (rua, número, bairro)</td>
+<td>A escola organiza caronas <strong>por bairro</strong>: precisa do pedaço</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<blockquote>
+<p>“Uma clínica veterinária guarda, de cada <strong>animal</strong>: um código dado pela clínica, o nome, a espécie, a data de nascimento (quando o tutor sabe), as vacinas já tomadas (pode ser nenhuma, pode ser várias) e o peso de hoje.”</p>
+</blockquote>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Atributo</strong></th>
+<th><strong>Tipo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>código</td>
+<td>________</td>
+</tr>
+<tr class="even">
+<td>nome</td>
+<td>Comum</td>
+</tr>
+<tr class="odd">
+<td>espécie</td>
+<td>________</td>
+</tr>
+<tr class="even">
+<td>data de nascimento</td>
+<td>________</td>
+</tr>
+<tr class="odd">
+<td>vacina</td>
+<td>________</td>
+</tr>
+<tr class="even">
+<td>peso</td>
+<td>Comum</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-3-sozinho-duas-entidades-um-relacionamento-e-os-tipos">Exercício 3 (sozinho: duas entidades, um relacionamento e os tipos)</h3>
+<blockquote>
+<p>“Uma feira de artesanato quer controlar as suas <strong>barracas</strong> e os <strong>artesãos</strong>. Cada barraca tem um número pintado no chão e um tamanho. Cada artesão tem um código dado pela feira, nome, um ou mais telefones, o perfil numa rede social (se tiver) e o endereço completo, porque a feira manda convites pelo correio separados por cidade. Cada barraca é ocupada por um artesão; cada artesão ocupa no máximo uma barraca, e há artesãos na lista de espera, sem barraca.”</p>
+</blockquote>
+<ol type="a">
+<li><p>Quais são as entidades e o relacionamento?</p></li>
+<li><p>Escreva a cardinalidade (as quatro perguntas).</p></li>
+<li><p>Classifique cada atributo (comum, chave, opcional, multivalorado, composto).</p></li>
+<li><p>Qual é a chave de cada entidade?</p></li>
+<li><p>Monte o dicionário de dados com a coluna <strong>Tipo</strong>.</p></li>
+</ol>
+<h3 id="exercício-4-serve-como-chave">Exercício 4 (serve como chave?)</h3>
+<p>Para cada caso, diga se o atributo serve como chave e por quê, usando o teste das três perguntas:</p>
+<ol type="a">
+<li><p>A <strong>placa</strong> de um carro, para a entidade Carro de um estacionamento.</p></li>
+<li><p>O <strong>e-mail</strong> de um cliente de uma loja virtual que exige e-mail para comprar.</p></li>
+<li><p>O <strong>nome do prato</strong> num cardápio de restaurante.</p></li>
+<li><p>O <strong>número da mesa</strong> de um restaurante, para a entidade Mesa.</p></li>
+</ol>
+<h3 id="exercício-5-derivado-ou-não">Exercício 5 (derivado ou não?)</h3>
+<p>Quais destes atributos são <strong>derivados</strong>? De onde eles podem ser calculados?</p>
+<ol type="a">
+<li><p>Valor total de um pedido (o pedido tem os itens com preço e quantidade).</p></li>
+<li><p>Data de nascimento de um cliente.</p></li>
+<li><p>Quantidade de alunos numa turma.</p></li>
+<li><p>Tempo de casa de um funcionário (a empresa guarda a data de admissão).</p></li>
+</ol>
+<h3 id="exercício-6-caça-ao-erro">Exercício 6 (caça ao erro)</h3>
+<p>O Dado montou a ficha de Livro assim:</p>
+<ul>
+<li><strong>título</strong> com bolinha preta (é a chave).</li>
+<li><strong>autor 1</strong>, <strong>autor 2</strong> e <strong>autor 3</strong>.</li>
+<li><strong>idade do livro</strong> (quantos anos desde a publicação).</li>
+<li><strong>ISBN</strong> como chave, no lugar do título, “para resolver”.</li>
+</ul>
+<p>Encontre os problemas e diga como corrigir cada um.</p>
+<h2 id="gabarito-comentado">11.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare como cada palavra do texto entregou o tipo: “número dado pela escola” → chave; “pelo menos um” → (1,n); “se o aluno usar” → opcional; “organiza caronas por bairro” → composto.</p>
+<p><strong>Exercício 2:</strong> código: <strong>chave</strong> (dado pela clínica). Espécie: <strong>comum</strong> (todo animal tem uma). Data de nascimento: <strong>opcional (0,1)</strong> (“quando o tutor sabe”: pode ficar vazia). Vacina: <strong>multivalorado (0,n)</strong> (“pode ser nenhuma, pode ser várias”). Uma observação sobre o peso: “peso de hoje” é comum, mas, se a clínica quiser acompanhar a <strong>evolução</strong> do peso ao longo do tempo, ele vai precisar de outra solução. Guarde essa ideia para o capítulo 12.</p>
+<p><strong>Exercício 3:</strong> a) Entidades: <strong>Barraca</strong> e <strong>Artesão</strong>. Relacionamento: Artesão <strong>ocupa</strong> Barraca. b) Pergunta 1 (a partir de uma barraca): pode existir sem artesão? O texto diz que cada barraca é ocupada por um artesão → 1. Pergunta 2: mais de um? Não → 1. Par <strong>(1,1)</strong> ao lado de <strong>Artesão</strong>. Pergunta 3 (a partir de um artesão): pode existir sem barraca? Sim, lista de espera → 0. Pergunta 4: mais de uma? Não, no máximo uma → 1. Par <strong>(0,1)</strong> ao lado de <strong>Barraca</strong>. Tipo: <strong>1:1</strong>. c) Barraca: número (chave), tamanho (comum). Artesão: código (chave), nome (comum), telefone (multivalorado <strong>(1,n)</strong>), perfil na rede social (opcional <strong>(0,1)</strong>), endereço (composto: rua, número, bairro, <strong>cidade</strong>, CEP). d) Barraca: <strong>número</strong>. Artesão: <strong>código</strong>. e) Uma resposta possível:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>Tipo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Barraca</td>
+<td>número</td>
+<td>Chave</td>
+<td>Número pintado no chão</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Barraca</td>
+<td>tamanho</td>
+<td>Comum</td>
+<td>Medida da barraca, em metros</td>
+<td>2 x 2</td>
+</tr>
+<tr class="odd">
+<td>Artesão</td>
+<td>código</td>
+<td>Chave</td>
+<td>Número dado pela feira</td>
+<td>230</td>
+</tr>
+<tr class="even">
+<td>Artesão</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome completo</td>
+<td>Rosa Lima</td>
+</tr>
+<tr class="odd">
+<td>Artesão</td>
+<td>telefone</td>
+<td>Multivalorado (1,n)</td>
+<td>Telefones de contato</td>
+<td>(27) 96666-0004</td>
+</tr>
+<tr class="even">
+<td>Artesão</td>
+<td>rede social</td>
+<td>Opcional (0,1)</td>
+<td>Endereço do perfil, se tiver</td>
+<td><span class="citation" data-cites="rosaartes">@rosaartes</span></td>
+</tr>
+<tr class="odd">
+<td>Artesão</td>
+<td>endereço</td>
+<td>Composto</td>
+<td>Rua, número, bairro, cidade e CEP</td>
+<td>ver as partes</td>
+</tr>
+<tr class="even">
+<td>Artesão</td>
+<td>cidade</td>
+<td>Parte de endereço</td>
+<td>Cidade onde mora (usada para separar os convites)</td>
+<td>Vila Velha</td>
+</tr>
+</tbody>
+</table>
+<p>O endereço foi dividido porque a feira separa os convites <strong>por cidade</strong>: alguém vai usar o pedaço.</p>
+<p><strong>Exercício 4:</strong> a) <strong>Sim</strong>, em geral: a placa não repete, quase nunca muda e todo carro tem. (Se o estacionamento atender carros sem placa, como veículos novos, ela falharia na terceira pergunta.) b) <strong>Pode servir</strong>, mas com cuidado: não repete e não fica vazio (a loja exige), mas <strong>muda</strong> quando o cliente troca de e-mail. Muitas lojas preferem um código de cliente. c) <strong>Não</strong>: um restaurante pode ter “Salada da casa” no almoço e no jantar com preços diferentes, e o nome pode mudar no cardápio novo. d) <strong>Sim</strong>: cada mesa tem um número só, que não muda e não fica vazio.</p>
+<p><strong>Exercício 5:</strong> a) <strong>Derivado</strong>: soma de preço vezes quantidade de cada item. b) <strong>Não</strong> é derivado: é o dado de origem (dela se calcula a idade). c) <strong>Derivado</strong>: contagem dos alunos ligados à turma. d) <strong>Derivado</strong>: diferença entre hoje e a data de admissão.</p>
+<p><strong>Exercício 6:</strong> 1) <strong>Título como chave</strong>: títulos repetem (existem vários livros chamados “Poemas”) e dois exemplares do mesmo livro têm o mesmo título. Use o <strong>código</strong> da etiqueta. 2) <strong>autor 1, autor 2, autor 3</strong>: atributo multivalorado disfarçado. Desenhe um só, <strong>autor (1,n)</strong>. Melhor ainda: como o autor tem informações próprias (nome, nacionalidade), ele vira <strong>entidade</strong>, ligada a Livro (você viu esse N:N no capítulo 10). 3) <strong>Idade do livro</strong>: é derivada. Guarde o <strong>ano de publicação</strong> e calcule. 4) <strong>ISBN como chave</strong>: identifica a edição, não o exemplar; dois Dom Casmurros iguais teriam o mesmo ISBN. O ISBN pode ficar como atributo comum; a chave é o código.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>Comum:</strong> um valor, sempre preenchido. Não leva número ao lado.</li>
+<li><strong>Opcional (0,1):</strong> pode ficar em branco. Ex.: apelido.</li>
+<li><strong>Multivalorado (1,n) ou (0,n):</strong> pode ter vários valores. Ex.: telefone. Nunca crie “telefone 1, telefone 2”.</li>
+<li><strong>Composto:</strong> feito de pedaços úteis sozinhos. Ex.: endereço (rua, número, bairro).</li>
+<li><strong>Derivado:</strong> se calcula a partir de outro. Ex.: idade. Guarde a origem, calcule o derivado.</li>
+<li><strong>Chave (identificador):</strong> nunca repete, quase nunca muda, nunca fica vazia. Bolinha <strong>preta</strong>. Nome <strong>nunca</strong> é boa chave.</li>
+<li><strong>Chave composta:</strong> dois ou mais atributos que, juntos, nunca repetem.</li>
+<li>O <strong>ISBN</strong> identifica a edição, não o exemplar. O <strong>CPF</strong> só deve ser pedido se for necessário (princípio da necessidade, LGPD).</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Tem uma informação que ficou sem casa até agora: a <strong>data do empréstimo</strong>. Ela não é do leitor (a Ana pegou vários livros, em datas diferentes). Também não é do livro (o Dom Casmurro foi emprestado várias vezes). Então, de quem é? No <strong>Capítulo 12: Quando a informação é da ligação</strong>, você vai descobrir que algumas informações moram <strong>no losango</strong>, e que, às vezes, o losango cresce tanto que vira uma entidade.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma informação que pertence ao casal, e não a nenhum dos dois sozinho. Que romântico!</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>Os tipos de atributo e o identificador estão em todos os livros de modelagem. A notação com pares ao lado do atributo é a de Heuser e do brModelo.</p>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. O capítulo 2 apresenta atributo opcional, multivalorado, composto e o identificador de entidade, com a notação do brModelo.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 3 apresenta os atributos compostos, multivalorados e derivados, com o exemplo clássico da idade calculada a partir da data de nascimento, e a chave de entidade.</li>
+<li><strong>UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO (Ufes), Departamento de Informática.</strong> <em>Banco de dados: modelagem conceitual</em>, slides de Vítor E. Silva Souza. Mostra o atributo multivalorado com cardinalidade e o identificador de entidade. <a href="https://www.inf.ufes.br/~vitorsouza/archive/2020/wp-content/uploads/academia-br-bdep-modelagem.pdf">Abrir os slides</a>.</li>
+<li><strong>BRASIL.</strong> Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). O artigo 6º, inciso III, define o princípio da <strong>necessidade</strong>: limitar o tratamento ao mínimo necessário para a finalidade. <a href="https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm">Ler a lei no site do Planalto</a>.</li>
+<li><strong>CÂMARA BRASILEIRA DO LIVRO (CBL), Agência Brasileira do ISBN.</strong> <em>Manual do usuário ISBN</em>. São Paulo, 2020. Explica que o ISBN tem 13 números, que indicam o título, o autor, o país, a editora e a edição de uma obra. <a href="https://www.cblservicos.org.br/isbn/manual/manual-ISBN.pdf">Abrir o manual</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-10.html">← Cardinalidade: as quatro perguntas</a><a href="capitulo-12.html">Quando a informação é da ligação →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

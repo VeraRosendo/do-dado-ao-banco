@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do texto ao diagrama · Do Dado ao Banco</title>
+<meta name="description" content="Parte 2 · Desenhar antes de construir, Capítulo 14: Do texto ao diagrama. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Do texto ao diagrama · Do Dado ao Banco">
+<meta property="og:description" content="Parte 2 · Desenhar antes de construir, Capítulo 14. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-14.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 2 · Desenhar antes de construir · Capítulo 14</span>
+<h1>Do texto ao diagrama</h1>
+<p>Chegou o dia. Nos últimos seis capítulos, você aprendeu cada peça do croqui separadamente: entidade, atributo, relacionamento, cardinalidade, tipos de atributo, chave, atributo de relacionamento, entidade associativa, autorrelacionamento e especialização. Agora vai juntar tudo num trabalho só: transformar um <strong>texto</strong> contando como a Vira-Página funciona no <strong>croqui completo</strong> da biblioteca, com o <strong>dicionário de dados</strong> inteiro.</p>
+<p>É assim que acontece no trabalho de verdade. Ninguém entrega uma lista de entidades: entregam uma conversa, um texto, um caderno. Quem desenha o banco garimpa.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>O grande baile de formatura! Todas as entidades, todos os losangos, todos os pares. Eu trouxe lenço. Vou chorar.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu trouxe pão de queijo. Para o caso de o baile demorar.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Este capítulo <strong>não tem palavra nova</strong>. Ele junta tudo o que você já sabe num <strong>método de quatro passos</strong>, mais uma <strong>revisão final</strong>. Se em algum momento uma palavra parecer estranha, volte ao capítulo dela: o número está sempre indicado.</p>
+</div>
+<h2 id="o-texto-da-biblioteca">14.1 O texto da biblioteca</h2>
+<p>Depois de muitas conversas com a coordenação (lembra do capítulo 5? o croqui sempre começa por uma conversa), a Dona Íntegra passou tudo a limpo neste texto:</p>
+<div class="caixa caderno">
+<p><strong>📒 Como funciona a Vira-Página</strong></p>
+<p>A Biblioteca Comunitária Vira-Página quer organizar o seu acervo e os seus empréstimos.</p>
+<p>Cada <strong>livro</strong> recebe um código, escrito numa etiqueta na lombada. A biblioteca anota o título e o ano de publicação. Todo livro vem de uma <strong>editora</strong>; da editora, a biblioteca guarda o CNPJ, o nome e a cidade. Algumas editoras ficam cadastradas mesmo sem nenhum livro na estante.</p>
+<p>Cada livro é escrito por um ou mais <strong>autores</strong>. Cada autor recebe um código, e a biblioteca guarda o nome e a nacionalidade dele. Um autor pode ser cadastrado antes de chegar algum livro dele.</p>
+<p>Os <strong>leitores</strong> recebem uma carteirinha numerada. Deles, a biblioteca guarda o nome, a data de nascimento, um ou mais telefones e o endereço (rua, número e bairro), porque organiza a entrega de livros em casa por bairro.</p>
+<p>Um leitor pode pegar emprestados vários livros, e o mesmo livro, com o tempo, passa pela mão de muitos leitores. O mesmo leitor pode pegar o mesmo livro mais de uma vez. Para cada empréstimo, a biblioteca anota a data em que o livro saiu, a data prevista para a devolução e a data em que ele de fato voltou (que fica em branco enquanto o livro não volta).</p>
+<p>Cada empréstimo é registrado por um <strong>voluntário</strong>. Do voluntário, a biblioteca guarda um código, o nome e o telefone.</p>
+</div>
+<p>Parece muita coisa? Calma. Ninguém desenha isso de uma vez. Vamos em quatro passos, cada um com uma pergunta só.</p>
+<h2 id="passo-1-quais-são-as-coisas-as-entidades">14.2 Passo 1: quais são as coisas? (as entidades)</h2>
+<p><strong>Pergunta do passo:</strong> que coisas a biblioteca precisa lembrar, com várias ocorrências e informações próprias?</p>
+<p><strong>Como fazer</strong> (capítulo 8): grife os substantivos e aplique o <strong>teste da gaveta</strong>. Tem várias informações próprias? Existem vários? É entidade.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Substantivo</strong></th>
+<th><strong>Teste da gaveta</strong></th>
+<th><strong>Decisão</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>biblioteca</td>
+<td>Existe uma só: é a dona do banco</td>
+<td>Não é entidade</td>
+</tr>
+<tr class="even">
+<td>acervo</td>
+<td>É o conjunto de livros, não uma coisa à parte</td>
+<td>Não é entidade</td>
+</tr>
+<tr class="odd">
+<td>livro</td>
+<td>Código, título, ano; são muitos</td>
+<td><strong>Entidade Livro</strong></td>
+</tr>
+<tr class="even">
+<td>editora</td>
+<td>CNPJ, nome, cidade; são várias</td>
+<td><strong>Entidade Editora</strong></td>
+</tr>
+<tr class="odd">
+<td>autor</td>
+<td>Código, nome, nacionalidade; são vários</td>
+<td><strong>Entidade Autor</strong></td>
+</tr>
+<tr class="even">
+<td>leitor</td>
+<td>Carteirinha, nome, telefones…; são muitos</td>
+<td><strong>Entidade Leitor</strong></td>
+</tr>
+<tr class="odd">
+<td>empréstimo</td>
+<td>Tem datas próprias, mas nasce da ligação entre leitor e livro</td>
+<td><strong>Aguarde o passo 2</strong></td>
+</tr>
+<tr class="even">
+<td>voluntário</td>
+<td>Código, nome, telefone; são vários</td>
+<td><strong>Entidade Voluntário</strong></td>
+</tr>
+<tr class="odd">
+<td>etiqueta, lombada, carteirinha</td>
+<td>São onde o código está escrito, não coisas com ficha própria</td>
+<td>Não são entidades</td>
+</tr>
+</tbody>
+</table>
+<p>Resultado do passo 1: <strong>Livro, Editora, Autor, Leitor e Voluntário</strong>. E uma dúvida anotada: <strong>empréstimo</strong>.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Anotar a dúvida, em vez de decidir no chute. Muito bem.</p>
+</div>
+</div>
+<h2 id="passo-2-como-as-coisas-se-ligam-os-relacionamentos">14.3 Passo 2: como as coisas se ligam? (os relacionamentos)</h2>
+<p><strong>Pergunta do passo:</strong> quais verbos ligam duas entidades?</p>
+<p><strong>Como fazer</strong> (capítulo 9): grife os verbos e veja se há entidades dos dois lados. Leia cada ligação nos dois sentidos.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Trecho do texto</strong></th>
+<th><strong>Ligação</strong></th>
+<th><strong>Leitura nos dois sentidos</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Todo livro <strong>vem de</strong> uma editora”</td>
+<td>Editora <strong>publica</strong> Livro</td>
+<td>Uma editora publica livros; um livro é publicado por uma editora</td>
+</tr>
+<tr class="even">
+<td>“Cada livro <strong>é escrito por</strong> um ou mais autores”</td>
+<td>Livro <strong>é escrito por</strong> Autor</td>
+<td>Um livro é escrito por autores; um autor escreve livros</td>
+</tr>
+<tr class="odd">
+<td>“Um leitor pode <strong>pegar emprestados</strong> vários livros”</td>
+<td>Leitor <strong>pega emprestado</strong> Livro</td>
+<td>Um leitor pega livros; um livro é emprestado a leitores</td>
+</tr>
+<tr class="even">
+<td>“Cada empréstimo <strong>é registrado por</strong> um voluntário”</td>
+<td>? <strong>registra</strong> ?</td>
+<td>Um voluntário registra… o quê?</td>
+</tr>
+</tbody>
+</table>
+<p>A última linha resolve a dúvida do passo 1. O voluntário registra <strong>o empréstimo</strong>, e o empréstimo é a ligação entre Leitor e Livro. Uma ligação que precisa se ligar a outra entidade. Além disso, “o mesmo leitor pode pegar o mesmo livro mais de uma vez”: o par se repete.</p>
+<p>São os <strong>dois sinais</strong> do capítulo 12. <strong>Empréstimo vira entidade associativa</strong>: um losango dentro de um retângulo, ligado a Leitor e a Livro, e ligado a Voluntário pelo losango <strong>registra</strong>.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>O empréstimo foi promovido! De losango a losango-com-retângulo! Que orgulho!</p>
+</div>
+</div>
+<h2 id="passo-3-quantos-com-quantos-a-cardinalidade">14.4 Passo 3: quantos com quantos? (a cardinalidade)</h2>
+<p><strong>Pergunta do passo:</strong> para cada ligação, quantos de um lado combinam com quantos do outro?</p>
+<p><strong>Como fazer</strong> (capítulo 10): as quatro perguntas, a partir de <strong>uma</strong> ocorrência de cada lado. Cada resposta vem de uma frase do texto.</p>
+<p><strong>Editora publica Livro</strong></p>
+<ul>
+<li>Um livro pode não ter editora? “<strong>Todo</strong> livro vem de uma editora” → não → 1. Mais de uma? “uma editora” → não → 1. <strong>(1,1) ao lado de Editora</strong>.</li>
+<li>Uma editora pode não ter livro? “Algumas editoras ficam cadastradas <strong>mesmo sem nenhum livro</strong>” → sim → 0. Vários? Sim → n. <strong>(0,n) ao lado de Livro</strong>.</li>
+<li>Tipo: <strong>1:N</strong>.</li>
+</ul>
+<p><strong>Livro é escrito por Autor</strong></p>
+<ul>
+<li>Um livro pode não ter autor? “<strong>um ou mais</strong> autores” → não → 1. Vários? “ou mais” → n. <strong>(1,n) ao lado de Autor</strong>.</li>
+<li>Um autor pode não ter livro? “pode ser cadastrado <strong>antes de chegar algum livro dele</strong>” → sim → 0. Vários? Sim → n. <strong>(0,n) ao lado de Livro</strong>.</li>
+<li>Tipo: <strong>N:N</strong>.</li>
+</ul>
+<p><strong>Empréstimo (entre Leitor e Livro)</strong></p>
+<ul>
+<li>Um livro pode nunca ter sido emprestado? Sim (chegou agora) → 0. Vários leitores? “passa pela mão de <strong>muitos</strong> leitores” → n. <strong>(0,n) ao lado de Leitor</strong>.</li>
+<li>Um leitor pode nunca ter pegado nada? Sim (acabou de se cadastrar) → 0. Vários livros? “<strong>vários</strong> livros” → n. <strong>(0,n) ao lado de Livro</strong>.</li>
+<li>Tipo: <strong>N:N</strong>.</li>
+</ul>
+<p><strong>Voluntário registra Empréstimo</strong></p>
+<ul>
+<li>Um empréstimo pode não ter voluntário? “<strong>Cada</strong> empréstimo é registrado por <strong>um</strong> voluntário” → não → 1. Mais de um? Não → 1. <strong>(1,1) ao lado de Voluntário</strong>.</li>
+<li>Um voluntário pode não ter registrado nenhum? Sim (voluntário novo) → 0. Vários? Sim → n. <strong>(0,n) ao lado de Empréstimo</strong>.</li>
+<li>Tipo: <strong>1:N</strong>.</li>
+</ul>
+<h2 id="passo-4-o-que-se-anota-em-cada-ficha-atributos-e-chaves">14.5 Passo 4: o que se anota em cada ficha? (atributos e chaves)</h2>
+<p><strong>Pergunta do passo:</strong> quais informações descrevem cada coisa e cada ligação? Qual delas é a chave?</p>
+<p><strong>Como fazer</strong> (capítulos 8, 11 e 12): use a <strong>frase do “de”</strong> para achar o dono; o <strong>teste do fixa e varia</strong> para as informações das ligações; os <strong>tipos</strong> para desenhar cada bolinha do jeito certo; e o <strong>teste das três perguntas</strong> para escolher a chave.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Dono</strong></th>
+<th><strong>Atributos</strong></th>
+<th><strong>Observações</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Livro</td>
+<td><strong>código</strong> (chave), título, ano</td>
+<td>O código da etiqueta é a chave, e não o título (títulos se repetem)</td>
+</tr>
+<tr class="even">
+<td>Editora</td>
+<td><strong>CNPJ</strong> (chave), nome, cidade</td>
+<td>O CNPJ é único para cada empresa</td>
+</tr>
+<tr class="odd">
+<td>Autor</td>
+<td><strong>código</strong> (chave), nome, nacionalidade</td>
+<td>Nome não serve de chave</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td><strong>carteirinha</strong> (chave), nome, data de nascimento, telefone <strong>(1,n)</strong>, endereço <strong>composto</strong> (rua, número, bairro)</td>
+<td>Telefone: “um ou mais”. Endereço dividido porque as entregas são organizadas por bairro. A idade não é guardada: é derivada</td>
+</tr>
+<tr class="odd">
+<td>Voluntário</td>
+<td><strong>código</strong> (chave), nome, telefone</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Empréstimo</td>
+<td>data de saída, data prevista de devolução, data de devolução <strong>(0,1)</strong></td>
+<td>Fixa e varia: as datas mudam com o leitor e com o livro; são do empréstimo. A data de devolução é opcional: fica em branco enquanto o livro não volta</td>
+</tr>
+</tbody>
+</table>
+<p>E aqui está o croqui da Vira-Página, com todas as entidades e ligações:</p>
+<figure>
+<img src="imagens/p2-viragina-completo.png" style="width:100.0%" alt="O croqui completo: Editora (1,1) ligada a publica, ligada a Livro (0,n). Livro (0,n) ligado a é escrito por, ligado a Autor (1,n). Livro (0,n) ligado à entidade associativa Empréstimo, que se liga a Leitor (0,n). Empréstimo (0,n) ligado a registra, ligado a Voluntário (1,1)" />
+<figcaption aria-hidden="true">O croqui completo: Editora (1,1) ligada a publica, ligada a Livro (0,n). Livro (0,n) ligado a é escrito por, ligado a Autor (1,n). Livro (0,n) ligado à entidade associativa Empréstimo, que se liga a Leitor (0,n). Empréstimo (0,n) ligado a registra, ligado a Voluntário (1,1)</figcaption>
+</figure>
+<p>Os atributos ficaram de fora do desenho para não poluir: eles estão todos no dicionário de dados, logo abaixo. No brModelo, você pode desenhá-los todos; o desenho só fica mais cheio.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Cinco retângulos, três losangos e uma associativa. Nenhum retângulo ligado direto a outro. Nenhum nome no plural. Eu aprovo.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ela disse “eu aprovo”! Alguém grava isso!</p>
+</div>
+</div>
+<h2 id="o-dicionário-de-dados-completo">14.6 O dicionário de dados completo</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade ou relacionamento</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>Tipo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Livro</td>
+<td>código</td>
+<td>Chave</td>
+<td>Número da etiqueta na lombada; cada exemplar tem o seu</td>
+<td>1024</td>
+</tr>
+<tr class="even">
+<td>Livro</td>
+<td>título</td>
+<td>Comum</td>
+<td>Título como aparece na capa</td>
+<td>Dom Casmurro</td>
+</tr>
+<tr class="odd">
+<td>Livro</td>
+<td>ano</td>
+<td>Comum</td>
+<td>Ano de publicação da edição que a biblioteca tem</td>
+<td>2019</td>
+</tr>
+<tr class="even">
+<td>Editora</td>
+<td>CNPJ</td>
+<td>Chave</td>
+<td>Número de registro da editora na Receita Federal</td>
+<td>00.000.000/0001-00</td>
+</tr>
+<tr class="odd">
+<td>Editora</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome da editora</td>
+<td>Editora Exemplo</td>
+</tr>
+<tr class="even">
+<td>Editora</td>
+<td>cidade</td>
+<td>Comum</td>
+<td>Cidade da sede da editora</td>
+<td>São Paulo</td>
+</tr>
+<tr class="odd">
+<td>Autor</td>
+<td>código</td>
+<td>Chave</td>
+<td>Número dado pela biblioteca a cada autor</td>
+<td>77</td>
+</tr>
+<tr class="even">
+<td>Autor</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome do autor como aparece nos livros</td>
+<td>Machado de Assis</td>
+</tr>
+<tr class="odd">
+<td>Autor</td>
+<td>nacionalidade</td>
+<td>Comum</td>
+<td>País de origem do autor</td>
+<td>Brasil</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>carteirinha</td>
+<td>Chave</td>
+<td>Número único dado a cada leitor</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome completo</td>
+<td>Maria Silva</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>data de nascimento</td>
+<td>Comum</td>
+<td>Dia, mês e ano de nascimento; a idade é calculada a partir dela</td>
+<td>15/03/1990</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>telefone</td>
+<td>Multivalorado (1,n)</td>
+<td>Telefones para contato; pelo menos um</td>
+<td>(27) 99999-0001</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>endereço</td>
+<td>Composto</td>
+<td>Formado por rua, número e bairro</td>
+<td>ver as partes</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>rua</td>
+<td>Parte de endereço</td>
+<td>Nome da rua</td>
+<td>Rua das Flores</td>
+</tr>
+<tr class="even">
+<td>Leitor</td>
+<td>número</td>
+<td>Parte de endereço</td>
+<td>Número da casa ou do prédio</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Leitor</td>
+<td>bairro</td>
+<td>Parte de endereço</td>
+<td>Bairro, usado para organizar as entregas</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="even">
+<td>Voluntário</td>
+<td>código</td>
+<td>Chave</td>
+<td>Número dado a cada voluntário</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Voluntário</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome completo</td>
+<td>Bruno Lima</td>
+</tr>
+<tr class="even">
+<td>Voluntário</td>
+<td>telefone</td>
+<td>Comum</td>
+<td>Telefone para contato</td>
+<td>(27) 98888-0002</td>
+</tr>
+<tr class="odd">
+<td>Empréstimo</td>
+<td>data de saída</td>
+<td>Comum</td>
+<td>Dia em que o livro saiu da biblioteca</td>
+<td>03/03/2026</td>
+</tr>
+<tr class="even">
+<td>Empréstimo</td>
+<td>data prevista</td>
+<td>Comum</td>
+<td>Dia combinado para a devolução</td>
+<td>17/03/2026</td>
+</tr>
+<tr class="odd">
+<td>Empréstimo</td>
+<td>data de devolução</td>
+<td>Opcional (0,1)</td>
+<td>Dia em que o livro voltou; em branco enquanto não volta</td>
+<td>15/03/2026</td>
+</tr>
+</tbody>
+</table>
+<p>Repare que <strong>Empréstimo</strong> não tem uma chave própria no dicionário. Como ela nasceu da ligação entre Leitor e Livro, cada empréstimo é reconhecido pelo <strong>leitor</strong>, pelo <strong>livro</strong> e pela <strong>data de saída</strong> juntos (capítulo 12). Na Parte 3, quando o croqui virar tabelas, você vai ver como isso se escreve, e vai poder decidir se prefere dar a cada empréstimo um <strong>número</strong> próprio, como a carteirinha.</p>
+<h2 id="a-revisão-final-a-lista-da-dona-íntegra">14.7 A revisão final: a lista da Dona Íntegra</h2>
+<p>Antes de entregar qualquer croqui, a Dona Íntegra passa esta lista. Use sempre:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Verificação</strong></th>
+<th><strong>Capítulo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Toda entidade está no <strong>singular</strong> e tem nome de <strong>coisa</strong></td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Não há <strong>pessoas ou objetos específicos</strong> como entidade (Ana, Dom Casmurro)</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Todo atributo está <strong>preso a alguém</strong> (retângulo ou losango)</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Nenhum <strong>retângulo</strong> está ligado direto a outro retângulo</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Nenhum <strong>losango</strong> está ligado a outro losango</td>
+<td>9 e 12</td>
+</tr>
+<tr class="even">
+<td>Todo losango tem um <strong>verbo</strong> que conta a história (nada de “tem”, “possui”)</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Toda linha de relacionamento tem o seu <strong>par (mín, máx)</strong>, do lado certo</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Cada par foi conferido com a <strong>leitura em voz alta</strong></td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Toda entidade tem uma <strong>chave</strong> (bolinha preta), e nenhuma chave é o nome</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>Os atributos <strong>multivalorados</strong> e <strong>opcionais</strong> estão marcados</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>Nenhum <strong>derivado</strong> está sendo guardado (idade, totais, “último”)</td>
+<td>11</td>
+</tr>
+<tr class="even">
+<td>As informações <strong>da ligação</strong> estão na ligação (fixa e varia)</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>Os <strong>autorrelacionamentos</strong> têm <strong>papéis</strong></td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>O <strong>dicionário de dados</strong> explica cada atributo, com um exemplo</td>
+<td>8 a 14</td>
+</tr>
+</tbody>
+</table>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Catorze verificações. Uma para cada capítulo. Coincidência? Eu não acredito em coincidências. Só em destino.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>São catorze linhas porque eu queria catorze linhas.</p>
+</div>
+</div>
+<h2 id="desenhando-no-brmodeloweb">14.8 Desenhando no brModeloWeb</h2>
+<p>Quando quiser passar o croqui do papel para a tela, use o <strong>brModeloWeb</strong>, em <a href="https://www.brmodeloweb.com">www.brmodeloweb.com</a>. Ele é gratuito, funciona no navegador e foi feito pelo Grupo de Banco de Dados da UFSC para o ensino. Um caminho que funciona:</p>
+<ol type="1">
+<li><strong>Crie um modelo conceitual</strong> (é o croqui; o lógico é a planta, assunto da Parte 3).</li>
+<li><strong>Coloque primeiro os retângulos</strong>, um para cada entidade do passo 1.</li>
+<li><strong>Coloque os losangos</strong> do passo 2, ligando cada um às suas entidades. Para a entidade associativa, use a peça própria da ferramenta.</li>
+<li><strong>Escreva as cardinalidades</strong> do passo 3 em cada linha.</li>
+<li><strong>Pendure os atributos</strong> do passo 4 e marque as chaves.</li>
+<li><strong>Passe a lista da Dona Íntegra</strong> no desenho pronto.</li>
+</ol>
+<p>Os nomes dos botões podem mudar de uma versão para outra. A documentação oficial, com as instruções atualizadas, fica em <a href="https://docs.brmodeloweb.com">docs.brmodeloweb.com</a>.</p>
+<h2 id="exercícios">14.9 Exercícios</h2>
+<p>Estes exercícios são <strong>projetos completos</strong>, do texto ao croqui. Faça com calma, um passo de cada vez, e só depois confira.</p>
+<h3 id="exercício-1-guiado-os-quatro-passos-com-dicas">Exercício 1 (guiado: os quatro passos com dicas)</h3>
+<blockquote>
+<p>“A Horta Comunitária Raiz quer organizar os seus <strong>canteiros</strong> e <strong>voluntários</strong>. Cada canteiro tem um número, um tamanho em metros quadrados e o tipo de planta (hortaliça, erva ou flor). Cada voluntário tem um código, o nome e um ou mais telefones. Cada canteiro é cuidado por um ou mais voluntários, e cada voluntário pode cuidar de vários canteiros; há voluntários novos que ainda não cuidam de nenhum. A horta quer saber, para cada voluntário em cada canteiro, o dia da semana em que ele rega.”</p>
+</blockquote>
+<p><strong>Dicas:</strong> Passo 1: duas entidades. Passo 2: um verbo. Passo 3: o texto diz “um ou mais” de um lado e “há voluntários novos que ainda não cuidam de nenhum” do outro. Passo 4: o dia da rega passa no fixa e varia?</p>
+<p>Entregue: o croqui (desenhado no papel ou no brModelo) e o dicionário de dados.</p>
+<h3 id="exercício-2-sozinho-três-entidades">Exercício 2 (sozinho: três entidades)</h3>
+<blockquote>
+<p>“O Clube de Corrida Pé na Estrada quer controlar as <strong>provas</strong> de que os seus <strong>atletas</strong> participam. Cada atleta tem um número de inscrição no clube, nome, data de nascimento e e-mail (se tiver). Cada prova tem um código, nome, data e distância em quilômetros. Cada prova é organizada por uma <strong>empresa</strong>, da qual o clube guarda o CNPJ, o nome e o telefone; uma empresa pode organizar várias provas. Um atleta pode correr várias provas, e uma prova tem vários atletas do clube (ou nenhum). Para cada atleta em cada prova, o clube anota o tempo de chegada.”</p>
+</blockquote>
+<p>Entregue: os quatro passos, o croqui e o dicionário de dados. Depois, passe a lista da Dona Íntegra.</p>
+<h3 id="exercício-3-caça-ao-erro-num-croqui-completo">Exercício 3 (caça ao erro num croqui completo)</h3>
+<p>O Dado fez o croqui de uma pizzaria e entregou. Encontre <strong>seis</strong> erros:</p>
+<ul>
+<li>Retângulo <strong>Clientes</strong>, com as bolinhas nome, telefone 1 e telefone 2.</li>
+<li>Retângulo <strong>Pizza</strong>, com a bolinha <strong>nome</strong> pintada de preto, e a bolinha <strong>preço</strong>.</li>
+<li>Retângulo <strong>Pedido</strong>, ligado <strong>direto</strong> ao retângulo Pizza, sem losango.</li>
+<li>Losango <strong>tem</strong>, entre Clientes e Pedido, com <strong>(1,1)</strong> ao lado de Pedido e <strong>(0,n)</strong> ao lado de Clientes. (Regra da pizzaria: cada pedido é de um cliente só; cada cliente pode fazer vários pedidos.)</li>
+<li>Bolinha <strong>idade do cliente</strong> presa ao retângulo Clientes.</li>
+</ul>
+<h3 id="exercício-4-desafio-com-autorrelacionamento-e-especialização">Exercício 4 (desafio: com autorrelacionamento e especialização)</h3>
+<blockquote>
+<p>“Uma escola de dança guarda, de cada <strong>pessoa</strong>, um código, o nome e o telefone. Toda pessoa é <strong>aluna</strong> ou <strong>professora</strong> (nunca as duas). Das alunas, a escola guarda a data de matrícula; das professoras, o valor da hora-aula. Cada <strong>turma</strong> tem um código, um estilo (forró, samba, salsa) e um horário. Cada turma é dada por uma professora; cada professora pode dar várias turmas ou nenhuma. As alunas se matriculam em turmas (uma ou mais), e uma turma pode ter muitas alunas, ou nenhuma, quando acaba de abrir. Algumas alunas foram indicadas por outras alunas; cada aluna é indicada por no máximo uma.”</p>
+</blockquote>
+<p>Entregue o croqui completo e diga: onde está a especialização? onde está o autorrelacionamento? A especialização é total ou parcial? Exclusiva ou compartilhada?</p>
+<h2 id="gabarito-comentado">14.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> Passo 1: <strong>Canteiro</strong> e <strong>Voluntário</strong>. Passo 2: Voluntário <strong>cuida de</strong> Canteiro. Passo 3: um canteiro é cuidado por <strong>um ou mais</strong> voluntários → <strong>(1,n) ao lado de Voluntário</strong>; um voluntário cuida de <strong>nenhum</strong> (os novos) <strong>ou vários</strong> canteiros → <strong>(0,n) ao lado de Canteiro</strong>. Tipo: <strong>N:N</strong>. Passo 4: Canteiro: <strong>número</strong> (chave), tamanho, tipo de planta. Voluntário: <strong>código</strong> (chave), nome, telefone <strong>(1,n)</strong>. O <strong>dia da rega</strong>: fixando o voluntário, muda (ele rega o canteiro 1 na segunda e o 2 na quinta); fixando o canteiro, muda (cada voluntário rega num dia); fixando os dois, é um só. É <strong>atributo do relacionamento</strong> cuida de.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Entidade ou relacionamento</strong></th>
+<th><strong>Atributo</strong></th>
+<th><strong>Tipo</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Canteiro</td>
+<td>número</td>
+<td>Chave</td>
+<td>Número da placa do canteiro</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Canteiro</td>
+<td>tamanho</td>
+<td>Comum</td>
+<td>Área, em metros quadrados</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Canteiro</td>
+<td>tipo de planta</td>
+<td>Comum</td>
+<td>Hortaliça, erva ou flor</td>
+<td>erva</td>
+</tr>
+<tr class="even">
+<td>Voluntário</td>
+<td>código</td>
+<td>Chave</td>
+<td>Número dado pela horta</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Voluntário</td>
+<td>nome</td>
+<td>Comum</td>
+<td>Nome completo</td>
+<td>Carla Dias</td>
+</tr>
+<tr class="even">
+<td>Voluntário</td>
+<td>telefone</td>
+<td>Multivalorado (1,n)</td>
+<td>Telefones de contato</td>
+<td>(27) 97777-0003</td>
+</tr>
+<tr class="odd">
+<td>cuida de</td>
+<td>dia da rega</td>
+<td>Comum</td>
+<td>Dia da semana em que aquele voluntário rega aquele canteiro</td>
+<td>segunda-feira</td>
+</tr>
+</tbody>
+</table>
+<p>Se você pensou em “tipo de planta” como especialização, boa pergunta! Mas os tipos não têm atributos nem ligações próprias: basta um atributo (capítulo 13).</p>
+<p><strong>Exercício 2:</strong> Passo 1: <strong>Atleta</strong>, <strong>Prova</strong> e <strong>Empresa</strong>. Passo 2: Atleta <strong>corre</strong> Prova; Empresa <strong>organiza</strong> Prova. Passo 3: <strong>Empresa organiza Prova</strong>: cada prova tem uma empresa (o texto diz “organizada por uma empresa”) → <strong>(1,1) ao lado de Empresa</strong>; cada empresa organiza várias provas (e o texto não proíbe zero; se for perguntar ao clube, vale anotar) → <strong>(0,n) ou (1,n) ao lado de Prova</strong>. <strong>Atleta corre Prova</strong>: uma prova tem <strong>vários ou nenhum</strong> atleta do clube → <strong>(0,n) ao lado de Atleta</strong>; um atleta corre várias provas (e pode ter acabado de entrar no clube) → <strong>(0,n) ao lado de Prova</strong>. Tipo: <strong>N:N</strong>. Passo 4: Atleta: <strong>número de inscrição</strong> (chave), nome, data de nascimento, e-mail <strong>(0,1)</strong>. Prova: <strong>código</strong> (chave), nome, data, distância. Empresa: <strong>CNPJ</strong> (chave), nome, telefone. <strong>Tempo de chegada</strong>: fixa e varia mostra que é <strong>da ligação corre</strong>. Se o mesmo atleta pudesse correr a mesma prova duas vezes (não pode: cada prova acontece numa data), seria caso de entidade associativa. Revisão: nenhum nome no plural, nenhuma idade guardada, todas as chaves marcadas.</p>
+<p><strong>Exercício 3:</strong> 1) <strong>Clientes</strong> no plural: o certo é <strong>Cliente</strong>. 2) <strong>telefone 1 e telefone 2</strong>: multivalorado disfarçado; o certo é <strong>telefone (1,n)</strong>. 3) <strong>Nome como chave</strong> da Pizza: pode repetir (pizza “Especial” média e grande) e pode mudar; use um <strong>código</strong>. 4) <strong>Pedido ligado direto a Pizza</strong>: falta o losango (por exemplo, Pedido <strong>inclui</strong> Pizza), e provavelmente com a <strong>quantidade</strong> como atributo da ligação. 5) <strong>Losango “tem”</strong> é vago (use <strong>faz</strong>: Cliente faz Pedido) e as <strong>cardinalidades estão trocadas</strong>: “cada pedido é de um cliente” conta clientes, então <strong>(1,1) vai ao lado de Cliente</strong>; “cada cliente faz vários pedidos” conta pedidos, então <strong>(0,n) vai ao lado de Pedido</strong>. 6) <strong>Idade do cliente</strong> é derivada: guarde a data de nascimento (se a pizzaria precisar dela; se não, nem isso, pela LGPD).</p>
+<p><strong>Exercício 4:</strong> <strong>Especialização:</strong> Pessoa (código, nome, telefone) no alto; triângulo <strong>é um tipo de</strong>; Aluna (data de matrícula) e Professora (valor da hora-aula). É <strong>total</strong> (“toda pessoa é aluna ou professora”) e <strong>exclusiva</strong> (“nunca as duas”). <strong>Relacionamentos:</strong> Professora <strong>dá</strong> Turma: <strong>(1,1) ao lado de Professora</strong>, <strong>(0,n) ao lado de Turma</strong>. Aluna <strong>se matricula em</strong> Turma: <strong>(0,n) ao lado de Aluna</strong> (turma recém-aberta pode estar vazia), <strong>(1,n) ao lado de Turma</strong> (aluna se matricula em uma ou mais). <strong>Autorrelacionamento:</strong> Aluna <strong>indica</strong> Aluna, com os papéis <strong>quem indicou (0,1)</strong> e <strong>indicada (0,n)</strong>. Repare que os relacionamentos se ligam às entidades <strong>específicas</strong> (Professora, Aluna), e não a Pessoa: só professoras dão turmas, só alunas se matriculam. É para isso que a especialização serve.</p>
+</details>
+<h2 id="o-que-você-aprendeu-na-parte-2">O que você aprendeu na Parte 2</h2>
+<ul>
+<li>O croqui do banco é o <strong>MER</strong>, criado por <strong>Peter Chen</strong> em 1976. Ele tem quatro peças: <strong>entidade</strong> (retângulo), <strong>atributo</strong> (bolinha), <strong>relacionamento</strong> (losango) e <strong>cardinalidade</strong> (os pares).</li>
+<li>Os <strong>quatro passos</strong>: 1) as coisas (entidades); 2) as ligações (relacionamentos); 3) quantos com quantos (cardinalidade); 4) o que se anota (atributos e chaves).</li>
+<li>As ferramentas de cada passo: <strong>teste da gaveta</strong>, <strong>leitura nos dois sentidos</strong>, <strong>as quatro perguntas</strong>, <strong>frase do “de”</strong>, <strong>fixa e varia</strong> e <strong>teste das três perguntas</strong> da chave.</li>
+<li>Os casos especiais: <strong>entidade associativa</strong>, <strong>autorrelacionamento</strong> com papéis e <strong>especialização</strong> com herança.</li>
+<li>O <strong>dicionário de dados</strong> é a legenda do croqui, e cresce a cada capítulo.</li>
+<li>Antes de entregar, passe a <strong>lista da Dona Íntegra</strong>.</li>
+</ul>
+<h2 id="na-próxima-parte">Na próxima parte</h2>
+<p>O croqui está pronto. Mas o computador não entende retângulos e losangos: ele entende <strong>tabelas</strong>. Na <strong>Parte 3: Do desenho às tabelas</strong>, você vai aprender a <strong>receita de tradução</strong>: cada retângulo vira uma tabela, cada bolinha vira uma coluna, cada chave ganha um papel especial, e cada losango, dependendo da cardinalidade, vira uma coluna ou uma tabela nova. É a <strong>planta</strong> da casa, a etapa lógica do capítulo 5.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Tabelas. Finalmente, o meu idioma nativo.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>E eu? O que acontece comigo nas tabelas?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Você vira uma coluna, Losângelo. Às vezes, uma tabela inteira. Depende da cardinalidade.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma tabela inteira só para mim? Eu vou ser homenageado!</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>O método de partir de um texto (“descrição do domínio” ou “requisitos”) para chegar ao diagrama, passo a passo, é ensinado em todos os cursos de banco de dados. Estas são boas fontes para continuar praticando.</p>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. O capítulo 3 trata da construção do modelo entidade-relacionamento a partir da descrição do problema, e traz muitos exercícios.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE PERNAMBUCO (UFPE), Centro de Informática.</strong> <em>Construção de diagramas ER</em>. Reúne critérios práticos para decidir entre atributo e entidade, entre atributo e especialização, e entre relacionamento e entidade associativa. <a href="https://www.cin.ufpe.br/~if685/ConstrucaoDiagramaER.pdf">Abrir os slides</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DO ESPÍRITO SANTO (Ufes), Departamento de Informática.</strong> <em>Banco de dados: modelagem conceitual</em>, slides de Vítor E. Silva Souza. Partem do exemplo de uma biblioteca, com livros, autores e usuários, para mostrar o caminho dos requisitos ao modelo conceitual. <a href="https://www.inf.ufes.br/~vitorsouza/archive/2020/wp-content/uploads/academia-br-bdep-modelagem.pdf">Abrir os slides</a>.</li>
+<li><strong>MELLO, Ronaldo dos Santos; CÂNDIDO, Carlos Henrique; NETO, Milton Bittencourt S.</strong> brModelo: an initiative for aiding database design. <em>Journal of Information and Data Management</em>, v. 12, n. 2, 2021. <a href="https://journals-sol.sbc.org.br/index.php/jidm/article/download/1983/1810/7461">Ler o artigo</a> (em inglês). Ferramenta: <a href="https://www.brmodeloweb.com">www.brmodeloweb.com</a>. Documentação: <a href="https://docs.brmodeloweb.com">docs.brmodeloweb.com</a>.</li>
+<li><strong>CHEN, Peter Pin-Shan.</strong> The entity-relationship model: toward a unified view of data. <em>ACM Transactions on Database Systems</em>, v. 1, n. 1, p. 9-36, mar. 1976. <a href="https://www.csc.lsu.edu/~chen/pdf/erd-5-pages.pdf">Ler o artigo no site do autor</a> (em inglês).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-13.html">← Casos especiais</a><span class="embreve">Próximo: Parte 3: Vocabulário novo para coisas conhecidas</span></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>
