@@ -29,6 +29,10 @@ TOPO = """<!DOCTYPE html>
 <meta property="og:description" content="{parte}, {numero}. Banco de dados para quem não sabe absolutamente nada.">
 <meta property="og:url" content="{site}/{arquivo}">
 <meta property="og:image" content="{site}/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="{site}/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="imagens/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
