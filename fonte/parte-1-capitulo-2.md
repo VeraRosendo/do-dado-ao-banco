@@ -4,7 +4,7 @@ parte: Parte 1 · Antes das tabelas
 numero: Capítulo 2
 arquivo: capitulo-2.html
 anterior: capitulo-1.html|Conheça o Dado
-proximo: |Quando a planilha dá errado
+proximo: capitulo-3.html|Quando a planilha dá errado
 ---
 
 Neste capítulo a gente vai devagar, como quem aprende a ler: primeiro uma letra, depois uma sílaba, depois uma palavra. Aqui, primeiro **um dado**, depois **uma linha**, depois **uma tabela**.

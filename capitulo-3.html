@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quando a planilha dá errado · Do Dado ao Banco</title>
+<meta name="description" content="Parte 1 · Antes das tabelas, Capítulo 3: Quando a planilha dá errado. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Quando a planilha dá errado · Do Dado ao Banco">
+<meta property="og:description" content="Parte 1 · Antes das tabelas, Capítulo 3. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-3.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 1 · Antes das tabelas · Capítulo 3</span>
+<h1>Quando a planilha dá errado</h1>
+<p>No capítulo 2, o caderno bagunçado virou uma planilha arrumada. Tudo lindo. Agora vamos ver o que acontece quando a planilha <strong>cresce</strong>, quando <strong>várias pessoas</strong> mexem nela e quando o tempo passa.</p>
+<p>Spoiler: o Dado vai suar.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu? Suar? Imagina… <em>(já suando)</em></p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>2 palavras novas</strong>: <strong>redundância</strong> e <strong>inconsistência</strong>.</p>
+<p>São palavras compridas, mas a ideia é simples. Prometo.</p>
+</div>
+<h2 id="a-planilha-de-empréstimos">3.1 A planilha de empréstimos</h2>
+<p>A Biblioteca Vira-Página começou a anotar os empréstimos numa planilha. Cada vez que alguém leva um livro, o Dado escreve uma linha nova:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Telefone</strong></th>
+<th><strong>Bairro</strong></th>
+<th><strong>Livro</strong></th>
+<th><strong>Data</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maria</td>
+<td>9999-1234</td>
+<td>Centro</td>
+<td>Dom Casmurro</td>
+<td>03/02</td>
+</tr>
+<tr class="even">
+<td>João</td>
+<td>8888-5678</td>
+<td>Vila Nova</td>
+<td>O Cortiço</td>
+<td>05/02</td>
+</tr>
+<tr class="odd">
+<td>Maria</td>
+<td>9999-1234</td>
+<td>Centro</td>
+<td>Iracema</td>
+<td>20/02</td>
+</tr>
+<tr class="even">
+<td>Maria</td>
+<td>9999-1234</td>
+<td>Centro</td>
+<td>O Guarani</td>
+<td>11/03</td>
+</tr>
+</tbody>
+</table>
+<p>Parece tudo certo, não parece? Ela até segue as três regras de ouro do capítulo 2. Mas repare na Maria: ela pegou três livros, e o <strong>telefone e o bairro dela foram escritos três vezes</strong>.</p>
+<p>Com quatro linhas, ninguém se incomoda. Com quatro mil, o problema aparece. Vamos ver por quê.</p>
+<h2 id="problema-1-a-repetição">3.2 Problema 1: a repetição</h2>
+<p>Escrever a mesma coisa várias vezes dá trabalho, ocupa espaço e, principalmente, <strong>abre a porta para o erro</strong>. Toda vez que alguém digita de novo, pode digitar diferente.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: redundância</strong></p>
+<p><strong>Redundância</strong> é guardar <strong>o mesmo dado em mais de um lugar</strong>.</p>
+<p>No dia a dia: é como anotar o aniversário da sua irmã na agenda, no calendário da geladeira e no celular. Se ela mudar a festa de dia, você precisa lembrar de corrigir nos três.</p>
+</div>
+<p>Na nossa planilha, o telefone da Maria é redundante: ele está em três linhas, e bastaria estar em uma.</p>
+<h2 id="problema-2-a-contradição">3.3 Problema 2: a contradição</h2>
+<p>Um dia a Maria trocou de telefone. O número novo é 9999-0000. O Dado, todo prestativo, abriu a planilha e corrigiu… <strong>só a primeira linha</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Telefone</strong></th>
+<th><strong>Bairro</strong></th>
+<th><strong>Livro</strong></th>
+<th><strong>Data</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Maria</td>
+<td><span class="destaque">9999-0000</span></td>
+<td>Centro</td>
+<td>Dom Casmurro</td>
+<td>03/02</td>
+</tr>
+<tr class="even">
+<td>João</td>
+<td>8888-5678</td>
+<td>Vila Nova</td>
+<td>O Cortiço</td>
+<td>05/02</td>
+</tr>
+<tr class="odd">
+<td>Maria</td>
+<td><span class="destaque">9999-1234</span></td>
+<td>Centro</td>
+<td>Iracema</td>
+<td>20/02</td>
+</tr>
+<tr class="even">
+<td>Maria</td>
+<td><span class="destaque">9999-1234</span></td>
+<td>Centro</td>
+<td>O Guarani</td>
+<td>11/03</td>
+</tr>
+</tbody>
+</table>
+<p>E agora? Qual é o telefone da Maria? A planilha diz duas coisas diferentes <strong>ao mesmo tempo</strong>. Quem for ligar para ela tem 50% de chance de errar.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ih… É igual ao meu chapéu, que diz 3, enquanto a placa diz 4. E o bolso diz 4. E a placa às vezes diz 41.</p>
+</div>
+</div>
+<p>Exatamente, Dado. Lembra do capítulo 1? Era essa a dúvida que ficou guardada. Agora ela tem nome:</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: inconsistência</strong></p>
+<p><strong>Inconsistência</strong> é quando o mesmo dado aparece com <strong>valores diferentes</strong> em lugares diferentes, e ninguém sabe qual é o certo.</p>
+<p>É a filha da redundância: <strong>onde tem repetição, cedo ou tarde aparece contradição.</strong></p>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Redundância é <strong>repetir</strong>. Inconsistência é <strong>contradizer</strong>.</p>
+<p>Uma puxa a outra: quem repete, um dia esquece de corrigir uma das cópias.</p>
+</div>
+<h2 id="problema-3-cada-um-escreve-de-um-jeito">3.4 Problema 3: cada um escreve de um jeito</h2>
+<p>A planilha aceita <strong>qualquer coisa</strong> que você digitar. Ela não reclama. Veja o que aconteceu na coluna Bairro depois de um mês, com três voluntários anotando:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Nome</strong></th>
+<th><strong>Bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>João</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="even">
+<td>Ana</td>
+<td>vila nova</td>
+</tr>
+<tr class="odd">
+<td>Pedro</td>
+<td>V. Nova</td>
+</tr>
+<tr class="even">
+<td>Rita</td>
+<td>Vila Nva</td>
+</tr>
+</tbody>
+</table>
+<p>Para uma pessoa, é tudo o mesmo bairro. Para o computador, são <strong>quatro bairros diferentes</strong>. Se você pedir para a planilha contar “quantos leitores moram na Vila Nova?”, ela responde <strong>1</strong>. A resposta certa é 4.</p>
+<p>E não é só o bairro. Na coluna Data, alguém escreveu “ontem”. Na coluna Telefone, alguém escreveu “não tem”. A planilha aceitou tudo, sem piscar.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Na minha biblioteca, ficha mal preenchida não entra. Nem uma.</p>
+</div>
+</div>
+<p>Guarde essa fala da Dona Íntegra. Ela é a pista do próximo capítulo.</p>
+<h2 id="problema-4-muitas-mãos-muitas-cópias">3.5 Problema 4: muitas mãos, muitas cópias</h2>
+<p>A biblioteca tem dois voluntários: o Dado e o Losângelo. Cada um levou uma cópia da planilha para casa, para adiantar o trabalho no fim de semana.</p>
+<ul>
+<li>O Dado registrou dois empréstimos novos na cópia dele.</li>
+<li>O Losângelo corrigiu o telefone da Maria na cópia dele.</li>
+</ul>
+<p>Na segunda-feira, a biblioteca tinha três arquivos:</p>
+<div class="caixa caderno">
+<p><strong>📁 Na pasta da biblioteca</strong></p>
+<p>emprestimos.xlsx</p>
+<p>emprestimos_dado.xlsx</p>
+<p>emprestimos_FINAL_agora_vai_losangelo.xlsx</p>
+</div>
+<p>Qual é o verdadeiro? <strong>Nenhum</strong> está completo. Cada um tem um pedaço da verdade.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Eu sugiro juntar os três num só, com muito amor e carinho.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Com amor, carinho e uma tarde inteira comparando linha por linha. Losângelo, isso não é um método.</p>
+</div>
+</div>
+<p>Esse é um problema clássico: quando várias pessoas mexem nos mesmos dados, cada uma na sua cópia, as cópias <strong>se separam</strong> e ninguém sabe mais qual é a versão certa.</p>
+<h2 id="a-ideia-que-resolve-cada-dado-num-lugar-só">3.6 A ideia que resolve: cada dado num lugar só</h2>
+<p>Os três primeiros problemas têm a mesma raiz: <strong>o telefone da Maria estava em vários lugares</strong>. Então a solução é… guardá-lo em <strong>um lugar só</strong>.</p>
+<p>Em vez de uma tabela grande, a Dona Íntegra separou em <strong>duas tabelas pequenas</strong>. Uma só para os leitores, outra só para os empréstimos. Cada leitor ganhou um <strong>número de carteirinha</strong>:</p>
+<p><strong>Tabela de leitores</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Carteirinha</strong></th>
+<th><strong>Nome</strong></th>
+<th><strong>Telefone</strong></th>
+<th><strong>Bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Maria</td>
+<td>9999-0000</td>
+<td>Centro</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>João</td>
+<td>8888-5678</td>
+<td>Vila Nova</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabela de empréstimos</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Carteirinha</strong></th>
+<th><strong>Livro</strong></th>
+<th><strong>Data</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Dom Casmurro</td>
+<td>03/02</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>O Cortiço</td>
+<td>05/02</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Iracema</td>
+<td>20/02</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>O Guarani</td>
+<td>11/03</td>
+</tr>
+</tbody>
+</table>
+<p>Agora repare:</p>
+<ul>
+<li>O telefone da Maria aparece <strong>uma vez só</strong>.</li>
+<li>Na tabela de empréstimos, no lugar de repetir nome, telefone e bairro, basta o número da carteirinha: <strong>1</strong>. Quem quiser saber quem é o 1, olha na tabela de leitores.</li>
+<li>Se a Maria trocar de telefone de novo, corrige-se <strong>um lugar só</strong>. Não tem como ficar contraditório.</li>
+</ul>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ah, é como a carteirinha da biblioteca de verdade! A moça do balcão não pede meu endereço toda vez que eu pego um livro. Só o número.</p>
+</div>
+</div>
+<p>Isso mesmo. E essa ideia simples, separar as coisas e ligar uma à outra por um número, é o coração de tudo o que vem pela frente na apostila. Ela tem nome técnico (chave), mas esse nome fica para a Parte 3. Por enquanto, basta a carteirinha.</p>
+<h2 id="então-planilha-é-ruim">3.7 Então planilha é ruim?</h2>
+<p>Não! Planilha é ótima para muita coisa: a lista de compras, o orçamento da casa, o controle de uma turma pequena. A planilha começa a sofrer quando aparecem, juntos:</p>
+<ol type="1">
+<li><strong>muitos dados</strong> (centenas, milhares de linhas);</li>
+<li><strong>muitas pessoas</strong> mexendo ao mesmo tempo;</li>
+<li><strong>regras</strong> que precisam ser obedecidas (como “todo empréstimo precisa de um leitor cadastrado”).</li>
+</ol>
+<p>Para esses casos existe uma ferramenta feita sob medida, com uma guardiã que não deixa nada sair do lugar. Você já conhece essa guardiã de vista.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Planilha é <strong>caderno quadriculado</strong>: ótima para listas pessoais e pequenas.</p>
+<p>Banco de dados é <strong>biblioteca com bibliotecária</strong>: feito para muitos dados, muitas pessoas e regras.</p>
+</div>
+<h2 id="pegadinhas">3.8 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: “Repetir é mais seguro”</strong></p>
+<p>O Dado pensou: “Se eu escrever o telefone da Maria em todas as linhas, nunca vou perder o número”. Parece prudente, mas é o contrário: cada cópia é uma chance a mais de ficar diferente das outras.</p>
+<p>Cuidado para não confundir com a <strong>cópia de segurança</strong> (o famoso backup), que é guardar o arquivo inteiro em outro lugar, para o caso de o computador quebrar. Isso é bom e recomendado. O problema é repetir o mesmo dado <strong>dentro</strong> da mesma planilha, em várias linhas.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: “É só tomar cuidado que não erro”</strong></p>
+<p>Todo mundo erra digitando, até gente muito experiente. Quando pesquisadores examinaram planilhas usadas de verdade em empresas, encontraram erros em quase todas (veja o número no fim do capítulo). A saída não é prometer cuidado: é organizar os dados de um jeito que <strong>diminua as chances</strong> de erro, como guardar cada dado num lugar só.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: “Banco de dados é só uma planilha bem grande”</strong></p>
+<p>Não. O tamanho não é o principal. A diferença está na <strong>organização</strong> (cada dado num lugar só, tabelas ligadas entre si) e nas <strong>regras</strong> (o banco recusa o que estiver errado). Uma planilha enorme continua sendo uma planilha. Um banco de dados pequenininho continua sendo um banco de dados.</p>
+</div>
+<h2 id="exercícios">3.9 Exercícios</h2>
+<p>Comece pelo primeiro e vá subindo. Tente antes de abrir o gabarito.</p>
+<h3 id="exercício-1-achar-a-repetição">Exercício 1 (achar a repetição)</h3>
+<p>Nesta planilha de uma pizzaria, que dado está repetido?</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Cliente</strong></th>
+<th><strong>Endereço</strong></th>
+<th><strong>Pizza</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Carla</td>
+<td>Rua das Flores, 10</td>
+<td>Calabresa</td>
+</tr>
+<tr class="even">
+<td>Carla</td>
+<td>Rua das Flores, 10</td>
+<td>Marguerita</td>
+</tr>
+<tr class="odd">
+<td>Bruno</td>
+<td>Rua do Sol, 25</td>
+<td>Calabresa</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-2-achar-a-contradição">Exercício 2 (achar a contradição)</h3>
+<p>Na mesma pizzaria, depois de um tempo:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Cliente</strong></th>
+<th><strong>Endereço</strong></th>
+<th><strong>Pizza</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Carla</td>
+<td>Rua das Flores, 10</td>
+<td>Calabresa</td>
+</tr>
+<tr class="even">
+<td>Carla</td>
+<td>Rua das Flores, 100</td>
+<td>Marguerita</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><ol type="a">
+<li>Onde está a inconsistência?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Dá para saber, olhando só a planilha, qual endereço é o certo?</li>
+</ol></li>
+</ul>
+<h3 id="exercício-3-contar-direito">Exercício 3 (contar direito)</h3>
+<p>Numa planilha de uma horta comunitária, a coluna Verdura tem: Alface, alface, ALFACE, Couve, Alfaçe.</p>
+<ul>
+<li><ol type="a">
+<li>Para uma pessoa, quantas verduras diferentes existem aí?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Para o computador, quantas?</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>Qual problema do capítulo é esse?</li>
+</ol></li>
+</ul>
+<h3 id="exercício-4-separar-em-duas-tabelas">Exercício 4 (separar em duas tabelas)</h3>
+<p>Separe a planilha da pizzaria do exercício 1 em duas tabelas, como a Dona Íntegra fez na seção 3.6. Dica: dê um número para cada cliente.</p>
+<ul>
+<li>Tabela de clientes: Número, Cliente, Endereço</li>
+<li>Tabela de pedidos: Número do cliente, Pizza</li>
+</ul>
+<h3 id="exercício-5-planilha-ou-banco">Exercício 5 (planilha ou banco?)</h3>
+<p>Para cada caso, o que você usaria: planilha ou banco de dados? Explique em uma frase.</p>
+<ul>
+<li><ol type="a">
+<li>A lista de presentes do seu aniversário.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>O cadastro de pacientes de um posto de saúde, usado por dez funcionários ao mesmo tempo.</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>O controle de gastos da sua casa no mês.</li>
+</ol></li>
+</ul>
+<h2 id="gabarito-comentado">3.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> o <strong>endereço da Carla</strong> (e o nome dela) está repetido nas duas primeiras linhas. É redundância.</p>
+<p><strong>Exercício 2:</strong> a) O endereço da Carla aparece como “Rua das Flores, 10” numa linha e “Rua das Flores, 100” na outra. b) Não. A planilha não tem como dizer qual está certo: só perguntando para a Carla. É exatamente por isso que a inconsistência é perigosa.</p>
+<p><strong>Exercício 3:</strong> a) Duas: alface e couve. b) Cinco: o computador vê “Alface”, “alface”, “ALFACE” e “Alfaçe” como coisas diferentes, mais a Couve. c) É o problema 3: cada um escreve de um jeito, e a planilha aceita tudo.</p>
+<p><strong>Exercício 4:</strong> uma resposta possível:</p>
+<p><strong>Tabela de clientes</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Número</strong></th>
+<th><strong>Cliente</strong></th>
+<th><strong>Endereço</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Carla</td>
+<td>Rua das Flores, 10</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Bruno</td>
+<td>Rua do Sol, 25</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tabela de pedidos</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Número do cliente</strong></th>
+<th><strong>Pizza</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Calabresa</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Marguerita</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Calabresa</td>
+</tr>
+</tbody>
+</table>
+<p>Agora o endereço da Carla está em um lugar só. Se ela se mudar, corrige-se uma linha.</p>
+<p><strong>Exercício 5:</strong> a) Planilha: é uma lista pequena e pessoal. b) Banco de dados: muitos dados, muitas pessoas ao mesmo tempo e regras importantes (são dados de saúde). c) Planilha: é pequena, pessoal e você é a única pessoa que mexe. Se você respondeu diferente e soube explicar o porquê, ótimo: o importante é pensar nos três sinais (muitos dados, muitas pessoas, regras).</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>Redundância</strong> é guardar o mesmo dado em mais de um lugar.</li>
+<li><strong>Inconsistência</strong> é quando as cópias do mesmo dado ficam diferentes, e ninguém sabe qual é a certa.</li>
+<li>A planilha <strong>aceita qualquer coisa</strong>: “Vila Nova”, “vila nova” e “V. Nova” viram três bairros.</li>
+<li>Quando várias pessoas trabalham em <strong>cópias</strong> diferentes, as cópias se separam.</li>
+<li>A solução começa com uma ideia simples: <strong>cada dado num lugar só</strong>, com as tabelas ligadas por um número (como a carteirinha).</li>
+<li>Planilha é ótima para coisas pequenas e pessoais. Muitos dados, muitas pessoas e regras pedem um <strong>banco de dados</strong>.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Lembra da Dona Íntegra dizendo que ficha mal preenchida não entra? No <strong>Capítulo 4: A bibliotecária do banco</strong>, você vai descobrir que ela não é só uma personagem: ela representa um programa de verdade, que fica de guarda na porta do banco de dados, recusando o que está errado e organizando tudo o que entra e sai.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Finalmente, um capítulo sobre mim. Já não era sem tempo.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<p>As ideias deste capítulo (redundância, inconsistência e a vantagem de guardar cada dado num lugar só) aparecem nos livros clássicos e em aulas abertas de universidades públicas.</p>
+<ul>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 1 compara o uso de arquivos soltos com o uso de um banco de dados e explica por que controlar a redundância é uma das maiores vantagens do banco.</li>
+<li><strong>UNIVERSIDADE ESTADUAL DE CAMPINAS (Unicamp), Instituto de Computação.</strong> <em>Arquiteturas de banco de dados</em>, slides de André Santanchè, 2019. Usa justamente o exemplo de uma biblioteca, com cadastro de membros e de livros, para mostrar a repetição e a inconsistência. <a href="https://ic.unicamp.br/~santanch/classic/teaching/db/2019-2/slides/bd01b-arquiteturas-v03.pdf">Abrir os slides</a>.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE SANTA CATARINA (UFSC).</strong> Aula sobre sistemas de arquivos e bancos de dados, do professor Alexandre Gonçalves Silva. Mostra que a redundância não controlada leva à inconsistência, à redigitação de informações e à dificuldade de extrair informações. <a href="https://www.inf.ufsc.br/~alexandre.goncalves.silva/courses/15s1/ine5223/slides/aula0602.pdf">Abrir a aula</a>.</li>
+<li><strong>UNIVERSIDADE DE SÃO PAULO (Escola Politécnica).</strong> Aula 9 de Engenharia de Software e Banco de Dados, da professora Solange N. Alves de Souza. Explica a diferença entre redundância <strong>controlada</strong> (gerenciada pelo programa, como num backup) e <strong>não controlada</strong> (gerenciada pelas pessoas, que leva à inconsistência). <a href="https://edisciplinas.usp.br/mod/resource/view.php?id=2307288">Abrir a aula</a>.</li>
+<li><strong>PANKO, Raymond R.</strong> What we know about spreadsheet errors. <em>Journal of Organizational and End User Computing</em>, v. 10, n. 2, p. 15-21, 1998. <a href="https://doi.org/10.4018/joeuc.1998040102">Ver a referência</a>. O pesquisador reuniu auditorias de planilhas usadas em empresas: em 54 planilhas examinadas entre 1997 e 2000, 49 tinham erros importantes, ou seja, 91%. <a href="https://www.computerworld.com/article/1704893/sidebar-oops.html">Ler a reportagem com o número</a> (em inglês).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-2.html">← Do caderno à planilha</a><span class="embreve">Próximo: A bibliotecária do banco</span></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>
