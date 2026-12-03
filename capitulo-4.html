@@ -160,7 +160,85 @@
 <h2 id="como-se-fala-com-a-dona-íntegra">4.4 Como se fala com a Dona Íntegra</h2>
 <p>A Dona Íntegra entende uma língua própria, chamada <strong>SQL</strong> (fala-se “ésse-quê-éle”, ou, à moda americana, “síquel”). É nela que os aplicativos fazem os pedidos. Só de curiosidade, o pedido “mostre os empréstimos da carteirinha 1” fica mais ou menos assim:</p>
 <pre><code>SELECT * FROM emprestimos WHERE carteirinha = 1;</code></pre>
-<p>Não precisa entender agora. Essa língua tem a Parte 4 inteirinha só para ela, e você vai ver que é mais parecida com o inglês do que com a matemática.</p>
+<p>Parece grego? Calma. Vamos ler esse pedido <strong>palavra por palavra</strong>, do jeitinho que ele está escrito. É assim que todos os comandos vão aparecer na apostila: primeiro a tradução de cada pedacinho, depois a frase inteira ao pé da letra e, por fim, em português do dia a dia.</p>
+<p><strong>Passo 1: palavra por palavra</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SELECT</code></td>
+<td>SELECIONE</td>
+<td>Ordem para buscar e mostrar dados</td>
+</tr>
+<tr class="even">
+<td><code>*</code></td>
+<td>(tudo)</td>
+<td>Todas as colunas da tabela</td>
+</tr>
+<tr class="odd">
+<td><code>FROM</code></td>
+<td>DE</td>
+<td>Diz de qual tabela buscar</td>
+</tr>
+<tr class="even">
+<td><code>emprestimos</code></td>
+<td>(tabela)</td>
+<td>A tabela de empréstimos (nome que nós escolhemos)</td>
+</tr>
+<tr class="odd">
+<td><code>WHERE</code></td>
+<td>ONDE</td>
+<td>Aqui significa “somente nas linhas em que”</td>
+</tr>
+<tr class="even">
+<td><code>carteirinha</code></td>
+<td>(coluna)</td>
+<td>A coluna carteirinha</td>
+</tr>
+<tr class="odd">
+<td><code>=</code></td>
+<td>IGUAL A</td>
+<td>Sinal de comparação</td>
+</tr>
+<tr class="even">
+<td><code>1</code></td>
+<td>(valor)</td>
+<td>O número da carteirinha da Maria</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do pedido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 2: a frase inteira, ao pé da letra</strong></p>
+<blockquote>
+<p>SELECIONE tudo DE emprestimos ONDE carteirinha é IGUAL A 1.</p>
+</blockquote>
+<p><strong>Passo 3: em português do dia a dia</strong></p>
+<blockquote>
+<p>Mostre todos os empréstimos da Maria.</p>
+</blockquote>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ué, mas é só isso? Eu achei que ia precisar de calculadora!</p>
+</div>
+</div>
+<p>Pois é. A língua da Dona Íntegra é feita de palavras em inglês bem simples, e cada uma tem um trabalho só. A Parte 4 inteirinha vai ser dedicada a ela, sempre com esta mesma leitura em três passos.</p>
 <h2 id="a-dona-íntegra-tem-colegas-famosos">4.5 A Dona Íntegra tem colegas famosos</h2>
 <p>No mundo real existem vários SGBDs, cada um com seu nome. Alguns são gratuitos, outros são pagos:</p>
 <ul>

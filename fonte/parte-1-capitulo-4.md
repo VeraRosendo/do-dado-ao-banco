@@ -144,7 +144,35 @@ A Dona Íntegra entende uma língua própria, chamada **SQL** (fala-se "ésse-qu
 SELECT * FROM emprestimos WHERE carteirinha = 1;
 ```
 
-Não precisa entender agora. Essa língua tem a Parte 4 inteirinha só para ela, e você vai ver que é mais parecida com o inglês do que com a matemática.
+Parece grego? Calma. Vamos ler esse pedido **palavra por palavra**, do jeitinho que ele está escrito. É assim que todos os comandos vão aparecer na apostila: primeiro a tradução de cada pedacinho, depois a frase inteira ao pé da letra e, por fim, em português do dia a dia.
+
+**Passo 1: palavra por palavra**
+
+| **Palavra** | **Tradução literal** | **Função** |
+| --- | --- | --- |
+| `SELECT` | SELECIONE | Ordem para buscar e mostrar dados |
+| `*` | (tudo) | Todas as colunas da tabela |
+| `FROM` | DE | Diz de qual tabela buscar |
+| `emprestimos` | (tabela) | A tabela de empréstimos (nome que nós escolhemos) |
+| `WHERE` | ONDE | Aqui significa "somente nas linhas em que" |
+| `carteirinha` | (coluna) | A coluna carteirinha |
+| `=` | IGUAL A | Sinal de comparação |
+| `1` | (valor) | O número da carteirinha da Maria |
+| `;` | (ponto final) | Fim do pedido |
+
+**Passo 2: a frase inteira, ao pé da letra**
+
+> SELECIONE tudo DE emprestimos ONDE carteirinha é IGUAL A 1.
+
+**Passo 3: em português do dia a dia**
+
+> Mostre todos os empréstimos da Maria.
+
+::: {.fala .dado}
+Ué, mas é só isso? Eu achei que ia precisar de calculadora!
+:::
+
+Pois é. A língua da Dona Íntegra é feita de palavras em inglês bem simples, e cada uma tem um trabalho só. A Parte 4 inteirinha vai ser dedicada a ela, sempre com esta mesma leitura em três passos.
 
 ## 4.5 A Dona Íntegra tem colegas famosos
 
