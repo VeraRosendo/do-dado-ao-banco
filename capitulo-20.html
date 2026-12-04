@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A biblioteca traduzida · Do Dado ao Banco</title>
+<meta name="description" content="Parte 3 · Do desenho às tabelas, Capítulo 20: A biblioteca traduzida. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="A biblioteca traduzida · Do Dado ao Banco">
+<meta property="og:description" content="Parte 3 · Do desenho às tabelas, Capítulo 20. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-20.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 3 · Do desenho às tabelas · Capítulo 20</span>
+<h1>A biblioteca traduzida</h1>
+<p>No capítulo 14, o croqui da Vira-Página ficou pronto. Agora ele vai virar planta, seguindo a receita do capítulo 17, com os casos especiais do capítulo 18 e a vistoria do capítulo 19. No fim, você terá nas mãos <strong>o projeto lógico completo</strong> de um banco de dados de verdade.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>De novo um baile de formatura! Eu ainda tenho o lenço do capítulo 14.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Guarde o lenço. Hoje é dia de prancheta.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Este capítulo <strong>não tem palavra nova</strong>. Ele junta a Parte 3 inteira num só trabalho. Tenha à mão o croqui do capítulo 14: vamos andar com ele, peça por peça.</p>
+</div>
+<h2 id="o-ponto-de-partida">20.1 O ponto de partida</h2>
+<p>O croqui do capítulo 14 tinha:</p>
+<ul>
+<li><strong>Entidades:</strong> Editora, Livro, Autor, Leitor, Voluntário.</li>
+<li><strong>Ligações:</strong> Editora publica Livro (1:N); Livro é escrito por Autor (N:N); Empréstimo, entidade associativa entre Leitor e Livro; Voluntário registra Empréstimo (1:N).</li>
+<li><strong>Atributos especiais:</strong> telefone do leitor (multivalorado), endereço do leitor (composto), idade (derivada), data de devolução (opcional).</li>
+</ul>
+<h2 id="a-receita-passo-a-passo">20.2 A receita, passo a passo</h2>
+<p><strong>Passo 1, entidades viram tabelas:</strong> <strong>editoras</strong> (PK cnpj), <strong>livros</strong> (PK codigo), <strong>autores</strong> (PK codigo), <strong>leitores</strong> (PK carteirinha), <strong>voluntarios</strong> (PK codigo).</p>
+<p><strong>Passo 2, atributos viram colunas:</strong></p>
+<ul>
+<li>O <strong>endereço</strong> é composto: o pai some, ficam <strong>rua</strong>, <strong>numero</strong> e <strong>bairro</strong> em leitores.</li>
+<li>A <strong>idade</strong> é derivada: não vira coluna.</li>
+<li>O <strong>telefone</strong> do leitor é multivalorado: vira a tabela <strong>telefones</strong> (carteirinha, telefone), com chave primária no par.</li>
+<li>O telefone do <strong>voluntário</strong> é um só (comum): fica como coluna em voluntarios.</li>
+</ul>
+<p><strong>Passo 3, ligações 1:N viram setinhas:</strong></p>
+<ul>
+<li>Editora publica Livro, com (1,1) ao lado de Editora: setinha <strong>cnpj_editora</strong> em livros, que <strong>não pode ser nula</strong>.</li>
+</ul>
+<p><strong>Passo 4, ligações N:N viram tabelas:</strong></p>
+<ul>
+<li>Livro é escrito por Autor: tabela <strong>autorias</strong> (codigo_livro, codigo_autor), com chave primária no par.</li>
+</ul>
+<p><strong>Casos especiais (capítulo 18):</strong></p>
+<ul>
+<li><strong>Empréstimo</strong> é entidade associativa e o par leitor-livro se repete: vira a tabela <strong>emprestimos</strong>, com a chave artificial <strong>numero</strong>, as setinhas <strong>codigo_livro</strong> e <strong>carteirinha</strong>, as três datas e, por causa de “Voluntário registra Empréstimo” (1:N, com o “muitos” do lado do empréstimo), a setinha <strong>codigo_voluntario</strong>.</li>
+</ul>
+<h2 id="a-planta-da-vira-página">20.3 A planta da Vira-Página</h2>
+<figure>
+<img src="imagens/p3-esquema-viragina.png" style="width:100.0%" alt="As oito tabelas da Vira-Página com as suas colunas e chaves: editoras, livros, autorias, autores, voluntarios, emprestimos, leitores e telefones. As setas mostram as chaves estrangeiras: livros aponta para editoras; autorias aponta para livros e para autores; emprestimos aponta para livros, leitores e voluntarios; telefones aponta para leitores" />
+<figcaption aria-hidden="true">As oito tabelas da Vira-Página com as suas colunas e chaves: editoras, livros, autorias, autores, voluntarios, emprestimos, leitores e telefones. As setas mostram as chaves estrangeiras: livros aponta para editoras; autorias aponta para livros e para autores; emprestimos aponta para livros, leitores e voluntarios; telefones aponta para leitores</figcaption>
+</figure>
+<p>São <strong>oito tabelas</strong> e <strong>sete setinhas</strong>. Siga cada seta com o dedo e leia em voz alta: “cada livro aponta para a sua editora”, “cada autoria aponta para um livro e para um autor”, “cada empréstimo aponta para um livro, um leitor e um voluntário”, “cada telefone aponta para o seu leitor”.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Cinco retângulos viraram oito tabelas. A família cresceu!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Cresceu na medida certa: uma tabela para cada coisa, e cada coisa no seu lugar.</p>
+</div>
+</div>
+<h2 id="o-dicionário-de-dados-completo">20.4 O dicionário de dados completo</h2>
+<p>Na Parte 3, o dicionário ganha a última coluna: <strong>Regras</strong>, onde se anota o que o banco deve cobrar (chave, setinha, não repetir, não ficar nulo e as regras da biblioteca).</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tabela</strong></th>
+<th><strong>Coluna</strong></th>
+<th><strong>Tipo</strong></th>
+<th><strong>Nulo?</strong></th>
+<th><strong>Regras</strong></th>
+<th><strong>O que significa</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>editoras</td>
+<td>cnpj</td>
+<td>TEXT</td>
+<td>Não</td>
+<td>Chave primária</td>
+<td>CNPJ da editora</td>
+</tr>
+<tr class="even">
+<td>editoras</td>
+<td>nome</td>
+<td>TEXT</td>
+<td>Não</td>
+<td></td>
+<td>Nome da editora</td>
+</tr>
+<tr class="odd">
+<td>editoras</td>
+<td>cidade</td>
+<td>TEXT</td>
+<td>Sim</td>
+<td></td>
+<td>Cidade da sede</td>
+</tr>
+<tr class="even">
+<td>livros</td>
+<td>codigo</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária</td>
+<td>Número da etiqueta (um por exemplar)</td>
+</tr>
+<tr class="odd">
+<td>livros</td>
+<td>titulo</td>
+<td>TEXT</td>
+<td>Não</td>
+<td></td>
+<td>Título na capa</td>
+</tr>
+<tr class="even">
+<td>livros</td>
+<td>ano</td>
+<td>INTEGER</td>
+<td>Sim</td>
+<td>Maior que 1400</td>
+<td>Ano de publicação da edição</td>
+</tr>
+<tr class="odd">
+<td>livros</td>
+<td>cnpj_editora</td>
+<td>TEXT</td>
+<td>Não</td>
+<td>Aponta para editoras</td>
+<td>Editora do livro</td>
+</tr>
+<tr class="even">
+<td>autores</td>
+<td>codigo</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária</td>
+<td>Número dado ao autor</td>
+</tr>
+<tr class="odd">
+<td>autores</td>
+<td>nome</td>
+<td>TEXT</td>
+<td>Não</td>
+<td></td>
+<td>Nome do autor</td>
+</tr>
+<tr class="even">
+<td>autores</td>
+<td>nacionalidade</td>
+<td>TEXT</td>
+<td>Sim</td>
+<td></td>
+<td>País de origem</td>
+</tr>
+<tr class="odd">
+<td>autorias</td>
+<td>codigo_livro</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária (com codigo_autor); aponta para livros</td>
+<td>O livro</td>
+</tr>
+<tr class="even">
+<td>autorias</td>
+<td>codigo_autor</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária (com codigo_livro); aponta para autores</td>
+<td>Um autor do livro</td>
+</tr>
+<tr class="odd">
+<td>leitores</td>
+<td>carteirinha</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária</td>
+<td>Número da carteirinha</td>
+</tr>
+<tr class="even">
+<td>leitores</td>
+<td>nome</td>
+<td>TEXT</td>
+<td>Não</td>
+<td></td>
+<td>Nome completo</td>
+</tr>
+<tr class="odd">
+<td>leitores</td>
+<td>data_nascimento</td>
+<td>TEXT (data)</td>
+<td>Sim</td>
+<td>Formato ano-mês-dia</td>
+<td>Data de nascimento (a idade é calculada)</td>
+</tr>
+<tr class="even">
+<td>leitores</td>
+<td>rua</td>
+<td>TEXT</td>
+<td>Sim</td>
+<td></td>
+<td>Parte do endereço</td>
+</tr>
+<tr class="odd">
+<td>leitores</td>
+<td>numero</td>
+<td>TEXT</td>
+<td>Sim</td>
+<td></td>
+<td>Parte do endereço (pode ter letra: “10A”)</td>
+</tr>
+<tr class="even">
+<td>leitores</td>
+<td>bairro</td>
+<td>TEXT</td>
+<td>Sim</td>
+<td></td>
+<td>Parte do endereço, usada nas entregas</td>
+</tr>
+<tr class="odd">
+<td>telefones</td>
+<td>carteirinha</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária (com telefone); aponta para leitores</td>
+<td>O leitor</td>
+</tr>
+<tr class="even">
+<td>telefones</td>
+<td>telefone</td>
+<td>TEXT</td>
+<td>Não</td>
+<td>Chave primária (com carteirinha)</td>
+<td>Um telefone do leitor</td>
+</tr>
+<tr class="odd">
+<td>voluntarios</td>
+<td>codigo</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária</td>
+<td>Número do voluntário</td>
+</tr>
+<tr class="even">
+<td>voluntarios</td>
+<td>nome</td>
+<td>TEXT</td>
+<td>Não</td>
+<td></td>
+<td>Nome completo</td>
+</tr>
+<tr class="odd">
+<td>voluntarios</td>
+<td>telefone</td>
+<td>TEXT</td>
+<td>Sim</td>
+<td></td>
+<td>Telefone de contato</td>
+</tr>
+<tr class="even">
+<td>emprestimos</td>
+<td>numero</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Chave primária</td>
+<td>Número do empréstimo</td>
+</tr>
+<tr class="odd">
+<td>emprestimos</td>
+<td>codigo_livro</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Aponta para livros</td>
+<td>Livro emprestado</td>
+</tr>
+<tr class="even">
+<td>emprestimos</td>
+<td>carteirinha</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Aponta para leitores</td>
+<td>Quem pegou</td>
+</tr>
+<tr class="odd">
+<td>emprestimos</td>
+<td>codigo_voluntario</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Aponta para voluntarios</td>
+<td>Quem registrou</td>
+</tr>
+<tr class="even">
+<td>emprestimos</td>
+<td>data_saida</td>
+<td>TEXT (data)</td>
+<td>Não</td>
+<td></td>
+<td>Dia em que o livro saiu</td>
+</tr>
+<tr class="odd">
+<td>emprestimos</td>
+<td>data_prevista</td>
+<td>TEXT (data)</td>
+<td>Não</td>
+<td>Não pode ser antes da data_saida</td>
+<td>Dia combinado para devolver</td>
+</tr>
+<tr class="even">
+<td>emprestimos</td>
+<td>data_devolucao</td>
+<td>TEXT (data)</td>
+<td>Sim</td>
+<td>Nula enquanto o livro está fora</td>
+<td>Dia em que o livro voltou</td>
+</tr>
+</tbody>
+</table>
+<p>E três <strong>regras da biblioteca</strong> que não cabem numa coluna só, mas vão para o dicionário para ninguém esquecer:</p>
+<ol type="1">
+<li><strong>Todo leitor tem pelo menos um telefone</strong> (o (1,n) do croqui). Quem cobra é o cadastro, no balcão.</li>
+<li><strong>Todo livro tem pelo menos um autor</strong> (o (1,n) ao lado de Autor). Também cobrado no cadastro.</li>
+<li><strong>O mesmo livro não pode ter dois empréstimos em aberto ao mesmo tempo.</strong> Afinal, um exemplar não pode estar na mão de duas pessoas. Na Parte 4, você vai ver que essa regra <strong>pode</strong> ser ensinada à Dona Íntegra, com um comando especial.</li>
+</ol>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Três regras anotadas. Regra que não está escrita não existe.</p>
+</div>
+</div>
+<h2 id="a-vistoria-final">20.5 A vistoria final</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Teste</strong></th>
+<th><strong>Resultado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Toda tabela tem chave primária?</td>
+<td>Sim, as oito</td>
+</tr>
+<tr class="even">
+<td>Alguma célula guarda lista? (1FN)</td>
+<td>Não: os telefones foram para tabela própria</td>
+</tr>
+<tr class="odd">
+<td>Nas chaves de duas colunas (autorias, telefones), alguma coluna depende de um pedaço só? (2FN)</td>
+<td>Não: essas tabelas só têm as colunas da chave</td>
+</tr>
+<tr class="even">
+<td>Alguma coluna depende de outra que não é a chave? (3FN)</td>
+<td>Não: a cidade da editora está em editoras, o nome do leitor em leitores</td>
+</tr>
+<tr class="odd">
+<td>Toda setinha aponta para uma chave primária?</td>
+<td>Sim, as sete</td>
+</tr>
+<tr class="even">
+<td>Nenhum derivado guardado?</td>
+<td>Sim: a idade não virou coluna</td>
+</tr>
+</tbody>
+</table>
+<p>Aprovada.</p>
+<h2 id="exercícios">20.6 Exercícios</h2>
+<p>Estes são os projetos do capítulo 14, agora passados para a planta.</p>
+<h3 id="exercício-1-guiado-a-horta">Exercício 1 (guiado: a horta)</h3>
+<p>Croqui do capítulo 14, exercício 1: <strong>Voluntário (1,n)</strong> ◇ cuida de ◇ <strong>(0,n) Canteiro</strong>, com o atributo <strong>dia da rega</strong> no losango. Canteiro tem número, tamanho e tipo de planta; Voluntário tem código, nome e telefone multivalorado.</p>
+<p><strong>Dicas:</strong> quantas ligações N:N? Onde mora o dia da rega? Quantas tabelas no total?</p>
+<h3 id="exercício-2-sozinho-o-clube-de-corrida">Exercício 2 (sozinho: o clube de corrida)</h3>
+<p>Croqui do capítulo 14, exercício 2: Atleta (número de inscrição, nome, data de nascimento, e-mail opcional), Prova (código, nome, data, distância), Empresa (CNPJ, nome, telefone); Empresa organiza Prova (1:N); Atleta corre Prova (N:N), com o tempo de chegada no losango.</p>
+<p>Faça a planta completa, com o dicionário de dados e a vistoria.</p>
+<h3 id="exercício-3-desafio-a-escola-de-dança">Exercício 3 (desafio: a escola de dança)</h3>
+<p>Croqui do capítulo 14, exercício 4: Pessoa (código, nome, telefone), especializada em Aluna (data de matrícula) e Professora (valor da hora-aula), total e exclusiva; Turma (código, estilo, horário); Professora dá Turma (1:N); Aluna se matricula em Turma (N:N); Aluna indica Aluna (autorrelacionamento 1:N).</p>
+<p>Escolha um dos três jeitos de traduzir a especialização e justifique. Depois, faça a planta completa.</p>
+<h2 id="gabarito-comentado">20.7 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> <strong>canteiros</strong> (numero PK, tamanho, tipo_planta) · <strong>voluntarios</strong> (codigo PK, nome) · <strong>telefones_voluntarios</strong> (codigo_voluntario FK, telefone; PK o par) · <strong>cuidados</strong> (codigo_voluntario FK, numero_canteiro FK, <strong>dia_rega</strong>; PK o par). Uma ligação N:N (cuidados), um multivalorado (telefones), quatro tabelas no total. O dia da rega seguiu o losango, que virou a tabela cuidados.</p>
+<p><strong>Exercício 2:</strong> <strong>empresas</strong> (cnpj PK, nome, telefone) · <strong>provas</strong> (codigo PK, nome, data, distancia, cnpj_empresa FK não nulo) · <strong>atletas</strong> (numero_inscricao PK, nome, data_nascimento, email pode ser nulo) · <strong>participacoes</strong> (numero_inscricao FK, codigo_prova FK, tempo_chegada; PK o par). Tipos: distancia <strong>REAL</strong> (pode ser 21,1 km); tempo_chegada <strong>TEXT</strong> no formato “horas:minutos:segundos” (ou INTEGER em segundos, se o clube quiser fazer contas). Vistoria: todas passam nos três testes.</p>
+<p><strong>Exercício 3:</strong> com o <strong>jeito 2</strong> (geral + tipos), que é o mais fiel e permite ligar cada relacionamento ao tipo certo: <strong>pessoas</strong> (codigo PK, nome, telefone) · <strong>alunas</strong> (codigo PK FK para pessoas, data_matricula, <strong>indicada_por</strong> FK para alunas, pode ser nula) · <strong>professoras</strong> (codigo PK FK para pessoas, valor_hora) · <strong>turmas</strong> (codigo PK, estilo, horario, codigo_professora FK não nulo) · <strong>matriculas</strong> (codigo_aluna FK, codigo_turma FK; PK o par). Repare que a setinha da indicação aponta para <strong>alunas</strong> (só aluna indica aluna), e a de turmas aponta para <strong>professoras</strong> (só professora dá turma). Com o jeito 1 (uma tabela pessoas com “tipo”), essas duas regras ficariam mais difíceis de garantir.</p>
+</details>
+<h2 id="o-que-você-aprendeu-na-parte-3">O que você aprendeu na Parte 3</h2>
+<ul>
+<li>O <strong>modelo lógico</strong> (planta) guarda o banco em <strong>tabelas</strong>, <strong>linhas</strong> e <strong>colunas</strong>, com <strong>tipos de dado</strong> e o <strong>nulo</strong> para o vazio.</li>
+<li><strong>Chave primária</strong> identifica a linha; <strong>chave estrangeira</strong> é a setinha que liga uma tabela a outra; a <strong>integridade referencial</strong> impede setinha para o nada.</li>
+<li>A <strong>receita de tradução</strong>: entidade → tabela; atributos → colunas (composto em pedaços, derivado fora, multivalorado em tabela própria); 1:N → setinha do lado do “muitos”; N:N → tabela nova; 1:1 → setinha que não repete.</li>
+<li><strong>Casos especiais</strong>: o atributo segue o losango; associativa vira tabela (com chave artificial se o par repete); autorrelacionamento aponta para a própria tabela; especialização tem três jeitos.</li>
+<li>A <strong>vistoria</strong> (formas normais): a chave, a chave inteira e nada além da chave.</li>
+</ul>
+<h2 id="na-próxima-parte">Na próxima parte</h2>
+<p>A planta está pronta e aprovada. Agora falta <strong>construir a casa</strong>. Na <strong>Parte 4: O banco ganha vida</strong>, você vai escrever, na língua da Dona Íntegra (o SQL), os comandos que criam estas oito tabelas, guardam os dados, fazem perguntas ao banco e corrigem o que estiver errado. Tudo no navegador, sem instalar nada, e com cada comando lido palavra por palavra.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Enfim, a obra. Tragam os capacetes.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu já estou de chapéu. Serve?</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Traz exemplos completos de transformação de um modelo ER em um esquema relacional.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 9 faz o mapeamento completo do exemplo EMPRESA, do diagrama às tabelas.</li>
+<li><strong>brModeloWeb</strong>, que, além do modelo conceitual, também permite desenhar o modelo lógico: <a href="https://www.brmodeloweb.com">www.brmodeloweb.com</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-19.html">← A tabela está arrumada?</a><a href="capitulo-21.html">Onde rodar, sem instalar nada →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

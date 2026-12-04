@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fazer perguntas ao banco · Do Dado ao Banco</title>
+<meta name="description" content="Parte 4 · O banco ganha vida, Capítulo 24: Fazer perguntas ao banco. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Fazer perguntas ao banco · Do Dado ao Banco">
+<meta property="og:description" content="Parte 4 · O banco ganha vida, Capítulo 24. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-24.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 4 · O banco ganha vida · Capítulo 24</span>
+<h1>Fazer perguntas ao banco</h1>
+<p>Lembra do capítulo 1? Dado só vira <strong>informação</strong> quando alguém pergunta alguma coisa e ele responde. Um banco cheio de dados que ninguém consulta é um armário trancado. Este capítulo entrega a chave do armário: o comando <strong>SELECT</strong>, o mais usado de todo o SQL.</p>
+<p>Você já viu o SELECT no capítulo 4 e no capítulo 21. Agora ele vai mostrar tudo o que sabe fazer: escolher colunas, filtrar linhas, pôr em ordem, contar e, o mais impressionante, <strong>juntar tabelas</strong>.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Pergunta número um: quantos anos eu tenho?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Você não está no banco, Dado. Você é um dado solto. Faça uma pergunta sobre a biblioteca.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer o comando <strong>SELECT</strong> por inteiro, com as suas partes: <strong>FROM</strong>, <strong>WHERE</strong>, <strong>AND</strong>, <strong>OR</strong>, <strong>LIKE</strong>, <strong>IS NULL</strong>, <strong>ORDER BY</strong>, <strong>COUNT</strong>, <strong>GROUP BY</strong>, <strong>AS</strong> e <strong>JOIN</strong>. Parece muito, mas cada parte responde a um tipo de pergunta, e elas sempre aparecem <strong>na mesma ordem</strong>.</p>
+<p>As respostas mostradas aqui são as do banco do capítulo 23. Se você guardou dados a mais nos exercícios (como a Rosa), eles também vão aparecer.</p>
+</div>
+<h2 id="mostrar-tudo">24.1 Mostrar tudo</h2>
+<pre><code>SELECT * FROM leitores;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SELECT</code></td>
+<td>SELECIONE</td>
+<td>Ordem para buscar e mostrar</td>
+</tr>
+<tr class="even">
+<td><code>*</code></td>
+<td>(tudo)</td>
+<td>Todas as colunas</td>
+</tr>
+<tr class="odd">
+<td><code>FROM</code></td>
+<td>DE</td>
+<td>De qual tabela</td>
+</tr>
+<tr class="even">
+<td><code>leitores</code></td>
+<td>(tabela)</td>
+<td>A tabela de leitores</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal: SELECIONE tudo DE leitores. Em português: <strong>mostre todos os leitores, com todas as informações.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>carteirinha</strong></th>
+<th><strong>nome</strong></th>
+<th><strong>data_nascimento</strong></th>
+<th><strong>rua</strong></th>
+<th><strong>numero</strong></th>
+<th><strong>bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ana Souza</td>
+<td>1990-03-15</td>
+<td>Rua das Flores</td>
+<td>10</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pedro Alves</td>
+<td>1985-07-02</td>
+<td>Rua do Sol</td>
+<td>45</td>
+<td>Centro</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Carla Dias</td>
+<td>2012-11-20</td>
+<td>Rua das Flores</td>
+<td>88</td>
+<td>Vila Nova</td>
+</tr>
+</tbody>
+</table>
+<h2 id="escolher-as-colunas">24.2 Escolher as colunas</h2>
+<p>Nem sempre se quer tudo. No lugar do asterisco, escreva <strong>só as colunas</strong> que interessam, separadas por vírgula:</p>
+<pre><code>SELECT nome, bairro FROM leitores;</code></pre>
+<p>Frase literal: SELECIONE nome, bairro DE leitores. Em português: <strong>mostre o nome e o bairro de cada leitor.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>nome</strong></th>
+<th><strong>bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana Souza</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="even">
+<td>Pedro Alves</td>
+<td>Centro</td>
+</tr>
+<tr class="odd">
+<td>Carla Dias</td>
+<td>Vila Nova</td>
+</tr>
+</tbody>
+</table>
+<h2 id="filtrar-as-linhas-where">24.3 Filtrar as linhas: WHERE</h2>
+<p>O <strong>WHERE</strong> é a peneira: só passam as linhas que cumprem a condição.</p>
+<pre><code>SELECT nome FROM leitores WHERE bairro = &#39;Vila Nova&#39;;</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SELECT</code></td>
+<td>SELECIONE</td>
+<td>Ordem para mostrar</td>
+</tr>
+<tr class="even">
+<td><code>nome</code></td>
+<td>(coluna)</td>
+<td>Só a coluna nome</td>
+</tr>
+<tr class="odd">
+<td><code>FROM</code></td>
+<td>DE</td>
+<td>De qual tabela</td>
+</tr>
+<tr class="even">
+<td><code>leitores</code></td>
+<td>(tabela)</td>
+<td>A tabela de leitores</td>
+</tr>
+<tr class="odd">
+<td><code>WHERE</code></td>
+<td>ONDE</td>
+<td>“Somente nas linhas em que”</td>
+</tr>
+<tr class="even">
+<td><code>bairro</code></td>
+<td>(coluna)</td>
+<td>A coluna que será conferida</td>
+</tr>
+<tr class="odd">
+<td><code>=</code></td>
+<td>IGUAL A</td>
+<td>Comparação</td>
+</tr>
+<tr class="even">
+<td><code>'Vila Nova'</code></td>
+<td>(valor)</td>
+<td>O valor procurado, entre aspas porque é texto</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal: SELECIONE nome DE leitores ONDE bairro é IGUAL A ‘Vila Nova’. Em português: <strong>quem mora na Vila Nova?</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>nome</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana Souza</td>
+</tr>
+<tr class="even">
+<td>Carla Dias</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: SELECT escolhe colunas, WHERE escolhe linhas</strong></p>
+<p>Pense na tabela como uma folha quadriculada. O <strong>SELECT</strong> recorta as <strong>colunas</strong> (em pé). O <strong>WHERE</strong> recorta as <strong>linhas</strong> (deitadas). A resposta é o pedacinho que sobra.</p>
+</div>
+<h3 id="comparar-números-e-datas">Comparar números e datas</h3>
+<p>As comparações do capítulo 22 (<code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>) funcionam aqui:</p>
+<pre><code>SELECT titulo, ano FROM livros WHERE ano &gt;= 2019;</code></pre>
+<p>Em português: <strong>quais livros são de 2019 em diante?</strong> Resposta: Dom Casmurro (2019), Dom Casmurro (2019) e Contos da Vila (2022). Os gêmeos aparecem duas vezes, porque são duas linhas.</p>
+<h3 id="duas-condições-and-e-or">Duas condições: AND e OR</h3>
+<ul>
+<li><strong>AND</strong> (“e”): as <strong>duas</strong> condições precisam ser verdadeiras.</li>
+<li><strong>OR</strong> (“ou”): basta <strong>uma</strong> ser verdadeira.</li>
+</ul>
+<pre><code>SELECT nome FROM leitores WHERE bairro = &#39;Vila Nova&#39; AND data_nascimento &lt; &#39;2000-01-01&#39;;</code></pre>
+<p>Frase literal: SELECIONE nome DE leitores ONDE bairro IGUAL A ‘Vila Nova’ E data_nascimento MENOR QUE ‘2000-01-01’. Em português: <strong>quem mora na Vila Nova e nasceu antes de 2000?</strong> Resposta: só a <strong>Ana Souza</strong>. A Carla mora na Vila Nova, mas nasceu em 2012.</p>
+<h3 id="procurar-um-pedaço-do-texto-like">Procurar um pedaço do texto: LIKE</h3>
+<p>Para procurar quem tem “Dias” em qualquer parte do nome:</p>
+<pre><code>SELECT nome FROM leitores WHERE nome LIKE &#39;%Dias%&#39;;</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LIKE</code></td>
+<td>PARECIDO COM</td>
+<td>Compara com um “molde” de texto</td>
+</tr>
+<tr class="even">
+<td><code>'%Dias%'</code></td>
+<td>(molde)</td>
+<td>O <strong>%</strong> quer dizer “qualquer coisa, ou nada”: qualquer coisa antes, “Dias”, qualquer coisa depois</td>
+</tr>
+</tbody>
+</table>
+<p>Em português: <strong>quem tem “Dias” no nome?</strong> Resposta: <strong>Carla Dias</strong>. Com <code>'A%'</code>, a pergunta seria “quem tem o nome começando com A?”.</p>
+<h3 id="procurar-o-vazio-is-null">Procurar o vazio: IS NULL</h3>
+<p>Quais empréstimos ainda estão abertos (o livro não voltou)? São os que têm a <strong>data_devolucao vazia</strong>:</p>
+<pre><code>SELECT numero, codigo_livro FROM emprestimos WHERE data_devolucao IS NULL ORDER BY numero;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>IS NULL</code></td>
+<td>É NULO</td>
+<td>Confere se a célula está vazia</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta: os empréstimos <strong>2</strong> (livro 2001), <strong>4</strong> (livro 3001) e <strong>5</strong> (livro 1024). (O <code>ORDER BY numero</code> no fim só põe em ordem; está explicado logo abaixo.)</p>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha: = NULL não funciona</strong></p>
+<p><code>WHERE data_devolucao = NULL</code> <strong>não traz nada</strong>, nem dá erro. Como nulo quer dizer “não sabemos”, o banco não consegue dizer se uma coisa é “igual a não sabemos”. Para o vazio, use sempre <strong>IS NULL</strong> (é nulo) ou <strong>IS NOT NULL</strong> (não é nulo).</p>
+</div>
+<h2 id="pôr-em-ordem-order-by">24.4 Pôr em ordem: ORDER BY</h2>
+<pre><code>SELECT nome, data_nascimento FROM leitores ORDER BY data_nascimento;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ORDER BY</code></td>
+<td>ORDENE POR</td>
+<td>Põe as linhas da resposta em ordem</td>
+</tr>
+<tr class="even">
+<td><code>data_nascimento</code></td>
+<td>(coluna)</td>
+<td>Qual coluna decide a ordem</td>
+</tr>
+</tbody>
+</table>
+<p>Em português: <strong>mostre os leitores do mais velho para o mais novo.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>nome</strong></th>
+<th><strong>data_nascimento</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pedro Alves</td>
+<td>1985-07-02</td>
+</tr>
+<tr class="even">
+<td>Ana Souza</td>
+<td>1990-03-15</td>
+</tr>
+<tr class="odd">
+<td>Carla Dias</td>
+<td>2012-11-20</td>
+</tr>
+</tbody>
+</table>
+<p>Funcionou porque as datas estão no formato ano-mês-dia (capítulo 15). Para a ordem <strong>ao contrário</strong> (do maior para o menor), acrescente <strong>DESC</strong> (de <em>descending</em>, “descendo”): <code>ORDER BY data_nascimento DESC</code>.</p>
+<h2 id="contar-count-e-group-by">24.5 Contar: COUNT e GROUP BY</h2>
+<p><strong>Quantos livros a biblioteca tem?</strong></p>
+<pre><code>SELECT COUNT(*) FROM livros;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>COUNT(*)</code></td>
+<td>CONTE (tudo)</td>
+<td>Conta quantas linhas há</td>
+</tr>
+</tbody>
+</table>
+<p>Resposta: <strong>4</strong>. (Os dois Dom Casmurros contam como dois: são dois exemplares.)</p>
+<p><strong>Quantos leitores há em cada bairro?</strong> Aqui é preciso <strong>agrupar</strong> antes de contar:</p>
+<pre><code>SELECT bairro, COUNT(*) AS quantidade FROM leitores GROUP BY bairro;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SELECT</code></td>
+<td>SELECIONE</td>
+<td>Ordem para mostrar</td>
+</tr>
+<tr class="even">
+<td><code>bairro,</code></td>
+<td>(coluna)</td>
+<td>O bairro</td>
+</tr>
+<tr class="odd">
+<td><code>COUNT(*)</code></td>
+<td>CONTE (tudo)</td>
+<td>A contagem de linhas</td>
+</tr>
+<tr class="even">
+<td><code>AS</code></td>
+<td>COMO</td>
+<td>Dá um apelido para a coluna da resposta</td>
+</tr>
+<tr class="odd">
+<td><code>quantidade</code></td>
+<td>(apelido)</td>
+<td>O apelido escolhido por nós</td>
+</tr>
+<tr class="even">
+<td><code>FROM leitores</code></td>
+<td>DE leitores</td>
+<td>De qual tabela</td>
+</tr>
+<tr class="odd">
+<td><code>GROUP BY</code></td>
+<td>AGRUPE POR</td>
+<td>Junta as linhas que têm o mesmo valor</td>
+</tr>
+<tr class="even">
+<td><code>bairro</code></td>
+<td>(coluna)</td>
+<td>Qual coluna define os grupos</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal: SELECIONE bairro, CONTE(tudo) COMO quantidade DE leitores AGRUPE POR bairro. Em português: <strong>separe os leitores em montinhos por bairro e diga quantos há em cada montinho.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>bairro</strong></th>
+<th><strong>quantidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Centro</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Vila Nova</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Montinhos. Eu adoro montinhos bem contados.</p>
+</div>
+</div>
+<h2 id="juntar-tabelas-join">24.6 Juntar tabelas: JOIN</h2>
+<p>Agora o grande momento. A tabela <strong>livros</strong> só tem o <strong>CNPJ</strong> da editora, a setinha (capítulo 16). Mas, ao mostrar, a gente quer ver o <strong>nome</strong> da editora. É preciso <strong>seguir a setinha</strong>: juntar cada livro com a editora para a qual ele aponta.</p>
+<pre><code>SELECT livros.titulo, editoras.nome
+FROM livros
+JOIN editoras ON livros.cnpj_editora = editoras.cnpj;</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SELECT</code></td>
+<td>SELECIONE</td>
+<td>Ordem para mostrar</td>
+</tr>
+<tr class="even">
+<td><code>livros.titulo</code></td>
+<td>(tabela.coluna)</td>
+<td>A coluna titulo <strong>da tabela livros</strong>; o ponto quer dizer “de”</td>
+</tr>
+<tr class="odd">
+<td><code>,</code></td>
+<td>(vírgula)</td>
+<td>Separa as colunas</td>
+</tr>
+<tr class="even">
+<td><code>editoras.nome</code></td>
+<td>(tabela.coluna)</td>
+<td>A coluna nome <strong>da tabela editoras</strong></td>
+</tr>
+<tr class="odd">
+<td><code>FROM</code></td>
+<td>DE</td>
+<td>De qual tabela começar</td>
+</tr>
+<tr class="even">
+<td><code>livros</code></td>
+<td>(tabela)</td>
+<td>Começa pelos livros</td>
+</tr>
+<tr class="odd">
+<td><code>JOIN</code></td>
+<td>JUNTE COM</td>
+<td>Junta outra tabela</td>
+</tr>
+<tr class="even">
+<td><code>editoras</code></td>
+<td>(tabela)</td>
+<td>A tabela que será juntada</td>
+</tr>
+<tr class="odd">
+<td><code>ON</code></td>
+<td>QUANDO</td>
+<td>A condição para juntar</td>
+</tr>
+<tr class="even">
+<td><code>livros.cnpj_editora</code></td>
+<td>(tabela.coluna)</td>
+<td>A setinha, no livro</td>
+</tr>
+<tr class="odd">
+<td><code>=</code></td>
+<td>IGUAL A</td>
+<td>Comparação</td>
+</tr>
+<tr class="even">
+<td><code>editoras.cnpj</code></td>
+<td>(tabela.coluna)</td>
+<td>A chave primária, na editora</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal: SELECIONE livros.titulo, editoras.nome DE livros JUNTE COM editoras QUANDO livros.cnpj_editora IGUAL A editoras.cnpj.</p>
+<p>Em português: <strong>para cada livro, siga a setinha até a editora e mostre o título do livro e o nome da editora.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>titulo</strong></th>
+<th><strong>nome</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dom Casmurro</td>
+<td>Editora Exemplo</td>
+</tr>
+<tr class="even">
+<td>Dom Casmurro</td>
+<td>Editora Exemplo</td>
+</tr>
+<tr class="odd">
+<td>O Cortiço</td>
+<td>Editora Horizonte</td>
+</tr>
+<tr class="even">
+<td>Contos da Vila</td>
+<td>Editora Horizonte</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: a condição do JOIN é sempre a setinha</strong></p>
+<p>O <strong>ON</strong> quase sempre tem a mesma forma: <strong>a chave estrangeira de uma tabela = a chave primária da outra</strong>. Olhe a planta do capítulo 20, siga a seta, e você saberá o que escrever.</p>
+<p>E o <strong>ponto</strong> em <code>livros.titulo</code> quer dizer “a coluna titulo <strong>da tabela</strong> livros”. Ele é necessário quando duas tabelas têm colunas com o mesmo nome (livros e editoras não têm, mas leitores e voluntarios têm, as duas, uma coluna <strong>nome</strong>).</p>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>O JOIN! Ele refaz o casamento na hora de mostrar! A setinha guardou, o JOIN reúne a família!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Exatamente. Guardar separado, mostrar junto. Lembra do capítulo 19?</p>
+</div>
+</div>
+<h3 id="juntar-três-tabelas">Juntar três tabelas</h3>
+<p><strong>Quem está com qual livro agora?</strong> Os empréstimos abertos só têm números (carteirinha e código do livro). Para ver os nomes, é preciso seguir <strong>duas</strong> setinhas: uma até leitores e outra até livros.</p>
+<pre><code>SELECT leitores.nome, livros.titulo, emprestimos.data_saida
+FROM emprestimos
+JOIN leitores ON emprestimos.carteirinha = leitores.carteirinha
+JOIN livros ON emprestimos.codigo_livro = livros.codigo
+WHERE emprestimos.data_devolucao IS NULL
+ORDER BY emprestimos.data_saida;</code></pre>
+<p>Leia por partes, na ordem em que o banco pensa:</p>
+<ol type="1">
+<li><strong>FROM emprestimos:</strong> comece pelos empréstimos.</li>
+<li><strong>JOIN leitores ON…:</strong> siga a setinha da carteirinha até o leitor.</li>
+<li><strong>JOIN livros ON…:</strong> siga a setinha do código até o livro.</li>
+<li><strong>WHERE … IS NULL:</strong> fique só com os que ainda não voltaram.</li>
+<li><strong>ORDER BY …:</strong> ponha em ordem de saída.</li>
+<li><strong>SELECT …:</strong> mostre o nome, o título e a data.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th><strong>nome</strong></th>
+<th><strong>titulo</strong></th>
+<th><strong>data_saida</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana Souza</td>
+<td>O Cortiço</td>
+<td>2026-04-15</td>
+</tr>
+<tr class="even">
+<td>Carla Dias</td>
+<td>Contos da Vila</td>
+<td>2026-05-22</td>
+</tr>
+<tr class="odd">
+<td>Ana Souza</td>
+<td>Dom Casmurro</td>
+<td>2026-10-01</td>
+</tr>
+</tbody>
+</table>
+<p>Em português: <strong>a Ana está com O Cortiço e com um Dom Casmurro; a Carla está com Contos da Vila.</strong></p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>É a mesma tabela do caderno do capítulo 2! Só que agora ninguém escreveu o nome da Ana três vezes!</p>
+</div>
+</div>
+<h2 id="a-ordem-das-partes">24.7 A ordem das partes</h2>
+<p>As partes do SELECT sempre aparecem <strong>nesta ordem</strong> (as que não forem usadas, simplesmente não aparecem):</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Ordem</strong></th>
+<th><strong>Parte</strong></th>
+<th><strong>Responde a</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>SELECT</code></td>
+<td>O que mostrar?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>FROM</code></td>
+<td>De qual tabela?</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>JOIN ... ON</code></td>
+<td>Juntar com qual outra, seguindo qual setinha?</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>WHERE</code></td>
+<td>Só quais linhas?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>GROUP BY</code></td>
+<td>Agrupar por quê?</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>ORDER BY</code></td>
+<td>Em que ordem?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pegadinhas">24.8 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: texto com maiúscula diferente</strong></p>
+<p><code>WHERE bairro = 'vila nova'</code> não acha “Vila Nova”: para o <code>=</code>, maiúscula e minúscula são letras diferentes. É por isso que o dicionário dizia “bairro, escrito sempre do mesmo jeito” (capítulo 8). (Curiosidade: no SQLite, o <code>LIKE</code> não liga para maiúsculas nas letras sem acento.)</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: JOIN sem ON</strong></p>
+<p>Esquecer a condição do JOIN junta <strong>cada</strong> linha de uma tabela com <strong>todas</strong> as linhas da outra: 4 livros com 3 editoras viram 12 linhas, a maioria sem sentido. Todo JOIN precisa do seu ON.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: as partes fora de ordem</strong></p>
+<p><code>SELECT nome FROM leitores ORDER BY nome WHERE bairro = 'Centro';</code> dá erro: o WHERE vem <strong>antes</strong> do ORDER BY. Consulte a tabela da seção 24.7.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: coluna com o mesmo nome em duas tabelas</strong></p>
+<p><code>SELECT nome FROM emprestimos JOIN leitores ... JOIN voluntarios ...</code> dá erro de “nome ambíguo”: o banco não sabe se é o nome do leitor ou do voluntário. Escreva <code>leitores.nome</code> ou <code>voluntarios.nome</code>.</p>
+</div>
+<h2 id="exercícios">24.9 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p><strong>Pergunta:</strong> quais livros são da Editora Horizonte?</p>
+<pre><code>SELECT titulo FROM livros WHERE cnpj_editora = &#39;22.222.222/0001-22&#39;;</code></pre>
+<p>Frase literal: SELECIONE titulo DE livros ONDE cnpj_editora IGUAL A ‘22.222.222/0001-22’. Resposta: <strong>O Cortiço</strong> e <strong>Contos da Vila</strong>.</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p><strong>Pergunta:</strong> quais são os telefones da Ana (carteirinha 1)?</p>
+<pre><code>SELECT ________ FROM telefones ________ carteirinha = ________;</code></pre>
+<h3 id="exercício-3-sozinho-uma-tabela">Exercício 3 (sozinho, uma tabela)</h3>
+<p>Escreva e rode o SELECT para cada pergunta:</p>
+<ol type="a">
+<li><p>Qual é o nome e o telefone de cada voluntário?</p></li>
+<li><p>Quais livros foram publicados antes de 2020, em ordem de ano?</p></li>
+<li><p>Quantos empréstimos já foram feitos (abertos e fechados)?</p></li>
+<li><p>Quantos empréstimos cada voluntário registrou? (Mostre o código do voluntário e a quantidade.)</p></li>
+</ol>
+<h3 id="exercício-4-juntando-tabelas">Exercício 4 (juntando tabelas)</h3>
+<ol type="a">
+<li><p>Mostre o título de cada livro e o nome de cada um dos seus autores (dica: comece por <strong>autorias</strong> e siga as duas setinhas).</p></li>
+<li><p>Mostre o nome de cada leitor e os seus telefones.</p></li>
+<li><p>Mostre, para cada empréstimo, o número, o nome do leitor e o nome do voluntário que registrou.</p></li>
+</ol>
+<h3 id="exercício-5-caça-ao-erro">Exercício 5 (caça ao erro)</h3>
+<p><code>SELECT nome FROM leitores WHERE bairro = Centro ORDER BY nome</code></p>
+<p>Encontre os dois erros.</p>
+<h2 id="gabarito-comentado">24.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Na próxima seção você vai saber fazer a mesma pergunta pelo <strong>nome</strong> da editora, com um JOIN.</p>
+<p><strong>Exercício 2:</strong> <code>SELECT telefone FROM telefones WHERE carteirinha = 1;</code> Resposta: (27) 99999-0001 e (27) 3333-0001.</p>
+<p><strong>Exercício 3:</strong></p>
+<ol type="a">
+<li><p><code>SELECT nome, telefone FROM voluntarios;</code></p></li>
+<li><p><code>SELECT titulo, ano FROM livros WHERE ano &lt; 2020 ORDER BY ano;</code> Resposta: O Cortiço (2015), Dom Casmurro (2019), Dom Casmurro (2019).</p></li>
+<li><p><code>SELECT COUNT(*) FROM emprestimos;</code> Resposta: <strong>5</strong>.</p></li>
+<li><p><code>SELECT codigo_voluntario, COUNT(*) AS quantidade FROM emprestimos GROUP BY codigo_voluntario;</code> Resposta: voluntário 5, três empréstimos; voluntário 6, dois.</p></li>
+</ol>
+<p><strong>Exercício 4:</strong></p>
+<ol type="a">
+<li></li>
+</ol>
+<pre><code>SELECT livros.titulo, autores.nome
+FROM autorias
+JOIN livros ON autorias.codigo_livro = livros.codigo
+JOIN autores ON autorias.codigo_autor = autores.codigo;</code></pre>
+<p>Contos da Vila aparece duas vezes, uma para cada autor (Rosa Lima e Bruno Lima).</p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre><code>SELECT leitores.nome, telefones.telefone
+FROM leitores
+JOIN telefones ON leitores.carteirinha = telefones.carteirinha;</code></pre>
+<ol start="3" type="a">
+<li></li>
+</ol>
+<pre><code>SELECT emprestimos.numero, leitores.nome, voluntarios.nome
+FROM emprestimos
+JOIN leitores ON emprestimos.carteirinha = leitores.carteirinha
+JOIN voluntarios ON emprestimos.codigo_voluntario = voluntarios.codigo;</code></pre>
+<p>Aqui é obrigatório escrever <code>leitores.nome</code> e <code>voluntarios.nome</code>: as duas tabelas têm uma coluna nome. Para a resposta ficar clara, você pode dar apelidos: <code>leitores.nome AS leitor, voluntarios.nome AS voluntario</code>.</p>
+<p><strong>Exercício 5:</strong> 1) <strong>Centro</strong> sem aspas: o banco acha que é o nome de uma coluna. O certo é <code>'Centro'</code>. 2) Falta o <strong>ponto e vírgula</strong>.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>SELECT</strong> escolhe as colunas (ou <code>*</code> para todas); <strong>FROM</strong> diz a tabela.</li>
+<li><strong>WHERE</strong> filtra as linhas: <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <strong>AND</strong>, <strong>OR</strong>, <strong>LIKE</strong> com <code>%</code>, <strong>IS NULL</strong>.</li>
+<li><strong>ORDER BY</strong> põe em ordem (<strong>DESC</strong> para o contrário).</li>
+<li><strong>COUNT(*)</strong> conta; <strong>GROUP BY</strong> faz montinhos; <strong>AS</strong> dá apelido.</li>
+<li><strong>JOIN … ON</strong> segue a setinha e junta tabelas: chave estrangeira = chave primária.</li>
+<li>A ordem das partes: SELECT, FROM, JOIN, WHERE, GROUP BY, ORDER BY.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Os dados mudam: a Carla muda de bairro, o livro volta, o leitor pede para sair do cadastro. No <strong>Capítulo 25: Trocar, apagar e o perigo do filtro esquecido</strong>, você vai aprender os comandos <strong>UPDATE</strong> e <strong>DELETE</strong>, e o hábito que separa quem trabalha com banco de dados com tranquilidade de quem perde dados numa tarde.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>O capítulo do perigo. Eu vou estar muito atenta.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>SQLITE.</strong> <em>SELECT</em>. A documentação oficial do comando, com todas as partes vistas aqui. <a href="https://www.sqlite.org/lang_select.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>SQL Language Expressions</em>. Explica as comparações, o LIKE com <code>%</code> e o IS NULL. <a href="https://www.sqlite.org/lang_expr.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>CHAMBERLIN, Donald D.</strong> Early history of SQL. <em>IEEE Annals of the History of Computing</em>, v. 34, n. 4, p. 78-82, 2012. Um dos criadores do SQL conta como a língua foi pensada para que perguntas ao banco parecessem frases.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-23.html">← Guardar dados</a><a href="capitulo-25.html">Trocar, apagar e o perigo do filtro esquecido →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

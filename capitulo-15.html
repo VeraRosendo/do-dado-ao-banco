@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulário novo para coisas conhecidas · Do Dado ao Banco</title>
+<meta name="description" content="Parte 3 · Do desenho às tabelas, Capítulo 15: Vocabulário novo para coisas conhecidas. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Vocabulário novo para coisas conhecidas · Do Dado ao Banco">
+<meta property="og:description" content="Parte 3 · Do desenho às tabelas, Capítulo 15. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-15.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 3 · Do desenho às tabelas · Capítulo 15</span>
+<h1>Vocabulário novo para coisas conhecidas</h1>
+<p>O croqui da Vira-Página ficou pronto no capítulo 14: retângulos, losangos, bolinhas e pares. Lindo. Só que o computador <strong>não entende desenho</strong>. A Dona Íntegra, que mora dentro do computador (capítulo 4), só trabalha com uma coisa: <strong>tabelas</strong>.</p>
+<p>Lembra do capítulo 5? O croqui é o <strong>conceitual</strong>. Agora vem a <strong>planta</strong>, o modelo <strong>lógico</strong>: o mesmo banco, desenhado do jeito que o computador consegue guardar. A boa notícia: você já conhece tabelas desde o capítulo 2, quando o caderno virou planilha. Esta Parte 3 só vai dar nomes novos e regras novas para coisas que você já viu.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Até que enfim. Retângulo, losango, bolinha… Agora, sim, vamos falar a minha língua.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>E os meus losangos? Vão ser jogados fora?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Ninguém joga nada fora. Cada peça do seu desenho vai virar alguma coisa numa tabela. Você vai ver.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>6 palavras novas</strong>: modelo lógico, tabela, linha, coluna, tipo de dado e nulo. Quase todas você já usou sem saber o nome técnico.</p>
+</div>
+<h2 id="do-croqui-à-planta">15.1 Do croqui à planta</h2>
+<p>A planta de uma casa mostra a mesma casa do croqui, mas com medidas, paredes e portas no lugar exato. Com o banco de dados é igual.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: modelo lógico</strong></p>
+<p><strong>Modelo lógico</strong> é o desenho do banco <strong>em forma de tabelas</strong>, com as colunas, as chaves e as ligações escritas do jeito que um banco relacional (capítulo 6) consegue guardar. É a <strong>planta</strong> da casa.</p>
+<p>O croqui (conceitual) diz <strong>o que existe</strong>. A planta (lógico) diz <strong>como vai ser guardado</strong>.</p>
+</div>
+<h2 id="tabela-linha-e-coluna">15.2 Tabela, linha e coluna</h2>
+<p>Você já viu tudo isso na planilha do capítulo 2. Agora, os nomes oficiais:</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: tabela</strong></p>
+<p><strong>Tabela</strong> é a <strong>pilha de fichas inteira</strong>, arrumada em linhas e colunas. Cada entidade do croqui costuma virar uma tabela.</p>
+<p>Na Vira-Página: a tabela <strong>leitores</strong> guarda todos os leitores.</p>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: linha</strong></p>
+<p><strong>Linha</strong> é <strong>uma ficha</strong> da pilha: todas as informações de <strong>uma</strong> ocorrência, deitadas lado a lado.</p>
+<p>Também se chama <strong>registro</strong>, e Codd (capítulo 6) chamava de <strong>tupla</strong>. As três palavras querem dizer a mesma coisa.</p>
+</div>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: coluna</strong></p>
+<p><strong>Coluna</strong> é <strong>um campo</strong> da ficha, o mesmo em todas as linhas. Cada atributo do croqui costuma virar uma coluna.</p>
+<p>Também se chama <strong>campo</strong>.</p>
+</div>
+<p>Veja a tabela <strong>leitores</strong>, com três linhas:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>carteirinha</strong></th>
+<th><strong>nome</strong></th>
+<th><strong>data_nascimento</strong></th>
+<th><strong>bairro</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ana Souza</td>
+<td>1990-03-15</td>
+<td>Vila Nova</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pedro Alves</td>
+<td>1985-07-02</td>
+<td>Centro</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Carla Dias</td>
+<td>2012-11-20</td>
+<td>Vila Nova</td>
+</tr>
+</tbody>
+</table>
+<p>Leia assim: a <strong>tabela</strong> é o quadro inteiro; cada <strong>linha</strong> é um leitor; cada <strong>coluna</strong> é uma informação que todos os leitores têm.</p>
+<h3 id="o-dicionário-de-tradução">O dicionário de tradução</h3>
+<p>Guarde esta tabela. Ela é a ponte entre a Parte 2 e a Parte 3:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>No croqui (Parte 2)</strong></th>
+<th><strong>Na planta (Parte 3)</strong></th>
+<th><strong>Na planilha (capítulo 2)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entidade (retângulo)</td>
+<td>Tabela</td>
+<td>A aba inteira</td>
+</tr>
+<tr class="even">
+<td>Ocorrência (uma ficha)</td>
+<td>Linha (registro, tupla)</td>
+<td>Uma linha</td>
+</tr>
+<tr class="odd">
+<td>Atributo (bolinha)</td>
+<td>Coluna (campo)</td>
+<td>Uma coluna</td>
+</tr>
+<tr class="even">
+<td>Valor</td>
+<td>Valor numa célula</td>
+<td>O que está escrito na célula</td>
+</tr>
+<tr class="odd">
+<td>Chave (bolinha preta)</td>
+<td>Chave primária</td>
+<td>(não existia: era o seu problema)</td>
+</tr>
+</tbody>
+</table>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Então eu sou um valor numa célula? Que rebaixamento.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Um valor bem guardado, Dado. Numa célula, ninguém te perde.</p>
+</div>
+</div>
+<h2 id="como-dar-nome-a-tabelas-e-colunas">15.3 Como dar nome a tabelas e colunas</h2>
+<p>O computador é muito mais exigente com nomes do que o papel. Nesta apostila, seguimos quatro costumes, aceitos por qualquer banco de dados:</p>
+<ol type="1">
+<li><strong>Sem acento e sem ç.</strong> Escreve-se <strong>emprestimos</strong>, e não “empréstimos”. Alguns programas aceitam acento, outros se confundem; sem acento, nunca dá problema.</li>
+<li><strong>Sem espaço.</strong> Onde haveria espaço, usa-se o sublinhado: <strong>data_nascimento</strong>. (O sublinhado é aquele tracinho embaixo: _ .)</li>
+<li><strong>Tudo em letra minúscula.</strong> Fica mais fácil de ler e de lembrar.</li>
+<li><strong>Tabela no plural, coluna no singular.</strong> A tabela é a pilha inteira, por isso <strong>leitores</strong>; cada coluna é um campo, por isso <strong>nome</strong>. Este é o costume desta apostila. Muitos livros e empresas usam a tabela no singular; os dois jeitos funcionam, desde que você escolha <strong>um</strong> e mantenha.</li>
+</ol>
+<table>
+<thead>
+<tr class="header">
+<th><strong>No croqui</strong></th>
+<th><strong>Na planta</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leitor</td>
+<td>leitores</td>
+</tr>
+<tr class="even">
+<td>data de nascimento</td>
+<td>data_nascimento</td>
+</tr>
+<tr class="odd">
+<td>Empréstimo</td>
+<td>emprestimos</td>
+</tr>
+<tr class="even">
+<td>Voluntário</td>
+<td>voluntarios</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha: misturar os costumes</strong></p>
+<p>Uma tabela <strong>Leitores</strong>, outra <strong>livro</strong>, uma coluna <strong>DataNascimento</strong> e outra <strong>data_saida</strong>. Funciona, mas obriga todo mundo a lembrar de cada nome do jeito exato em que foi escrito. Escolha um costume e use em tudo.</p>
+</div>
+<h2 id="tipo-de-dado-o-que-cabe-em-cada-coluna">15.4 Tipo de dado: o que cabe em cada coluna</h2>
+<p>Na ficha de papel, qualquer um escreve qualquer coisa em qualquer campo. “Telefone: não lembro.” “Ano: mil novecentos e noventa.” Na tabela, cada coluna aceita <strong>um tipo</strong> de informação só.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: tipo de dado</strong></p>
+<p><strong>Tipo de dado</strong> é a regra que diz <strong>que tipo de valor</strong> uma coluna aceita: número, texto, data. É como as gavetas de um organizador de talheres: na gaveta do garfo, só entra garfo.</p>
+</div>
+<p>Nesta apostila, vamos usar só <strong>três tipos</strong>, os mesmos que o SQLite (o programa da Parte 4) entende:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tipo</strong></th>
+<th><strong>O que guarda</strong></th>
+<th><strong>Exemplos na Vira-Página</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>INTEGER</strong> (inteiro)</td>
+<td>Números sem vírgula, que podem ser contados ou comparados</td>
+<td>carteirinha, ano, código do livro</td>
+</tr>
+<tr class="even">
+<td><strong>TEXT</strong> (texto)</td>
+<td>Letras, palavras e também números que <strong>não são para fazer conta</strong></td>
+<td>nome, bairro, telefone, CNPJ</td>
+</tr>
+<tr class="odd">
+<td><strong>TEXT</strong> com data</td>
+<td>Datas, sempre no formato <strong>ano-mês-dia</strong></td>
+<td>2026-03-15</td>
+</tr>
+</tbody>
+</table>
+<p>Duas perguntas para escolher o tipo certo:</p>
+<p><strong>Pergunta 1: “Alguém vai fazer conta com isso?”</strong> Ano dá para comparar (“livros de depois de 2016”): <strong>INTEGER</strong>. Telefone, ninguém soma: <strong>TEXT</strong>. O mesmo vale para CEP, CPF e CNPJ, que ainda por cima podem ter zero no começo (“01234”) e pontinhos, que um número apagaria.</p>
+<p><strong>Pergunta 2: “É uma data?”</strong> Então escreva <strong>ano-mês-dia</strong>, com o ano primeiro: 2026-03-15. Parece estranho, mas tem um motivo muito esperto: nesse formato, a ordem alfabética <strong>é a mesma</strong> ordem do calendário. “2026-03-15” vem antes de “2026-10-01” tanto no alfabeto quanto no tempo. Esse formato é o padrão internacional ISO 8601, e é o jeito que o SQLite entende as datas guardadas como texto.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Ano, mês, dia. Como um casamento: primeiro o ano em que se conheceram, depois o mês do pedido, depois o dia do sim!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Pela segunda vez, a comparação está correta. Estou preocupada.</p>
+</div>
+</div>
+<h2 id="nulo-a-célula-vazia">15.5 Nulo: a célula vazia</h2>
+<p>Lembra do apelido, no capítulo 11? Nem todo leitor tem. Na tabela, a célula do apelido do Pedro fica <strong>vazia</strong>. Essa célula vazia tem um nome especial.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: nulo</strong></p>
+<p><strong>Nulo</strong> (em inglês, <strong>NULL</strong>) é o <strong>vazio</strong> de uma célula: quer dizer “<strong>não sabemos</strong>” ou “<strong>não se aplica</strong>”.</p>
+<p>Atenção: nulo <strong>não é zero</strong> e <strong>não é um espaço em branco</strong>. Zero é um número. Nulo é a ausência de qualquer valor.</p>
+</div>
+<p>Para cada coluna, a planta precisa dizer: <strong>pode ficar nula ou não?</strong> A resposta vem do croqui:</p>
+<ul>
+<li>Atributo <strong>comum</strong> ou <strong>chave</strong> (obrigatório): <strong>não pode</strong> ficar nulo.</li>
+<li>Atributo <strong>opcional (0,1)</strong>: <strong>pode</strong> ficar nulo.</li>
+</ul>
+<p>Na Vira-Página, a <strong>data_devolucao</strong> de um empréstimo fica <strong>nula</strong> enquanto o livro não volta. É assim que o banco sabe que o livro ainda está fora.</p>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha: zero no lugar de nulo</strong></p>
+<p>Escrever <strong>0</strong> na data de devolução para dizer “ainda não voltou”. Zero é um valor: o banco vai achar que o livro voltou no “dia zero”. Para “não tem”, use nulo.</p>
+</div>
+<h2 id="o-dicionário-de-dados-ganha-colunas">15.6 O dicionário de dados ganha colunas</h2>
+<p>O dicionário da Parte 2 tinha: Entidade, Atributo, Tipo (comum, chave…), O que significa e Exemplo. Na planta, ele fica assim:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tabela</strong></th>
+<th><strong>Coluna</strong></th>
+<th><strong>Tipo de dado</strong></th>
+<th><strong>Pode ser nulo?</strong></th>
+<th><strong>O que significa</strong></th>
+<th><strong>Exemplo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>leitores</td>
+<td>carteirinha</td>
+<td>INTEGER</td>
+<td>Não</td>
+<td>Número único da carteirinha (chave)</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>leitores</td>
+<td>nome</td>
+<td>TEXT</td>
+<td>Não</td>
+<td>Nome completo do leitor</td>
+<td>Ana Souza</td>
+</tr>
+<tr class="odd">
+<td>leitores</td>
+<td>data_nascimento</td>
+<td>TEXT (data)</td>
+<td>Sim</td>
+<td>Data de nascimento, ano-mês-dia</td>
+<td>1990-03-15</td>
+</tr>
+<tr class="even">
+<td>leitores</td>
+<td>bairro</td>
+<td>TEXT</td>
+<td>Sim</td>
+<td>Bairro, sempre escrito do mesmo jeito</td>
+<td>Vila Nova</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exercícios">15.7 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>A entidade <strong>Aluno</strong> da escola de música tem: matrícula (chave), nome, data de nascimento e nome social (opcional).</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Tabela</strong></th>
+<th><strong>Coluna</strong></th>
+<th><strong>Tipo de dado</strong></th>
+<th><strong>Pode ser nulo?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>alunos</td>
+<td>matricula</td>
+<td>INTEGER</td>
+<td>Não (é a chave)</td>
+</tr>
+<tr class="even">
+<td>alunos</td>
+<td>nome</td>
+<td>TEXT</td>
+<td>Não</td>
+</tr>
+<tr class="odd">
+<td>alunos</td>
+<td>data_nascimento</td>
+<td>TEXT (data)</td>
+<td>Não (todo aluno tem)</td>
+</tr>
+<tr class="even">
+<td>alunos</td>
+<td>nome_social</td>
+<td>TEXT</td>
+<td>Sim (é opcional)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>A entidade <strong>Produto</strong> de uma loja tem: código (chave), descrição, preço e código de barras (alguns produtos artesanais não têm).</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Tabela</strong></th>
+<th><strong>Coluna</strong></th>
+<th><strong>Tipo de dado</strong></th>
+<th><strong>Pode ser nulo?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>________</td>
+<td>codigo</td>
+<td>INTEGER</td>
+<td>________</td>
+</tr>
+<tr class="even">
+<td>produtos</td>
+<td>________</td>
+<td>TEXT</td>
+<td>Não</td>
+</tr>
+<tr class="odd">
+<td>produtos</td>
+<td>preco</td>
+<td>________ (ver dica)</td>
+<td>Não</td>
+</tr>
+<tr class="even">
+<td>produtos</td>
+<td>codigo_barras</td>
+<td>________</td>
+<td>________</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dica:</strong> preço tem centavos. Nesta apostila, usamos o tipo <strong>REAL</strong> para números com vírgula. Ele aparece de novo na Parte 4.</p>
+<h3 id="exercício-3-sozinho">Exercício 3 (sozinho)</h3>
+<p>Transforme em tabela, com tipos e “pode ser nulo?”, a entidade <strong>Vaga</strong> (número da vaga, andar, coberta ou não) e a entidade <strong>Morador</strong> (código, nome, apartamento, telefone, e-mail opcional) do condomínio.</p>
+<h3 id="exercício-4-que-tipo">Exercício 4 (que tipo?)</h3>
+<p>Escolha <strong>INTEGER</strong> ou <strong>TEXT</strong> para cada coluna e explique: a) CEP; b) quantidade de páginas de um livro; c) número da casa (pode ser “10A”); d) data de matrícula.</p>
+<h3 id="exercício-5-caça-ao-erro">Exercício 5 (caça ao erro)</h3>
+<p>O Dado escreveu esta coluna: <strong>Data De Devolução</strong>, tipo INTEGER, e colocou 0 nos livros que não voltaram. Encontre os <strong>três</strong> erros.</p>
+<h2 id="gabarito-comentado">15.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que o opcional do croqui virou “pode ser nulo” na planta.</p>
+<p><strong>Exercício 2:</strong> tabela <strong>produtos</strong>; codigo: <strong>Não</strong> (é a chave); coluna <strong>descricao</strong> (sem acento e sem ç!); preco: <strong>REAL</strong>; codigo_barras: <strong>TEXT</strong> (ninguém faz conta com ele, e pode começar com zero), <strong>Sim</strong> (alguns produtos não têm).</p>
+<p><strong>Exercício 3:</strong> uma resposta possível:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Tabela</strong></th>
+<th><strong>Coluna</strong></th>
+<th><strong>Tipo de dado</strong></th>
+<th><strong>Pode ser nulo?</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>vagas</td>
+<td>numero</td>
+<td>INTEGER</td>
+<td>Não</td>
+</tr>
+<tr class="even">
+<td>vagas</td>
+<td>andar</td>
+<td>TEXT</td>
+<td>Não</td>
+</tr>
+<tr class="odd">
+<td>vagas</td>
+<td>coberta</td>
+<td>TEXT (“sim” ou “não”)</td>
+<td>Não</td>
+</tr>
+<tr class="even">
+<td>moradores</td>
+<td>codigo</td>
+<td>INTEGER</td>
+<td>Não</td>
+</tr>
+<tr class="odd">
+<td>moradores</td>
+<td>nome</td>
+<td>TEXT</td>
+<td>Não</td>
+</tr>
+<tr class="even">
+<td>moradores</td>
+<td>apartamento</td>
+<td>TEXT</td>
+<td>Não</td>
+</tr>
+<tr class="odd">
+<td>moradores</td>
+<td>telefone</td>
+<td>TEXT</td>
+<td>Não</td>
+</tr>
+<tr class="even">
+<td>moradores</td>
+<td>email</td>
+<td>TEXT</td>
+<td>Sim</td>
+</tr>
+</tbody>
+</table>
+<p>O andar ficou TEXT porque pode ser “Subsolo 1”. O apartamento ficou TEXT porque pode ser “302B”. Se você escolheu INTEGER e justificou com “no meu condomínio só tem número”, também está certo: o tipo depende da realidade.</p>
+<p><strong>Exercício 4:</strong> a) <strong>TEXT</strong>: ninguém soma CEP, e ele pode começar com zero. b) <strong>INTEGER</strong>: dá para comparar e somar páginas. c) <strong>TEXT</strong>: “10A” tem letra. d) <strong>TEXT</strong> no formato ano-mês-dia, como toda data nesta apostila.</p>
+<p><strong>Exercício 5:</strong> 1) O nome tem <strong>espaços, acento e maiúsculas</strong>: o certo é <strong>data_devolucao</strong>. 2) Data não é INTEGER: é <strong>TEXT</strong> no formato ano-mês-dia. 3) <strong>Zero</strong> não quer dizer “não voltou”: o certo é deixar <strong>nulo</strong>.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>O <strong>modelo lógico</strong> é a planta: o banco desenhado em tabelas.</li>
+<li><strong>Tabela</strong> é a pilha de fichas; <strong>linha</strong> (registro, tupla) é uma ficha; <strong>coluna</strong> (campo) é um campo da ficha.</li>
+<li>Nomes <strong>sem acento, sem espaço, em minúsculas</strong>; tabela no plural e coluna no singular (costume desta apostila).</li>
+<li><strong>Tipo de dado</strong> diz o que cabe na coluna: <strong>INTEGER</strong> (inteiro), <strong>TEXT</strong> (texto), <strong>REAL</strong> (número com vírgula). Data é TEXT no formato <strong>ano-mês-dia</strong>.</li>
+<li><strong>Nulo</strong> é a célula vazia (“não sabemos” ou “não se aplica”). Nulo não é zero.</li>
+<li>O dicionário de dados ganha as colunas <strong>Tipo de dado</strong> e <strong>Pode ser nulo?</strong>.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>A bolinha preta do croqui vai ganhar superpoderes. No <strong>Capítulo 16: As chaves</strong>, você vai conhecer a <strong>chave primária</strong>, que diferencia cada linha, e a <strong>chave estrangeira</strong>, a peça que faz uma tabela apontar para outra. É ela que deixa o Losângelo de fora do desenho sem perder nenhum casamento.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Me deixar de fora? Eu exijo explicações!</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Apresenta o modelo relacional (tabelas, colunas, linhas, chaves) e o caminho do modelo conceitual ao lógico.</li>
+<li><strong>CODD, Edgar F.</strong> A relational model of data for large shared data banks. <em>Communications of the ACM</em>, v. 13, n. 6, p. 377-387, jun. 1970. O artigo que inventou as tabelas (relações), as linhas (tuplas) e as colunas, visto no capítulo 6.</li>
+<li><strong>SQLITE.</strong> <em>Datatypes in SQLite</em>. Explica os tipos INTEGER, TEXT e REAL, e mostra que as datas podem ser guardadas como texto no formato ISO 8601, ano-mês-dia (“YYYY-MM-DD”). <a href="https://www.sqlite.org/datatype3.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 5 apresenta o modelo relacional, com os termos tabela, linha (tupla), coluna (atributo), domínio e o valor nulo.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-14.html">← Do texto ao diagrama</a><a href="capitulo-16.html">As chaves →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

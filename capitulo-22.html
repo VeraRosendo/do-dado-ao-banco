@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar as tabelas · Do Dado ao Banco</title>
+<meta name="description" content="Parte 4 · O banco ganha vida, Capítulo 22: Criar as tabelas. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Criar as tabelas · Do Dado ao Banco">
+<meta property="og:description" content="Parte 4 · O banco ganha vida, Capítulo 22. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-22.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 4 · O banco ganha vida · Capítulo 22</span>
+<h1>Criar as tabelas</h1>
+<p>A planta do capítulo 20 tem oito tabelas. Neste capítulo, cada uma vai ser <strong>construída</strong> no SQLite, com as colunas, os tipos, as chaves e as regras. É o momento de levantar as paredes da casa.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>O dia da construção! Vou ver as minhas setinhas virando concreto!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Concreto não. Código. Mas é tão firme quanto.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>1 comando novo</strong>, o <strong>CREATE TABLE</strong> (criar tabela), e as <strong>5 regras</strong> que se escrevem junto com as colunas: <strong>PRIMARY KEY</strong>, <strong>NOT NULL</strong>, <strong>UNIQUE</strong>, <strong>CHECK</strong> e <strong>REFERENCES</strong>. Cada regra é a tradução de algo que você já anotou no dicionário de dados.</p>
+</div>
+<h2 id="a-primeira-tabela-editoras">22.1 A primeira tabela: editoras</h2>
+<p>Comece pela tabela mais simples, que não aponta para ninguém:</p>
+<pre><code>CREATE TABLE editoras (
+  cnpj    TEXT PRIMARY KEY,
+  nome    TEXT NOT NULL,
+  cidade  TEXT
+);</code></pre>
+<p><strong>Passo 1: palavra por palavra</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CREATE</code></td>
+<td>CRIE</td>
+<td>Ordem para construir algo novo</td>
+</tr>
+<tr class="even">
+<td><code>TABLE</code></td>
+<td>TABELA</td>
+<td>O que será construído</td>
+</tr>
+<tr class="odd">
+<td><code>editoras</code></td>
+<td>(tabela)</td>
+<td>O nome da tabela nova</td>
+</tr>
+<tr class="even">
+<td><code>(</code></td>
+<td>(abre parênteses)</td>
+<td>Começa a lista de colunas</td>
+</tr>
+<tr class="odd">
+<td><code>cnpj</code></td>
+<td>(coluna)</td>
+<td>A primeira coluna</td>
+</tr>
+<tr class="even">
+<td><code>TEXT</code></td>
+<td>TEXTO</td>
+<td>O tipo de dado da coluna (capítulo 15)</td>
+</tr>
+<tr class="odd">
+<td><code>PRIMARY KEY</code></td>
+<td>CHAVE PRIMÁRIA</td>
+<td>Regra: esta coluna é a chave primária (capítulo 16)</td>
+</tr>
+<tr class="even">
+<td><code>,</code></td>
+<td>(vírgula)</td>
+<td>Separa uma coluna da outra</td>
+</tr>
+<tr class="odd">
+<td><code>nome</code></td>
+<td>(coluna)</td>
+<td>A segunda coluna</td>
+</tr>
+<tr class="even">
+<td><code>TEXT</code></td>
+<td>TEXTO</td>
+<td>Tipo de dado</td>
+</tr>
+<tr class="odd">
+<td><code>NOT NULL</code></td>
+<td>NÃO NULO</td>
+<td>Regra: esta coluna nunca pode ficar vazia</td>
+</tr>
+<tr class="even">
+<td><code>,</code></td>
+<td>(vírgula)</td>
+<td>Separa as colunas</td>
+</tr>
+<tr class="odd">
+<td><code>cidade</code></td>
+<td>(coluna)</td>
+<td>A terceira coluna</td>
+</tr>
+<tr class="even">
+<td><code>TEXT</code></td>
+<td>TEXTO</td>
+<td>Tipo de dado (sem regra: pode ficar vazia)</td>
+</tr>
+<tr class="odd">
+<td><code>)</code></td>
+<td>(fecha parênteses)</td>
+<td>Termina a lista de colunas</td>
+</tr>
+<tr class="even">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 2: a frase inteira, ao pé da letra</strong></p>
+<blockquote>
+<p>CRIE TABELA editoras ( cnpj TEXTO CHAVE PRIMÁRIA, nome TEXTO NÃO NULO, cidade TEXTO ).</p>
+</blockquote>
+<p><strong>Passo 3: em português do dia a dia</strong></p>
+<blockquote>
+<p>Crie a tabela de editoras, com três colunas: o CNPJ, que é a chave; o nome, que é obrigatório; e a cidade, que pode ficar em branco.</p>
+</blockquote>
+<p>Repare que o comando ocupa <strong>várias linhas</strong>. Isso é só para ficar bonito: para o banco, as quebras de linha e os espaços extras não fazem diferença. O que manda é o <strong>ponto e vírgula</strong> no fim.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Os espaços a mais no meio são para alinhar as colunas? Que capricho!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Capricho que ajuda a enxergar. Recomendo.</p>
+</div>
+</div>
+<h2 id="a-tabela-com-setinha-livros">22.2 A tabela com setinha: livros</h2>
+<pre><code>CREATE TABLE livros (
+  codigo        INTEGER PRIMARY KEY,
+  titulo        TEXT NOT NULL,
+  ano           INTEGER CHECK (ano &gt; 1400),
+  cnpj_editora  TEXT NOT NULL REFERENCES editoras (cnpj)
+);</code></pre>
+<p>Duas regras novas aparecem aqui. Veja só as palavras novas:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INTEGER</code></td>
+<td>INTEIRO</td>
+<td>Tipo de dado: número sem vírgula</td>
+</tr>
+<tr class="even">
+<td><code>CHECK</code></td>
+<td>CONFIRA</td>
+<td>Regra: só aceite se a condição for verdadeira</td>
+</tr>
+<tr class="odd">
+<td><code>(ano &gt; 1400)</code></td>
+<td>(condição)</td>
+<td>A condição: o ano deve ser <strong>maior que</strong> 1400</td>
+</tr>
+<tr class="even">
+<td><code>REFERENCES</code></td>
+<td>REFERE-SE A</td>
+<td>Regra: esta coluna é uma <strong>setinha</strong> (chave estrangeira)</td>
+</tr>
+<tr class="odd">
+<td><code>editoras</code></td>
+<td>(tabela)</td>
+<td>Para qual tabela a setinha aponta</td>
+</tr>
+<tr class="even">
+<td><code>(cnpj)</code></td>
+<td>(coluna)</td>
+<td>Para qual coluna dessa tabela</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Frase literal da última coluna:</strong> cnpj_editora TEXTO NÃO NULO REFERE-SE A editoras (cnpj).</p>
+<p><strong>Em português do dia a dia:</strong> a coluna cnpj_editora é obrigatória e aponta para o CNPJ de uma editora que exista.</p>
+<p>E a regra do ano? Por que 1400? Porque a imprensa de tipos móveis de Gutenberg é do século XV: um livro impresso com ano anterior a isso só pode ser erro de digitação (alguém escreveu 201 em vez de 2019). A regra <strong>CHECK</strong> é a Dona Íntegra conferindo, na porta, se o valor faz sentido.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: do dicionário para o SQL</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>No dicionário de dados</strong></th>
+<th><strong>No CREATE TABLE</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chave primária</td>
+<td><code>PRIMARY KEY</code></td>
+</tr>
+<tr class="even">
+<td>Pode ser nulo? <strong>Não</strong></td>
+<td><code>NOT NULL</code></td>
+</tr>
+<tr class="odd">
+<td>Não pode repetir (chave candidata)</td>
+<td><code>UNIQUE</code></td>
+</tr>
+<tr class="even">
+<td>Condição (ano maior que 1400)</td>
+<td><code>CHECK (condição)</code></td>
+</tr>
+<tr class="odd">
+<td>Aponta para outra tabela</td>
+<td><code>REFERENCES tabela (coluna)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="chave-de-duas-colunas-autorias">22.3 Chave de duas colunas: autorias</h2>
+<p>Quando a chave primária é um <strong>par</strong> (capítulo 16), ela não cabe ao lado de uma coluna só. Ela vem <strong>no fim</strong>, numa linha própria:</p>
+<pre><code>CREATE TABLE autorias (
+  codigo_livro  INTEGER NOT NULL REFERENCES livros (codigo),
+  codigo_autor  INTEGER NOT NULL REFERENCES autores (codigo),
+  PRIMARY KEY (codigo_livro, codigo_autor)
+);</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PRIMARY KEY</code></td>
+<td>CHAVE PRIMÁRIA</td>
+<td>A regra de chave primária, agora sozinha numa linha</td>
+</tr>
+<tr class="even">
+<td><code>(codigo_livro, codigo_autor)</code></td>
+<td>(colunas)</td>
+<td>As duas colunas que, <strong>juntas</strong>, formam a chave</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Em português do dia a dia:</strong> crie a tabela de autorias, em que cada linha liga um livro a um autor; as duas setinhas são obrigatórias; e o mesmo par livro-autor não pode aparecer duas vezes.</p>
+<p>Atenção à ordem: a tabela <strong>autorias</strong> aponta para <strong>autores</strong>, então <strong>autores tem que existir antes</strong>. Senão, a setinha aponta para uma tabela que ainda não foi construída. Regra de obra: <strong>primeiro as tabelas que não apontam para ninguém, depois as que apontam.</strong></p>
+<h2 id="regra-que-envolve-duas-colunas-emprestimos">22.4 Regra que envolve duas colunas: emprestimos</h2>
+<p>A última tabela tem uma regra que olha <strong>duas colunas ao mesmo tempo</strong>: a data prevista não pode ser antes da data de saída. Essa regra também vai numa linha própria, no fim:</p>
+<pre><code>CREATE TABLE emprestimos (
+  numero             INTEGER PRIMARY KEY,
+  codigo_livro       INTEGER NOT NULL REFERENCES livros (codigo),
+  carteirinha        INTEGER NOT NULL REFERENCES leitores (carteirinha),
+  codigo_voluntario  INTEGER NOT NULL REFERENCES voluntarios (codigo),
+  data_saida         TEXT NOT NULL,
+  data_prevista      TEXT NOT NULL,
+  data_devolucao     TEXT,
+  CHECK (data_prevista &gt;= data_saida)
+);</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CHECK</code></td>
+<td>CONFIRA</td>
+<td>Regra de conferência</td>
+</tr>
+<tr class="even">
+<td><code>data_prevista</code></td>
+<td>(coluna)</td>
+<td>A data combinada para devolver</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;=</code></td>
+<td>MAIOR OU IGUAL A</td>
+<td>Sinal de comparação</td>
+</tr>
+<tr class="even">
+<td><code>data_saida</code></td>
+<td>(coluna)</td>
+<td>A data em que o livro saiu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Frase literal:</strong> CONFIRA ( data_prevista MAIOR OU IGUAL A data_saida ).</p>
+<p><strong>Em português do dia a dia:</strong> não aceite empréstimo com devolução marcada para antes do dia em que o livro saiu.</p>
+<p>E repare na <strong>data_devolucao</strong>: sem nenhuma regra. Ela <strong>pode</strong> ficar vazia, porque fica nula enquanto o livro está fora (capítulo 15).</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: as comparações</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Sinal</strong></th>
+<th><strong>Lê-se</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>=</code></td>
+<td>igual a</td>
+</tr>
+<tr class="even">
+<td><code>&lt;&gt;</code> ou <code>!=</code></td>
+<td>diferente de</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;</code></td>
+<td>maior que</td>
+</tr>
+<tr class="even">
+<td><code>&lt;</code></td>
+<td>menor que</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;=</code></td>
+<td>maior ou igual a</td>
+</tr>
+<tr class="even">
+<td><code>&lt;=</code></td>
+<td>menor ou igual a</td>
+</tr>
+</tbody>
+</table>
+<p>Com datas no formato ano-mês-dia (capítulo 15), “maior” quer dizer “mais tarde” e “menor” quer dizer “mais cedo”.</p>
+</div>
+<h2 id="as-oito-tabelas-na-ordem-certa">22.5 As oito tabelas, na ordem certa</h2>
+<p>Cole tudo no Fiddle, depois das três linhas do capítulo 21, e clique em Run:</p>
+<pre><code>CREATE TABLE editoras (
+  cnpj    TEXT PRIMARY KEY,
+  nome    TEXT NOT NULL,
+  cidade  TEXT
+);
+
+CREATE TABLE livros (
+  codigo        INTEGER PRIMARY KEY,
+  titulo        TEXT NOT NULL,
+  ano           INTEGER CHECK (ano &gt; 1400),
+  cnpj_editora  TEXT NOT NULL REFERENCES editoras (cnpj)
+);
+
+CREATE TABLE autores (
+  codigo         INTEGER PRIMARY KEY,
+  nome           TEXT NOT NULL,
+  nacionalidade  TEXT
+);
+
+CREATE TABLE autorias (
+  codigo_livro  INTEGER NOT NULL REFERENCES livros (codigo),
+  codigo_autor  INTEGER NOT NULL REFERENCES autores (codigo),
+  PRIMARY KEY (codigo_livro, codigo_autor)
+);
+
+CREATE TABLE leitores (
+  carteirinha      INTEGER PRIMARY KEY,
+  nome             TEXT NOT NULL,
+  data_nascimento  TEXT,
+  rua              TEXT,
+  numero           TEXT,
+  bairro           TEXT
+);
+
+CREATE TABLE telefones (
+  carteirinha  INTEGER NOT NULL REFERENCES leitores (carteirinha),
+  telefone     TEXT NOT NULL,
+  PRIMARY KEY (carteirinha, telefone)
+);
+
+CREATE TABLE voluntarios (
+  codigo    INTEGER PRIMARY KEY,
+  nome      TEXT NOT NULL,
+  telefone  TEXT
+);
+
+CREATE TABLE emprestimos (
+  numero             INTEGER PRIMARY KEY,
+  codigo_livro       INTEGER NOT NULL REFERENCES livros (codigo),
+  carteirinha        INTEGER NOT NULL REFERENCES leitores (carteirinha),
+  codigo_voluntario  INTEGER NOT NULL REFERENCES voluntarios (codigo),
+  data_saida         TEXT NOT NULL,
+  data_prevista      TEXT NOT NULL,
+  data_devolucao     TEXT,
+  CHECK (data_prevista &gt;= data_saida)
+);</code></pre>
+<p>Se nada aparecer na área de respostas, <strong>é bom sinal</strong>: comandos que constroem não respondem nada quando dá certo. Para conferir, escreva a linha abaixo (de novo um pedido ao programa, com ponto na frente e sem ponto e vírgula):</p>
+<pre><code>.tables</code></pre>
+<p>A resposta é a lista das tabelas: autores, autorias, editoras, emprestimos, leitores, livros, telefones e voluntarios. Oito paredes de pé.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Oito tabelas! Sete setinhas! Estou emocionado. Cadê o meu lenço?</p>
+</div>
+</div>
+<h2 id="e-se-eu-errar-drop-table">22.6 E se eu errar? DROP TABLE</h2>
+<p>Se você criou uma tabela com erro, o jeito mais simples, enquanto ela ainda está vazia, é <strong>demolir e construir de novo</strong>:</p>
+<pre><code>DROP TABLE autorias;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DROP</code></td>
+<td>DERRUBE</td>
+<td>Ordem para destruir</td>
+</tr>
+<tr class="even">
+<td><code>TABLE</code></td>
+<td>TABELA</td>
+<td>O que será destruído</td>
+</tr>
+<tr class="odd">
+<td><code>autorias</code></td>
+<td>(tabela)</td>
+<td>Qual tabela</td>
+</tr>
+<tr class="even">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Em português do dia a dia:</strong> derrube a tabela autorias, com tudo o que estiver dentro.</p>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Cuidado com o DROP TABLE</strong></p>
+<p>Ele apaga a tabela <strong>e todos os dados dela</strong>, sem pedir confirmação. Num banco de verdade, com dados de verdade, não se usa DROP TABLE para corrigir um detalhe. Aqui, no Fiddle, com a tabela vazia, tudo bem.</p>
+</div>
+<h2 id="pegadinhas">22.7 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: vírgula na última coluna</strong></p>
+<p><code>cidade TEXT,</code> seguido de <code>);</code> dá erro: a vírgula avisa que vem mais uma coluna, e ela não vem. A <strong>última</strong> linha antes do <code>)</code> não tem vírgula.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: criar na ordem errada</strong></p>
+<p>Criar <strong>emprestimos</strong> antes de <strong>leitores</strong>. Primeiro as tabelas que não apontam para ninguém (editoras, autores, leitores, voluntarios); depois as que apontam.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: criar a mesma tabela duas vezes</strong></p>
+<p>Rodar o CREATE TABLE de novo, com a tabela já existindo, dá o erro “table already exists” (“a tabela já existe”). Ou você recarrega a página do Fiddle (que começa um banco vazio), ou usa o DROP TABLE antes.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: acento no nome</strong></p>
+<p><code>CREATE TABLE empréstimos</code> pode até funcionar no SQLite, mas vai te obrigar a digitar o acento para sempre, e outros programas podem estranhar. Sem acento (capítulo 15).</p>
+</div>
+<h2 id="exercícios">22.8 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>A tabela <strong>turmas</strong> da escola de idiomas: codigo (chave), idioma (obrigatório), horario (opcional) e codigo_professor (obrigatório, aponta para professores).</p>
+<pre><code>CREATE TABLE turmas (
+  codigo            INTEGER PRIMARY KEY,
+  idioma            TEXT NOT NULL,
+  horario           TEXT,
+  codigo_professor  INTEGER NOT NULL REFERENCES professores (codigo)
+);</code></pre>
+<p>Em português: crie a tabela de turmas; o código é a chave; o idioma é obrigatório; o horário pode ficar vazio; e toda turma aponta para um professor que exista.</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>A tabela <strong>produtos</strong>: codigo (chave), descricao (obrigatória), preco (REAL, obrigatório, maior que zero).</p>
+<pre><code>CREATE TABLE produtos (
+  codigo     INTEGER ________,
+  descricao  TEXT ________,
+  preco      REAL NOT NULL ________ (preco &gt; 0)
+);</code></pre>
+<h3 id="exercício-3-sozinho-a-horta">Exercício 3 (sozinho: a horta)</h3>
+<p>Escreva os CREATE TABLE das quatro tabelas da horta (capítulo 20, exercício 1): canteiros, voluntarios, telefones_voluntarios e cuidados. Escolha a ordem certa.</p>
+<h3 id="exercício-4-11-com-unique">Exercício 4 (1:1 com UNIQUE)</h3>
+<p>Escreva o CREATE TABLE de <strong>salas</strong> (codigo, nome, codigo_voluntario), em que todo voluntário coordena no máximo uma sala e toda sala tem um voluntário (capítulo 17). Use <strong>UNIQUE</strong>.</p>
+<h3 id="exercício-5-caça-ao-erro">Exercício 5 (caça ao erro)</h3>
+<pre><code>CREATE TABLE leitores (
+  carteirinha INTEGER PRIMARY KEY
+  nome TEXT NOT NULL,
+  bairro TEXT,
+);</code></pre>
+<p>Encontre os dois erros.</p>
+<h2 id="gabarito-comentado">22.9 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Lembre que a tabela professores precisa ser criada antes.</p>
+<p><strong>Exercício 2:</strong> <code>PRIMARY KEY</code>; <code>NOT NULL</code>; <code>CHECK</code>.</p>
+<p><strong>Exercício 3:</strong> primeiro as que não apontam para ninguém:</p>
+<pre><code>CREATE TABLE canteiros (
+  numero       INTEGER PRIMARY KEY,
+  tamanho      REAL,
+  tipo_planta  TEXT NOT NULL CHECK (tipo_planta IN (&#39;hortaliça&#39;, &#39;erva&#39;, &#39;flor&#39;))
+);
+
+CREATE TABLE voluntarios (
+  codigo  INTEGER PRIMARY KEY,
+  nome    TEXT NOT NULL
+);
+
+CREATE TABLE telefones_voluntarios (
+  codigo_voluntario  INTEGER NOT NULL REFERENCES voluntarios (codigo),
+  telefone           TEXT NOT NULL,
+  PRIMARY KEY (codigo_voluntario, telefone)
+);
+
+CREATE TABLE cuidados (
+  codigo_voluntario  INTEGER NOT NULL REFERENCES voluntarios (codigo),
+  numero_canteiro    INTEGER NOT NULL REFERENCES canteiros (numero),
+  dia_rega           TEXT,
+  PRIMARY KEY (codigo_voluntario, numero_canteiro)
+);</code></pre>
+<p>O <strong>CHECK</strong> com <strong>IN</strong> é um presente extra: <code>tipo_planta IN ('hortaliça', 'erva', 'flor')</code> quer dizer “o tipo de planta tem que ser <strong>um destes três</strong>”. Se você não usou, tudo bem: a regra é opcional.</p>
+<p><strong>Exercício 4:</strong></p>
+<pre><code>CREATE TABLE salas (
+  codigo             INTEGER PRIMARY KEY,
+  nome               TEXT NOT NULL,
+  codigo_voluntario  INTEGER NOT NULL UNIQUE REFERENCES voluntarios (codigo)
+);</code></pre>
+<p><strong>NOT NULL</strong>: toda sala tem voluntário. <strong>UNIQUE</strong>: o mesmo voluntário não aparece em duas salas.</p>
+<p><strong>Exercício 5:</strong> 1) Falta a <strong>vírgula</strong> depois de <code>PRIMARY KEY</code>. 2) Sobra a <strong>vírgula</strong> depois de <code>bairro TEXT</code>, a última coluna.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>CREATE TABLE</strong> constrói uma tabela: nome, parênteses, colunas separadas por vírgula, ponto e vírgula no fim.</li>
+<li>Cada coluna leva <strong>nome</strong>, <strong>tipo</strong> (INTEGER, TEXT, REAL) e, se precisar, <strong>regras</strong>.</li>
+<li><strong>PRIMARY KEY</strong> (chave primária), <strong>NOT NULL</strong> (não pode ser nulo), <strong>UNIQUE</strong> (não repete), <strong>CHECK</strong> (condição), <strong>REFERENCES</strong> (setinha).</li>
+<li>Chave de duas colunas e regras que olham duas colunas vão <strong>numa linha própria, no fim</strong>.</li>
+<li><strong>Ordem da obra:</strong> primeiro as tabelas que não apontam para ninguém.</li>
+<li><strong>DROP TABLE</strong> derruba a tabela inteira, com os dados. Cuidado.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>As paredes estão de pé, mas a casa está vazia. No <strong>Capítulo 23: Guardar dados</strong>, você vai colocar a Ana, o Pedro, a Carla, o Dom Casmurro e todos os outros dentro do banco, com o comando <strong>INSERT</strong>. E vai ver, pela primeira vez, a Dona Íntegra <strong>recusando</strong> um dado errado.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>SQLITE.</strong> <em>CREATE TABLE</em>. A documentação oficial do comando, com todas as regras de coluna (PRIMARY KEY, NOT NULL, UNIQUE, CHECK, REFERENCES). <a href="https://www.sqlite.org/lang_createtable.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>Datatypes in SQLite</em>. Os tipos de dado do SQLite. <a href="https://www.sqlite.org/datatype3.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>Command Line Shell for SQLite</em>. Explica os pedidos que começam com ponto, como <code>.tables</code> e <code>.mode box</code>. <a href="https://www.sqlite.org/cli.html">Ler a documentação</a> (em inglês).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-21.html">← Onde rodar, sem instalar nada</a><a href="capitulo-23.html">Guardar dados →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

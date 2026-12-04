@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tabela está arrumada? · Do Dado ao Banco</title>
+<meta name="description" content="Parte 3 · Do desenho às tabelas, Capítulo 19: A tabela está arrumada?. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="A tabela está arrumada? · Do Dado ao Banco">
+<meta property="og:description" content="Parte 3 · Do desenho às tabelas, Capítulo 19. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-19.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 3 · Do desenho às tabelas · Capítulo 19</span>
+<h1>A tabela está arrumada?</h1>
+<p>Até aqui, as tabelas nasceram de um croqui bem feito. Mas, na vida real, muita tabela nasce sem croqui nenhum: alguém abre uma planilha e vai criando colunas conforme a necessidade. Foi assim que a Vira-Página chegou ao caos do capítulo 3.</p>
+<p>Este capítulo ensina a fazer <strong>a vistoria</strong>: três testes, sempre na mesma ordem, que dizem se uma tabela está arrumada ou se vai dar problema. Os testes têm um nome que assusta, <strong>formas normais</strong>, mas cada um é uma pergunta só.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Vistoria. A palavra mais bonita da língua portuguesa.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ela fala isso de toda palavra que tem a ver com regra.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>4 palavras novas</strong>: anomalia, dependência, normalização e forma normal (com as três primeiras: 1FN, 2FN e 3FN).</p>
+</div>
+<h2 id="a-tabelona">19.1 A tabelona</h2>
+<p>Esta é uma tabela que um voluntário bem-intencionado fez numa planilha, antes de a Vira-Página conhecer bancos de dados:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>numero</strong></th>
+<th><strong>carteirinha</strong></th>
+<th><strong>nome_leitor</strong></th>
+<th><strong>telefones</strong></th>
+<th><strong>codigo_livro</strong></th>
+<th><strong>titulo</strong></th>
+<th><strong>editora</strong></th>
+<th><strong>cidade_editora</strong></th>
+<th><strong>data_saida</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>Ana Souza</td>
+<td>99999-0001, 3333-0001</td>
+<td>1024</td>
+<td>Dom Casmurro</td>
+<td>Editora Exemplo</td>
+<td>São Paulo</td>
+<td>2026-03-03</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1</td>
+<td>Ana Souza</td>
+<td>99999-0001, 3333-0001</td>
+<td>2001</td>
+<td>O Cortiço</td>
+<td>Editora Horizonte</td>
+<td>Vitória</td>
+<td>2026-04-15</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2</td>
+<td>Pedro Alves</td>
+<td>98888-0002</td>
+<td>1024</td>
+<td>Dom Casmurro</td>
+<td>Editora Exemplo</td>
+<td>São Paulo</td>
+<td>2026-05-20</td>
+</tr>
+</tbody>
+</table>
+<p>Parece prática: tudo numa tabela só. Mas olhe de perto e você vai reconhecer os problemas do capítulo 3.</p>
+<h2 id="os-três-sustos-as-anomalias">19.2 Os três sustos: as anomalias</h2>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: anomalia</strong></p>
+<p><strong>Anomalia</strong> é um <strong>susto</strong> que a tabela mal arrumada dá quando alguém tenta <strong>incluir</strong>, <strong>alterar</strong> ou <strong>apagar</strong> dados. “Anomalia” quer dizer “coisa fora do normal”.</p>
+</div>
+<p><strong>Susto ao incluir.</strong> A biblioteca recebeu um livro novo, que ninguém pegou ainda. Onde cadastrar? A tabelona só tem linhas de <strong>empréstimo</strong>: não dá para guardar um livro sem inventar um empréstimo falso.</p>
+<p><strong>Susto ao alterar.</strong> A Editora Exemplo se mudou para Campinas. É preciso trocar “São Paulo” em <strong>todas</strong> as linhas em que ela aparece. Se uma escapar, o banco passa a dizer duas cidades para a mesma editora: a <strong>inconsistência</strong> do capítulo 3.</p>
+<p><strong>Susto ao apagar.</strong> O Pedro devolveu o livro e a biblioteca decidiu apagar o empréstimo 3. Se essa fosse a única linha do Pedro, o banco esqueceria que ele existe, com nome e telefone. Apagar um empréstimo apagaria um leitor.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Três sustos. E todos com a mesma causa: informações de coisas diferentes morando na mesma linha.</p>
+</div>
+</div>
+<h2 id="quem-manda-em-quem-a-dependência">19.3 Quem manda em quem: a dependência</h2>
+<p>Para fazer a vistoria, você precisa de uma ideia só. Olhe a tabelona e pergunte: <strong>se eu souber a carteirinha, eu sei o nome do leitor?</strong> Sim: a carteirinha 1 é sempre a Ana. A carteirinha <strong>manda</strong> no nome.</p>
+<p><strong>Se eu souber o código do livro, eu sei o título?</strong> Sim: 1024 é sempre Dom Casmurro. O código <strong>manda</strong> no título.</p>
+<p><strong>Se eu souber a editora, eu sei a cidade dela?</strong> Sim: a Editora Exemplo é sempre de São Paulo. A editora <strong>manda</strong> na cidade.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: dependência</strong></p>
+<p>Uma coluna <strong>depende</strong> de outra quando, sabendo o valor da segunda, você <strong>sempre</strong> sabe o valor da primeira. Em português simples: <strong>quem manda em quem</strong>.</p>
+<p>“O nome depende da carteirinha”: a carteirinha manda no nome. Os livros chamam isso de <strong>dependência funcional</strong>.</p>
+</div>
+<p>A tabela arrumada segue um princípio simples: <strong>em cada tabela, quem manda é a chave</strong>. Todas as outras colunas devem depender da chave, e só dela.</p>
+<h2 id="os-três-testes">19.4 Os três testes</h2>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: normalização</strong></p>
+<p><strong>Normalização</strong> é o processo de <strong>arrumar</strong> uma tabela, passando por testes e dividindo-a em tabelas menores quando ela não passa. Cada teste se chama <strong>forma normal</strong>.</p>
+<p>Quem inventou a ideia foi o mesmo <strong>Edgar Codd</strong> do capítulo 6: a primeira forma normal aparece no artigo de 1970, e a segunda e a terceira, num trabalho de 1971.</p>
+</div>
+<h3 id="teste-1-primeira-forma-normal-1fn-cada-célula-um-valor-só">Teste 1 (primeira forma normal, 1FN): cada célula, um valor só</h3>
+<p><strong>Pergunta:</strong> existe alguma célula com <strong>lista</strong> de valores?</p>
+<p>Na tabelona, sim: a coluna <strong>telefones</strong> tem “99999-0001, 3333-0001”. Reprovada no teste 1.</p>
+<p><strong>Conserto:</strong> a lista sai e vira tabela própria, uma linha por valor. É o multivalorado do capítulo 17: tabela <strong>telefones</strong> (carteirinha, telefone).</p>
+<h3 id="teste-2-segunda-forma-normal-2fn-depender-da-chave-inteira">Teste 2 (segunda forma normal, 2FN): depender da chave inteira</h3>
+<p>Este teste só importa para tabelas cuja chave primária tem <strong>duas ou mais colunas</strong>.</p>
+<p><strong>Pergunta:</strong> alguma coluna depende de <strong>só um pedaço</strong> da chave?</p>
+<p>Veja esta tabela de notas, com chave (matricula, codigo_disciplina):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>matricula</strong></th>
+<th><strong>codigo_disciplina</strong></th>
+<th><strong>nome_aluno</strong></th>
+<th><strong>nota_final</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>101</td>
+<td>MAT</td>
+<td>Carla Dias</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>101</td>
+<td>HIS</td>
+<td>Carla Dias</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>nota_final</strong> depende do par inteiro (a Carla tem uma nota em cada disciplina): tudo bem. Mas o <strong>nome_aluno</strong> depende <strong>só da matrícula</strong>: Carla é Carla em qualquer disciplina. Reprovada no teste 2. E repare: o nome dela já está repetido.</p>
+<p><strong>Conserto:</strong> o que depende só de um pedaço vai para a tabela <strong>daquele pedaço</strong>. O nome vai para <strong>alunos</strong> (matricula, nome).</p>
+<h3 id="teste-3-terceira-forma-normal-3fn-nada-de-chefe-intermediário">Teste 3 (terceira forma normal, 3FN): nada de chefe intermediário</h3>
+<p><strong>Pergunta:</strong> alguma coluna depende de <strong>outra coluna que não é a chave</strong>?</p>
+<p>Na tabelona, a <strong>cidade_editora</strong> depende da <strong>editora</strong>, e não do número do empréstimo. A editora é uma “chefe intermediária” da cidade. Reprovada no teste 3.</p>
+<p><strong>Conserto:</strong> a coluna “chefe” e as que dependem dela vão para uma tabela própria: <strong>editoras</strong> (cnpj, nome, cidade). Na tabela original fica só a setinha.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: a frase dos três testes</strong></p>
+<p>Em 1983, o pesquisador William Kent resumiu as formas normais numa frase que todo estudante de banco de dados acaba decorando. Cada coluna que não é chave deve dizer algo sobre:</p>
+<ul>
+<li><strong>a chave</strong> (1FN, com um valor só em cada célula),</li>
+<li><strong>a chave inteira</strong> (2FN),</li>
+<li><strong>e nada além da chave</strong> (3FN).</li>
+</ul>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>“A chave, a chave inteira e nada além da chave.” Parece um juramento de casamento!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>É um juramento de tabela. Bem mais sério.</p>
+</div>
+</div>
+<h2 id="a-tabelona-depois-da-vistoria">19.5 A tabelona depois da vistoria</h2>
+<p>Aplicando os três consertos (e separando também leitores e livros, que tinham o mesmo problema da editora), a tabelona vira:</p>
+<ul>
+<li><strong>leitores</strong> (carteirinha, nome)</li>
+<li><strong>telefones</strong> (carteirinha, telefone)</li>
+<li><strong>editoras</strong> (cnpj, nome, cidade)</li>
+<li><strong>livros</strong> (codigo, titulo, cnpj_editora)</li>
+<li><strong>emprestimos</strong> (numero, codigo_livro, carteirinha, data_saida)</li>
+</ul>
+<p>Confira os três sustos:</p>
+<ul>
+<li><strong>Incluir</strong> um livro sem empréstimo? Agora sim: ele entra em livros.</li>
+<li><strong>Alterar</strong> a cidade da editora? Uma linha só, na tabela editoras.</li>
+<li><strong>Apagar</strong> um empréstimo? O leitor continua em leitores.</li>
+</ul>
+<p>E repare numa coisa muito bonita: são <strong>as mesmas tabelas</strong> que a receita do capítulo 17 produziu a partir do croqui. Não é coincidência.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Um croqui bem feito costuma gerar tabelas <strong>já normalizadas</strong>. A vistoria serve para duas coisas: <strong>conferir</strong> o seu trabalho e <strong>arrumar</strong> tabelas que nasceram sem croqui.</p>
+</div>
+<p>Existem formas normais além da terceira (a de Boyce-Codd, a quarta, a quinta), para casos mais raros. Para quase todos os bancos do dia a dia, passar nos três testes deste capítulo já é estar arrumado.</p>
+<h2 id="pegadinhas">19.6 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: “Mas o nome repetido é mais prático”</strong></p>
+<p>Na hora de ler, parece prático ver o nome do leitor ao lado de cada empréstimo. Mas o banco sabe <strong>juntar</strong> as tabelas na hora de mostrar (na Parte 4, você vai aprender). Guardar separado não é mostrar separado.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: confundir repetição de setinha com repetição de informação</strong></p>
+<p>A carteirinha 1 aparece em vários empréstimos. Isso <strong>não</strong> é problema: é a setinha, e ela é curtinha. Problema é repetir o <strong>nome</strong>, o <strong>telefone</strong>, a <strong>cidade</strong>: informações que mudam e precisam ser corrigidas em vários lugares.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: aplicar o teste 2 em tabela de chave simples</strong></p>
+<p>Se a chave primária tem <strong>uma</strong> coluna só, não existe “pedaço da chave”: a tabela passa automaticamente no teste 2. Vá direto ao teste 3.</p>
+</div>
+<h2 id="exercícios">19.7 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>Tabela <strong>pedidos</strong> (numero, nome_cliente, telefone_cliente, data). Chave: numero.</p>
+<ul>
+<li>Teste 1: nenhuma célula com lista. Passa.</li>
+<li>Teste 2: chave de uma coluna só. Passa.</li>
+<li>Teste 3: o <strong>telefone_cliente</strong> depende do <strong>cliente</strong>, não do pedido. Reprova.</li>
+<li>Conserto: <strong>clientes</strong> (codigo, nome, telefone) · <strong>pedidos</strong> (numero, codigo_cliente, data).</li>
+</ul>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>Tabela <strong>turmas</strong> (codigo, estilo, horario, nome_professor, telefone_professor). Chave: codigo.</p>
+<ul>
+<li>Teste 1: ________.</li>
+<li>Teste 2: passa, porque ________.</li>
+<li>Teste 3: ________ depende de ________. Conserto: ________.</li>
+</ul>
+<h3 id="exercício-3-sozinho">Exercício 3 (sozinho)</h3>
+<p>Tabela <strong>itens_pedido</strong> (numero_pedido, codigo_produto, quantidade, descricao_produto, preco_produto). Chave: (numero_pedido, codigo_produto).</p>
+<p>Faça os três testes e arrume.</p>
+<h3 id="exercício-4-os-sustos">Exercício 4 (os sustos)</h3>
+<p>Na tabela <strong>alunos_cursos</strong> (matricula, nome_aluno, codigo_curso, nome_curso, mensalidade_curso), dê um exemplo de cada susto: ao incluir, ao alterar e ao apagar.</p>
+<h2 id="gabarito-comentado">19.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. O nome_cliente também foi para clientes, porque depende do cliente, e não do pedido.</p>
+<p><strong>Exercício 2:</strong> Teste 1: <strong>passa</strong> (nenhuma lista). Teste 2: passa, porque <strong>a chave tem uma coluna só</strong>. Teste 3: <strong>nome_professor e telefone_professor</strong> dependem <strong>do professor</strong>, e não da turma. Conserto: <strong>professores</strong> (codigo, nome, telefone) · <strong>turmas</strong> (codigo, estilo, horario, codigo_professor).</p>
+<p><strong>Exercício 3:</strong> Teste 1: passa. Teste 2: <strong>descricao_produto</strong> e <strong>preco_produto</strong> dependem <strong>só do codigo_produto</strong> (um pedaço da chave). Reprova. A <strong>quantidade</strong> depende do par inteiro: fica. Conserto: <strong>produtos</strong> (codigo, descricao, preco) · <strong>itens_pedido</strong> (numero_pedido, codigo_produto, quantidade). Teste 3 nas duas: passam. Uma observação de quem trabalha com lojas: às vezes se guarda o <strong>preço do dia da venda</strong> em itens_pedido, porque o preço do produto muda com o tempo. Aí ele depende do par (é o preço <strong>daquele</strong> pedido), e está certo ficar ali.</p>
+<p><strong>Exercício 4:</strong> Incluir: não dá para cadastrar um curso novo sem nenhum aluno. Alterar: se a mensalidade de um curso subir, é preciso trocar em todas as linhas dos alunos desse curso. Apagar: se o único aluno de um curso sair, o banco esquece o curso e a mensalidade dele.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>Tabela mal arrumada dá <strong>três sustos</strong> (anomalias): ao incluir, ao alterar e ao apagar.</li>
+<li><strong>Dependência</strong> é “quem manda em quem”: sabendo a carteirinha, sei o nome.</li>
+<li><strong>Normalização</strong> é arrumar a tabela com testes, as <strong>formas normais</strong>, criadas por Codd (1970 e 1971).</li>
+<li><strong>1FN:</strong> cada célula, um valor só. <strong>2FN:</strong> depender da chave inteira. <strong>3FN:</strong> nada de chefe intermediário.</li>
+<li>A frase de Kent: <strong>a chave, a chave inteira e nada além da chave</strong>.</li>
+<li>Um croqui bem feito costuma gerar tabelas já normalizadas.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Chegou a hora de juntar tudo. No <strong>Capítulo 20: A biblioteca traduzida</strong>, o croqui completo da Vira-Página vira a planta completa: oito tabelas, todas as setinhas, o dicionário de dados inteiro e a vistoria final. É a planta que, na Parte 4, vai virar um banco de verdade.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>CODD, Edgar F.</strong> Further normalization of the data base relational model. <em>IBM Research Report</em> RJ909, 1971. Publicado depois em: RUSTIN, R. (org.). <em>Data Base Systems</em>. Englewood Cliffs: Prentice-Hall, 1972. É o trabalho que definiu a segunda e a terceira formas normais.</li>
+<li><strong>KENT, William.</strong> A simple guide to five normal forms in relational database theory. <em>Communications of the ACM</em>, v. 26, n. 2, p. 120-125, fev. 1983. Um guia curto e claro, de onde vem a frase sobre “a chave, a chave inteira e nada além da chave”.</li>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Traz a normalização com exemplos passo a passo, partindo de documentos e planilhas.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 14 apresenta as dependências funcionais e as formas normais, com as anomalias de inserção, exclusão e modificação.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-18.html">← Casos especiais nas tabelas</a><a href="capitulo-20.html">A biblioteca traduzida →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

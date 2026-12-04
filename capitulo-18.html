@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos especiais nas tabelas · Do Dado ao Banco</title>
+<meta name="description" content="Parte 3 · Do desenho às tabelas, Capítulo 18: Casos especiais nas tabelas. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Casos especiais nas tabelas · Do Dado ao Banco">
+<meta property="og:description" content="Parte 3 · Do desenho às tabelas, Capítulo 18. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-18.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 3 · Do desenho às tabelas · Capítulo 18</span>
+<h1>Casos especiais nas tabelas</h1>
+<p>Na Parte 2, os capítulos 12 e 13 trouxeram os casos especiais do croqui: a informação que mora na ligação, a entidade associativa, a entidade que se liga com ela mesma e a especialização. Cada um tem a sua tradução, e todas usam só as peças que você já conhece: tabela, coluna, chave primária e chave estrangeira.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Os casos especiais! Os meus casamentos mais complicados! Será que vão caber em tabelas?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Tudo cabe em tabela, Losângelo. Até você.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Este capítulo também <strong>não tem palavra nova</strong>. Ele aplica a receita do capítulo 17 a quatro situações especiais. Se alguma palavra parecer estranha, volte aos capítulos 12, 13, 15 e 16.</p>
+</div>
+<h2 id="o-atributo-que-mora-na-ligação">18.1 O atributo que mora na ligação</h2>
+<p>No capítulo 12, a <strong>nota final</strong> do aluno em cada disciplina morava no losango <strong>cursa</strong>, porque não é só do aluno nem só da disciplina. Na planta, a pergunta é: <strong>onde mora o losango?</strong> O atributo vai morar junto com ele.</p>
+<p><strong>Se a ligação é N:N</strong>, ela virou uma tabela (capítulo 17). O atributo vira <strong>mais uma coluna</strong> dessa tabela:</p>
+<p><strong>matriculas</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>matricula</strong></th>
+<th><strong>codigo_disciplina</strong></th>
+<th><strong>nota_final</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>101</td>
+<td>MAT</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>101</td>
+<td>HIS</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>102</td>
+<td>MAT</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Se a ligação é 1:N</strong>, ela virou uma setinha do lado do “muitos”. O atributo vai <strong>para o mesmo lado</strong>, ao lado da setinha. Exemplo: se cada livro tivesse uma editora e a biblioteca quisesse guardar o “ano do contrato com a editora”, essa coluna moraria em <strong>livros</strong>, junto com <strong>cnpj_editora</strong>.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>O atributo da ligação <strong>segue o losango</strong>: se o losango virou tabela, ele vira coluna da tabela; se o losango virou setinha, ele vira coluna ao lado da setinha.</p>
+</div>
+<h2 id="a-entidade-associativa-o-empréstimo">18.2 A entidade associativa: o Empréstimo</h2>
+<p>No capítulo 12, o <strong>Empréstimo</strong> virou entidade associativa por dois motivos: o mesmo par (Ana, Dom Casmurro) pode se repetir em datas diferentes, e o empréstimo precisa se ligar ao <strong>Voluntário</strong> que o registrou.</p>
+<p>Na planta, a entidade associativa vira <strong>uma tabela</strong>, como qualquer entidade. E aqui o primeiro motivo faz diferença: <strong>a chave primária não pode ser o par</strong> (carteirinha, codigo_livro), porque o par se repete. Por isso, no capítulo 16, a Vira-Página decidiu dar a cada empréstimo um <strong>número</strong> próprio, uma chave artificial.</p>
+<p><strong>emprestimos</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>numero</strong></th>
+<th><strong>codigo_livro</strong></th>
+<th><strong>carteirinha</strong></th>
+<th><strong>codigo_voluntario</strong></th>
+<th><strong>data_saida</strong></th>
+<th><strong>data_prevista</strong></th>
+<th><strong>data_devolucao</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1024</td>
+<td>1</td>
+<td>5</td>
+<td>2026-03-03</td>
+<td>2026-03-17</td>
+<td>2026-03-15</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2001</td>
+<td>1</td>
+<td>5</td>
+<td>2026-04-15</td>
+<td>2026-04-29</td>
+<td>(nulo)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>1024</td>
+<td>1</td>
+<td>5</td>
+<td>2026-10-01</td>
+<td>2026-10-15</td>
+<td>(nulo)</td>
+</tr>
+</tbody>
+</table>
+<p>Leia a tabela com calma:</p>
+<ul>
+<li><strong>numero</strong>: a chave primária. Cada empréstimo tem o seu.</li>
+<li><strong>codigo_livro</strong> e <strong>carteirinha</strong>: as duas setinhas da ligação original, uma para livros e outra para leitores. Nenhuma pode ser nula: todo empréstimo tem livro e leitor.</li>
+<li><strong>codigo_voluntario</strong>: a setinha da ligação <strong>registra</strong> (1:N, com o “muitos” do lado do empréstimo).</li>
+<li>As três <strong>datas</strong>: os atributos do empréstimo. A <strong>data_devolucao</strong> pode ser nula (capítulo 15).</li>
+</ul>
+<p>Repare nas linhas 1 e 5: o mesmo par (livro 1024, leitora 1), em datas diferentes. Com o <strong>numero</strong> como chave, não há problema nenhum.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>A Ana gosta MESMO do Dom Casmurro.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>E agora o banco consegue provar.</p>
+</div>
+</div>
+<h2 id="o-autorrelacionamento-leitor-indica-leitor">18.3 O autorrelacionamento: Leitor indica Leitor</h2>
+<p>No capítulo 13, um leitor podia indicar outros leitores, e cada leitor era indicado por <strong>no máximo um</strong>. É uma ligação <strong>1:N</strong> em que os dois lados são a <strong>mesma tabela</strong>.</p>
+<p>A receita do 1:N não muda: a setinha mora do lado do “muitos” (os indicados). Só que o lado do “muitos” é a própria tabela leitores. Então a setinha aponta… <strong>para a mesma tabela</strong>.</p>
+<p><strong>leitores</strong> (com a coluna nova)</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>carteirinha</strong></th>
+<th><strong>nome</strong></th>
+<th><strong>indicado_por</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ana Souza</td>
+<td>(nulo)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Pedro Alves</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Carla Dias</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Leitura: o Pedro foi indicado pela leitora de carteirinha 1, a Ana. A Carla também. A Ana chegou sozinha: a célula dela fica nula.</p>
+<p>O nome da coluna é muito importante aqui. “carteirinha_leitor” não diria nada, porque <strong>toda</strong> a tabela é de leitores. O nome tem que contar o <strong>papel</strong> (capítulo 13): <strong>indicado_por</strong>.</p>
+<p><strong>E se o autorrelacionamento for N:N?</strong> Como as disciplinas que são pré-requisito de outras (capítulo 13): vira uma tabela de ligação, com <strong>duas setinhas para a mesma tabela</strong>, cada uma com o nome do seu papel.</p>
+<p><strong>pre_requisitos</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>codigo_disciplina</strong></th>
+<th><strong>codigo_pre_requisito</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CALC2</td>
+<td>CALC1</td>
+</tr>
+<tr class="even">
+<td>FIS2</td>
+<td>CALC1</td>
+</tr>
+<tr class="odd">
+<td>FIS2</td>
+<td>FIS1</td>
+</tr>
+</tbody>
+</table>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma setinha que sai da tabela e volta para ela mesma! É um bumerangue de amor!</p>
+</div>
+</div>
+<h2 id="a-especialização-item-do-acervo-livro-e-revista">18.4 A especialização: Item do acervo, Livro e Revista</h2>
+<p>No capítulo 13, <strong>Item do acervo</strong> (código, título) se especializava em <strong>Livro</strong> (autor) e <strong>Revista</strong> (edição). Aqui não existe receita única: existem <strong>três jeitos</strong> de traduzir, e cada um tem vantagens.</p>
+<h3 id="jeito-1-uma-tabela-só-com-uma-coluna-tipo">Jeito 1: uma tabela só, com uma coluna “tipo”</h3>
+<p><strong>itens</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>codigo</strong></th>
+<th><strong>titulo</strong></th>
+<th><strong>tipo</strong></th>
+<th><strong>autor</strong></th>
+<th><strong>edicao</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1024</td>
+<td>Dom Casmurro</td>
+<td>livro</td>
+<td>Machado de Assis</td>
+<td>(nulo)</td>
+</tr>
+<tr class="even">
+<td>5001</td>
+<td>Revista Ciência Hoje</td>
+<td>revista</td>
+<td>(nulo)</td>
+<td>412</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vantagem:</strong> simples, uma tabela só, um losango de empréstimo só. <strong>Desvantagem:</strong> colunas que ficam sempre nulas (o autor da revista, a edição do livro). Bom quando os tipos têm <strong>poucos</strong> atributos próprios.</p>
+<h3 id="jeito-2-uma-tabela-para-o-geral-e-uma-para-cada-tipo">Jeito 2: uma tabela para o geral e uma para cada tipo</h3>
+<p><strong>itens</strong> (codigo, titulo) · <strong>livros</strong> (codigo, autor) · <strong>revistas</strong> (codigo, edicao)</p>
+<p>Nas tabelas livros e revistas, o <strong>codigo</strong> é, ao mesmo tempo, a chave primária e uma chave estrangeira para itens: a setinha diz “eu sou o item tal”. <strong>Vantagem:</strong> é a tradução mais fiel ao croqui, e não sobra célula vazia. <strong>Desvantagem:</strong> para ver tudo de um livro, é preciso juntar duas tabelas (na Parte 4, você vai aprender a fazer isso).</p>
+<h3 id="jeito-3-só-as-tabelas-dos-tipos">Jeito 3: só as tabelas dos tipos</h3>
+<p><strong>livros</strong> (codigo, titulo, autor) · <strong>revistas</strong> (codigo, titulo, edicao)</p>
+<p><strong>Vantagem:</strong> cada tabela tem tudo do seu tipo. <strong>Desvantagem:</strong> o código e o título se repetem nas duas tabelas, e o empréstimo precisaria de duas setinhas (uma para livros, outra para revistas). Só funciona bem se a especialização for <strong>total</strong> (todo item é livro ou revista).</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: como escolher</strong></p>
+<ul>
+<li>Poucos atributos próprios? <strong>Jeito 1</strong> (uma tabela com “tipo”).</li>
+<li>Muitos atributos ou ligações próprias? <strong>Jeito 2</strong> (geral + tipos).</li>
+<li>Tipos que nunca se misturam e quase nada em comum? <strong>Jeito 3</strong> (só os tipos).</li>
+</ul>
+<p>Os três estão certos. O que importa é escolher pensando no uso e <strong>anotar a escolha</strong> no dicionário de dados.</p>
+</div>
+<p>No croqui final da Vira-Página (capítulo 14), a especialização não entrou: a biblioteca ainda não recebe revistas. Mas, no dia em que receber, você já sabe três jeitos de fazer.</p>
+<h2 id="pegadinhas">18.5 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: o par como chave quando o par repete</strong></p>
+<p>Usar (carteirinha, codigo_livro) como chave primária de emprestimos. No segundo empréstimo do Dom Casmurro para a Ana, a Dona Íntegra recusa: “par repetido”. Se o par pode repetir, use uma chave artificial.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: autorrelacionamento com nome genérico</strong></p>
+<p>Uma coluna <strong>carteirinha2</strong> em leitores. Ninguém sabe o que ela quer dizer. Use o papel: <strong>indicado_por</strong>.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: o atributo da ligação numa das entidades</strong></p>
+<p>Colocar <strong>nota_final</strong> na tabela alunos. O aluno tem uma nota em cada disciplina: uma célula não guarda todas. O atributo segue o losango.</p>
+</div>
+<h2 id="exercícios">18.6 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>Croqui: <strong>Cliente</strong> (código, nome) <strong>(0,n)</strong> ◇ compra ◇ <strong>(1,n) Produto</strong> (código, descrição), com o atributo <strong>quantidade</strong> no losango.</p>
+<p>N:N → tabela <strong>compras</strong> (codigo_cliente FK, codigo_produto FK, <strong>quantidade</strong>; PK o par).</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>Croqui: <strong>Funcionário</strong> (matrícula, nome) com o autorrelacionamento <strong>supervisiona</strong>, papéis <strong>supervisor (0,1)</strong> e <strong>supervisionado (0,n)</strong>.</p>
+<p>Tabela <strong>funcionarios</strong> (matricula PK, nome, ________ FK para ________). Essa coluna pode ser nula? ________, porque ________.</p>
+<h3 id="exercício-3-sozinho-associativa">Exercício 3 (sozinho: associativa)</h3>
+<p>Croqui: <strong>Compra</strong> é entidade associativa entre Cliente e Produto (o mesmo cliente compra o mesmo produto várias vezes), com os atributos <strong>data</strong> e <strong>quantidade</strong>, e ligada a <strong>Vendedor</strong> (código, nome) por <strong>atende</strong> (cada compra tem um vendedor).</p>
+<p>Faça a planta: tabelas, chaves primárias, chaves estrangeiras e o que pode ser nulo.</p>
+<h3 id="exercício-4-especialização">Exercício 4 (especialização)</h3>
+<p>Croqui: <strong>Animal</strong> (código, nome) especializado em <strong>Cão</strong> (porte) e <strong>Gato</strong> (sai de casa). Especialização total e exclusiva.</p>
+<p>Escreva as tabelas pelos jeitos 1 e 2. Qual você escolheria para uma clínica pequena? Por quê?</p>
+<h2 id="gabarito-comentado">18.7 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. A quantidade seguiu o losango, que virou a tabela compras.</p>
+<p><strong>Exercício 2:</strong> funcionarios (matricula PK, nome, <strong>supervisor</strong> FK para <strong>funcionarios</strong>). Pode ser nula? <strong>Sim</strong>, porque o diretor não tem supervisor (o mínimo é 0). Nomes como <strong>matricula_supervisor</strong> também são ótimos: contam o papel.</p>
+<p><strong>Exercício 3:</strong> <strong>clientes</strong> (codigo PK, nome) · <strong>produtos</strong> (codigo PK, descricao) · <strong>vendedores</strong> (codigo PK, nome) · <strong>compras</strong> (<strong>numero</strong> PK, codigo_cliente FK, codigo_produto FK, codigo_vendedor FK, data, quantidade). Nenhuma coluna de compras pode ser nula. A chave é o <strong>numero</strong> porque o par cliente-produto se repete.</p>
+<p><strong>Exercício 4:</strong> Jeito 1: <strong>animais</strong> (codigo, nome, tipo, porte, sai_de_casa), com porte nulo para gatos e sai_de_casa nulo para cães. Jeito 2: <strong>animais</strong> (codigo, nome) · <strong>caes</strong> (codigo PK FK, porte) · <strong>gatos</strong> (codigo PK FK, sai_de_casa). Para uma clínica pequena, o <strong>jeito 1</strong> costuma bastar: só há um atributo próprio de cada lado, e uma tabela só é mais simples de usar. Se você escolheu o 2 e justificou com “quero evitar células vazias”, também está certo.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>O <strong>atributo da ligação</strong> segue o losango: vira coluna da tabela de ligação (N:N) ou fica ao lado da setinha (1:N).</li>
+<li>A <strong>entidade associativa</strong> vira tabela. Se o par pode repetir, ela ganha <strong>chave artificial</strong> (o <strong>numero</strong> do empréstimo).</li>
+<li><strong>Autorrelacionamento 1:N</strong>: setinha que aponta para a própria tabela, com o nome do <strong>papel</strong> (indicado_por).</li>
+<li><strong>Autorrelacionamento N:N</strong>: tabela de ligação com duas setinhas para a mesma tabela.</li>
+<li><strong>Especialização</strong>: três jeitos (uma tabela com “tipo”; geral + tipos; só os tipos). Escolha pelo uso e anote no dicionário.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Você já sabe fazer tabelas a partir do croqui. Mas e quando alguém entrega uma tabela <strong>pronta</strong>, feita sem croqui, e pergunta se ela está boa? No <strong>Capítulo 19: A tabela está arrumada?</strong>, você vai aprender três testes simples, as <strong>formas normais</strong>, para descobrir se uma tabela vai causar os problemas do capítulo 3.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Mostra a tradução da entidade associativa, do autorrelacionamento e as alternativas para a generalização/especialização.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 9 traz as opções de mapeamento da especialização para tabelas (várias tabelas com ou sem a superclasse, ou uma tabela só com um atributo de tipo).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-17.html">← A receita de tradução</a><a href="capitulo-19.html">A tabela está arrumada? →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

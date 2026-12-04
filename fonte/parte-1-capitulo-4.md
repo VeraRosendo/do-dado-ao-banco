@@ -157,7 +157,7 @@ Parece grego? Calma. Vamos ler esse pedido **palavra por palavra**, do jeitinho 
 | `WHERE` | ONDE | Aqui significa "somente nas linhas em que" |
 | `carteirinha` | (coluna) | A coluna carteirinha |
 | `=` | IGUAL A | Sinal de comparação |
-| `1` | (valor) | O número da carteirinha da Maria |
+| `1` | (valor) | O número da carteirinha da Ana |
 | `;` | (ponto final) | Fim do pedido |
 
 **Passo 2: a frase inteira, ao pé da letra**
@@ -166,7 +166,7 @@ Parece grego? Calma. Vamos ler esse pedido **palavra por palavra**, do jeitinho 
 
 **Passo 3: em português do dia a dia**
 
-> Mostre todos os empréstimos da Maria.
+> Mostre todos os empréstimos da Ana.
 
 ::: {.fala .dado}
 Ué, mas é só isso? Eu achei que ia precisar de calculadora!

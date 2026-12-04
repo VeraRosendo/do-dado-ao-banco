@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onde rodar, sem instalar nada · Do Dado ao Banco</title>
+<meta name="description" content="Parte 4 · O banco ganha vida, Capítulo 21: Onde rodar, sem instalar nada. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Onde rodar, sem instalar nada · Do Dado ao Banco">
+<meta property="og:description" content="Parte 4 · O banco ganha vida, Capítulo 21. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-21.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 4 · O banco ganha vida · Capítulo 21</span>
+<h1>Onde rodar, sem instalar nada</h1>
+<p>Chegou a obra. O croqui (Parte 2) virou planta (Parte 3), e agora a planta vai virar <strong>um banco de dados de verdade</strong>, funcionando no computador. Para isso, você vai conversar com a Dona Íntegra na língua dela, o <strong>SQL</strong>, que você espiou no capítulo 4.</p>
+<p>E a melhor notícia: <strong>não precisa instalar nada</strong>. Basta um navegador.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Finalmente alguém vai falar comigo direito. Sem retângulos, sem losangos. Só frases claras e com ponto e vírgula no fim.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ponto e vírgula? Eu nunca sei onde se põe isso nem em português!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Aqui é fácil: sempre no fim de cada pedido. Sempre.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>4 palavras novas</strong>: comando, SQL, SQLite e comentário. E vai rodar o seu primeiro comando de verdade.</p>
+</div>
+<h2 id="a-língua-da-dona-íntegra">21.1 A língua da Dona Íntegra</h2>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: SQL</strong></p>
+<p><strong>SQL</strong> é a língua usada para <strong>conversar com bancos de dados relacionais</strong>: criar tabelas, guardar dados, fazer perguntas e corrigir o que estiver errado. Fala-se “ésse-quê-éle” ou, à moda americana, “síquel”.</p>
+<p>O nome vem do inglês <strong><em>Structured Query Language</em></strong>: “linguagem estruturada de consultas”.</p>
+</div>
+<p>O SQL nasceu na IBM, no começo dos anos 1970, pelas mãos de <strong>Donald Chamberlin</strong> e <strong>Raymond Boyce</strong>, colegas do Codd do capítulo 6. Eles queriam uma língua que parecesse inglês, para que qualquer pessoa conseguisse fazer perguntas ao banco sem precisar ser programadora. A primeira versão, de 1974, se chamava <strong>SEQUEL</strong>; depois, o nome encurtou para SQL. Desde 1986, o SQL é um <strong>padrão oficial</strong>, mantido hoje pela ISO (a organização internacional de normas): por isso, quem aprende SQL num banco consegue usar, com poucas adaptações, quase todos os outros.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: comando</strong></p>
+<p><strong>Comando</strong> é <strong>um pedido completo</strong> feito ao banco, em SQL. Ele sempre termina com <strong>ponto e vírgula</strong> ( ; ).</p>
+<p>Exemplo: <code>SELECT * FROM emprestimos WHERE carteirinha = 1;</code> é um comando.</p>
+</div>
+<h3 id="como-vamos-ler-cada-comando">Como vamos ler cada comando</h3>
+<p>Você já conhece o método do capítulo 4. Ele vale para <strong>todo comando novo</strong> desta parte, sempre em três passos:</p>
+<ol type="1">
+<li><strong>Palavra por palavra:</strong> uma tabela com cada pedacinho do comando (inclusive a pontuação), a tradução literal e a função.</li>
+<li><strong>A frase inteira, ao pé da letra:</strong> o comando “traduzido” na mesma ordem, com as palavras do SQL em MAIÚSCULAS.</li>
+<li><strong>Em português do dia a dia:</strong> o que o comando quer dizer, numa frase comum.</li>
+</ol>
+<p>Nas tabelas palavra por palavra, os nomes que <strong>nós</strong> escolhemos aparecem marcados: <strong>(tabela)</strong>, <strong>(coluna)</strong> ou <strong>(valor)</strong>. Tudo o que não está marcado é palavra do SQL, que nunca muda.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Tradução palavra por palavra! Finalmente uma aula feita para o meu cérebro.</p>
+</div>
+</div>
+<h2 id="o-programa-sqlite">21.2 O programa: SQLite</h2>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: SQLite</strong></p>
+<p><strong>SQLite</strong> é um <strong>SGBD</strong> (o “programa que é a Dona Íntegra”, do capítulo 4) pequeno, gratuito e de domínio público. Ele guarda o banco inteiro num arquivo só e não precisa de servidor. Você viu no capítulo 4 que ele está dentro de bilhões de aparelhos, inclusive, muito provavelmente, no seu celular.</p>
+</div>
+<p>Escolhemos o SQLite por três motivos: é gratuito, fala SQL padrão e tem uma versão oficial que <strong>roda dentro do navegador</strong>, sem instalar nada.</p>
+<h2 id="o-lugar-sqlite-fiddle">21.3 O lugar: SQLite Fiddle</h2>
+<p>O próprio projeto SQLite mantém uma página chamada <strong>SQLite Fiddle</strong> (“fiddle” é algo como “mexer, brincar com”): <a href="https://sqlite.org/fiddle">sqlite.org/fiddle</a>. Ela é uma aplicação que roda, no navegador, o mesmo programa de linha de comando do SQLite, e funciona como ele.</p>
+<p><strong>Como usar:</strong></p>
+<ol type="1">
+<li>Abra <a href="https://sqlite.org/fiddle">sqlite.org/fiddle</a> num <strong>computador</strong> (veja o aviso abaixo).</li>
+<li>Você vai ver duas áreas: uma para <strong>escrever</strong> os comandos (em cima) e outra onde aparecem as <strong>respostas</strong> (embaixo).</li>
+<li>Escreva o comando na área de cima.</li>
+<li>Clique no botão <strong>Run</strong> (“executar”, em inglês).</li>
+<li>Leia a resposta embaixo.</li>
+</ol>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Dois avisos importantes</strong></p>
+<p><strong>Use um computador.</strong> O SQLite Fiddle não foi pensado para celular. Os próprios participantes do fórum do SQLite relatam que, em alguns celulares, a página abre, mas os botões não funcionam.</p>
+<p><strong>O banco some quando você fecha a página.</strong> O banco do Fiddle fica só na memória, a não ser que você use uma opção de armazenamento permanente. Por isso, <strong>guarde os seus comandos num arquivo de texto</strong> (no Bloco de Notas, por exemplo). Para recomeçar, é só colar tudo de novo e clicar em Run. No capítulo 26, você vai receber o arquivo completo da Vira-Página, pronto para colar.</p>
+</div>
+<h2 id="três-linhas-que-vão-em-todo-começo">21.4 Três linhas que vão em todo começo</h2>
+<p>Antes de qualquer coisa, cole estas três linhas e clique em Run:</p>
+<pre><code>.mode box
+PRAGMA foreign_keys = ON;
+SELECT &#39;Olá, Vira-Página!&#39;;</code></pre>
+<p><strong>Linha 1: <code>.mode box</code>.</strong> Esta linha <strong>não é SQL</strong>: é um pedido ao programa (repare que ela começa com ponto e não termina com ponto e vírgula). Ela diz: “mostre as respostas desenhadas em caixinhas”, como tabelas. Fica muito mais fácil de ler.</p>
+<p><strong>Linha 2: <code>PRAGMA foreign_keys = ON;</code>.</strong> Lembra da integridade referencial (capítulo 16), a regra que impede setinha apontando para o nada? No SQLite, essa conferência vem desligada de fábrica, por compatibilidade com versões antigas. Ela precisa ser ligada a cada conexão, com o comando PRAGMA foreign_keys = ON; Sem esta linha, a Dona Íntegra fica de folga e deixa passar setinhas para o nada.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PRAGMA</code></td>
+<td>(ajuste)</td>
+<td>Palavra do SQLite para mudar uma configuração</td>
+</tr>
+<tr class="even">
+<td><code>foreign_keys</code></td>
+<td>chaves estrangeiras</td>
+<td>O nome da configuração</td>
+</tr>
+<tr class="odd">
+<td><code>=</code></td>
+<td>IGUAL A</td>
+<td>Aqui quer dizer “passa a ser”</td>
+</tr>
+<tr class="even">
+<td><code>ON</code></td>
+<td>LIGADO</td>
+<td>O novo valor</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal: AJUSTE chaves estrangeiras IGUAL A LIGADO.</p>
+<p>Em português do dia a dia: <strong>Dona Íntegra, comece a conferir as setinhas.</strong></p>
+<p><strong>Linha 3: o primeiro SELECT.</strong> É o seu “alô” para o banco.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SELECT</code></td>
+<td>SELECIONE</td>
+<td>Ordem para mostrar algo</td>
+</tr>
+<tr class="even">
+<td><code>'Olá, Vira-Página!'</code></td>
+<td>(valor)</td>
+<td>Um texto; as <strong>aspas simples</strong> dizem “isto é texto”</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal: SELECIONE ‘Olá, Vira-Página!’.</p>
+<p>Em português do dia a dia: <strong>mostre este texto.</strong></p>
+<p>Resposta:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>‘Olá, Vira-Página!’</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Olá, Vira-Página!</td>
+</tr>
+</tbody>
+</table>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Olá. Muito prazer. Agora, sim, estamos conversando.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: as aspas</strong></p>
+<p>No SQL, <strong>texto vai entre aspas simples</strong>: ‘Vila Nova’, ‘Ana Souza’. <strong>Número vai sem aspas</strong>: 1, 2019. Nomes de tabelas e colunas também vão <strong>sem aspas</strong>.</p>
+</div>
+<h2 id="comentários-bilhetinhos-que-o-banco-ignora">21.5 Comentários: bilhetinhos que o banco ignora</h2>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: comentário</strong></p>
+<p><strong>Comentário</strong> é um <strong>bilhete para gente</strong>, escrito no meio dos comandos, que o banco <strong>ignora</strong>. No SQL, ele começa com <strong>dois tracinhos</strong> ( <code>--</code> ) e vai até o fim da linha.</p>
+</div>
+<pre><code>-- Isto é um comentário. O banco não lê.
+SELECT &#39;Olá de novo!&#39;; -- comentário no fim da linha também vale</code></pre>
+<p>Use comentários à vontade para explicar o que cada comando faz. A pessoa que mais vai agradecer é você mesma, daqui a um mês.</p>
+<h2 id="pegadinhas">21.6 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: esquecer o ponto e vírgula</strong></p>
+<p>Sem ele, o banco acha que o comando ainda não acabou e fica esperando o resto. Se nada acontece quando você clica em Run, procure o ponto e vírgula que falta.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: aspas curvas</strong></p>
+<p>Editores de texto como o Word trocam as aspas retas ( ’ ) por aspas curvas ( ‘ ’ ), e o SQL não entende as curvas. Escreva os comandos no Bloco de Notas ou direto no Fiddle.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: esquecer o PRAGMA</strong></p>
+<p>Sem <code>PRAGMA foreign_keys = ON;</code>, o SQLite aceita, sem reclamar, um empréstimo para um leitor que não existe. Ele vai na primeira linha. Sempre.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: maiúsculas e minúsculas</strong></p>
+<p>As palavras do SQL funcionam tanto em maiúsculas quanto em minúsculas (<code>select</code> funciona igual a <code>SELECT</code>). Nesta apostila, escrevemos <strong>as palavras do SQL em MAIÚSCULAS</strong> e <strong>os nossos nomes em minúsculas</strong>, só para os olhos separarem uma coisa da outra.</p>
+</div>
+<h2 id="exercícios">21.7 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>Comando: <code>SELECT 'Dado', 'Losângelo', 'Dona Íntegra';</code></p>
+<p>Leitura literal: SELECIONE ‘Dado’, ‘Losângelo’, ‘Dona Íntegra’. Em português: mostre estes três textos. Resposta: uma linha com três colunas, uma para cada nome. A vírgula separa as coisas que se quer mostrar.</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>Comando: <code>SELECT 2 + 2;</code></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SELECT</code></td>
+<td>________</td>
+<td>Ordem para mostrar algo</td>
+</tr>
+<tr class="even">
+<td><code>2 + 2</code></td>
+<td>(valor)</td>
+<td>Uma conta; sem aspas, porque é ________</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>________</td>
+<td>________</td>
+</tr>
+</tbody>
+</table>
+<p>Rode no Fiddle. Qual é a resposta?</p>
+<h3 id="exercício-3-sozinho">Exercício 3 (sozinho)</h3>
+<p>Rode estes dois comandos e explique por que as respostas são diferentes: <code>SELECT 2 + 2;</code> e <code>SELECT '2 + 2';</code></p>
+<h3 id="exercício-4-caça-ao-erro">Exercício 4 (caça ao erro)</h3>
+<p>O Dado tentou: <code>SELECT ‘Olá’</code> e nada funcionou. Encontre os dois erros.</p>
+<h2 id="gabarito-comentado">21.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que cada nome tem aspas simples próprias.</p>
+<p><strong>Exercício 2:</strong> SELECIONE; sem aspas porque é <strong>número</strong> (uma conta); (ponto final), fim do comando. Resposta: <strong>4</strong>.</p>
+<p><strong>Exercício 3:</strong> sem aspas, <code>2 + 2</code> é uma <strong>conta</strong>: o banco calcula e mostra <strong>4</strong>. Com aspas, <code>'2 + 2'</code> é <strong>texto</strong>: o banco mostra exatamente o que está escrito, “2 + 2”. As aspas mudam tudo.</p>
+<p><strong>Exercício 4:</strong> 1) As aspas são <strong>curvas</strong> ( ‘ ’ ): troque por aspas retas ( ’ ). 2) Falta o <strong>ponto e vírgula</strong> no fim.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>SQL</strong> é a língua dos bancos relacionais, criada na IBM nos anos 1970 (primeiro como SEQUEL) e padronizada desde 1986.</li>
+<li><strong>Comando</strong> é um pedido completo, sempre terminado em <strong>ponto e vírgula</strong>.</li>
+<li><strong>SQLite</strong> é o SGBD gratuito que vamos usar, no navegador, pelo <strong>SQLite Fiddle</strong> (<a href="https://sqlite.org/fiddle">sqlite.org/fiddle</a>), de preferência num computador.</li>
+<li>Toda sessão começa com <code>.mode box</code> e <strong><code>PRAGMA foreign_keys = ON;</code></strong> (que liga a conferência das setinhas).</li>
+<li><strong>Texto entre aspas simples; número sem aspas.</strong></li>
+<li><strong>Comentário</strong> começa com <code>--</code> e o banco ignora.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>O Fiddle está aberto e a Dona Íntegra está acordada. No <strong>Capítulo 22: Criar as tabelas</strong>, a planta do capítulo 20 vai virar oito tabelas de verdade, com chaves, setinhas e regras, usando o comando <strong>CREATE TABLE</strong>.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>SQLITE.</strong> <em>SQLite Fiddle</em>. A página oficial para rodar o SQLite no navegador. <a href="https://sqlite.org/fiddle">Abrir o Fiddle</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>SQLite Foreign Key Support</em>. Explica que a conferência das chaves estrangeiras vem desligada e como ligá-la. <a href="https://www.sqlite.org/foreignkeys.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>CHAMBERLIN, Donald D.; BOYCE, Raymond F.</strong> SEQUEL: a structured English query language. In: <em>Proceedings of the 1974 ACM SIGFIDET Workshop on Data Description, Access and Control</em>. Ann Arbor: ACM, 1974. p. 249-264. O artigo que apresentou a língua que viria a ser o SQL.</li>
+<li><strong>INTERNATIONAL ORGANIZATION FOR STANDARDIZATION.</strong> <em>ISO/IEC 9075: Information technology, Database languages SQL</em>. É a norma internacional que define o SQL.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-20.html">← A biblioteca traduzida</a><a href="capitulo-22.html">Criar as tabelas →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

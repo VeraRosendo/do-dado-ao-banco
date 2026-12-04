@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A biblioteca funcionando · Do Dado ao Banco</title>
+<meta name="description" content="Parte 4 · O banco ganha vida, Capítulo 26: A biblioteca funcionando. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="A biblioteca funcionando · Do Dado ao Banco">
+<meta property="og:description" content="Parte 4 · O banco ganha vida, Capítulo 26. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-26.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 4 · O banco ganha vida · Capítulo 26</span>
+<h1>A biblioteca funcionando</h1>
+<p>Lá no capítulo 1, o Dado chegou correndo com um “4” na placa e ninguém sabia o que aquele número queria dizer. Vinte e cinco capítulos depois, a Biblioteca Comunitária Vira-Página tem um banco de dados de verdade: oito tabelas, sete setinhas, regras que se defendem sozinhas e respostas para qualquer pergunta.</p>
+<p>Neste último capítulo, você vai montar o banco inteiro de uma vez, ensinar à Dona Íntegra a regra mais esperta da biblioteca e fazer as perguntas que a coordenação faz todos os dias.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>O último capítulo! Eu não trouxe lenço suficiente.</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Ninguém chora antes de rodar o script.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>3 coisas novas</strong>: o <strong>script</strong> (o arquivo com todos os comandos), o <strong>índice</strong> (com o comando CREATE UNIQUE INDEX) e a <strong>subconsulta</strong> (uma pergunta dentro de outra). E vai usar a função <strong>date(‘now’)</strong>, que diz a data de hoje.</p>
+</div>
+<h2 id="o-banco-inteiro-num-arquivo-só">26.1 O banco inteiro num arquivo só</h2>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: script</strong></p>
+<p><strong>Script</strong> é um <strong>arquivo de texto com vários comandos</strong>, na ordem certa, para serem rodados de uma vez. É a receita inteira escrita num papel só.</p>
+</div>
+<p>O script completo da Vira-Página está no site da apostila, pronto para usar: <a href="https://do-dado-ao-banco.vercel.app/sql/viragina.txt">do-dado-ao-banco.vercel.app/sql/viragina.txt</a> (a mesma coisa, com a extensão própria de SQL, está em <a href="https://do-dado-ao-banco.vercel.app/sql/viragina.sql">viragina.sql</a>, para baixar). Ele tem, nesta ordem:</p>
+<ol type="1">
+<li>o <code>PRAGMA foreign_keys = ON;</code> (capítulo 21);</li>
+<li>as oito tabelas (capítulo 22);</li>
+<li>a regra esperta deste capítulo (seção 26.2);</li>
+<li>todos os dados de exemplo (capítulo 23).</li>
+</ol>
+<p><strong>Como usar:</strong> abra o link, selecione tudo (Ctrl+A), copie (Ctrl+C), abra o <a href="https://sqlite.org/fiddle">SQLite Fiddle</a>, cole (Ctrl+V) na área de cima, acrescente <code>.mode box</code> na primeira linha e clique em <strong>Run</strong>. Em um segundo, a Vira-Página inteira está de pé.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Um segundo? Eu levei vinte e cinco capítulos!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>E foram esses vinte e cinco capítulos que fizeram o segundo funcionar.</p>
+</div>
+</div>
+<h2 id="a-regra-mais-esperta-um-livro-não-sai-duas-vezes">26.2 A regra mais esperta: um livro não sai duas vezes</h2>
+<p>No capítulo 20, ficou anotada no dicionário uma regra que nenhuma coluna sozinha conseguia cobrar: <strong>o mesmo livro não pode ter dois empréstimos em aberto ao mesmo tempo</strong>. Afinal, um exemplar não pode estar na mão de duas pessoas.</p>
+<p>Repare que <strong>não dá</strong> para simplesmente proibir que o código do livro se repita em emprestimos: o Dom Casmurro 1024 <strong>já saiu três vezes</strong> (em março, maio e outubro), e isso é normal. O que não pode é repetir <strong>entre os empréstimos abertos</strong>, os que têm a devolução vazia.</p>
+<p>Para isso, o SQLite tem uma ferramenta chamada <strong>índice</strong>.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: índice</strong></p>
+<p><strong>Índice</strong> é uma lista organizada que o banco monta <strong>por fora</strong> da tabela para achar as linhas mais depressa, como o índice remissivo no fim de um livro. Um índice <strong>UNIQUE</strong> (“único”) tem um poder a mais: ele <strong>não deixa</strong> o mesmo valor aparecer duas vezes.</p>
+</div>
+<p>E o pulo do gato: o índice pode valer <strong>só para algumas linhas</strong>, as que cumprem uma condição.</p>
+<pre><code>CREATE UNIQUE INDEX livro_fora_unico
+ON emprestimos (codigo_livro)
+WHERE data_devolucao IS NULL;</code></pre>
+<p><strong>Passo 1: palavra por palavra</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CREATE</code></td>
+<td>CRIE</td>
+<td>Ordem para construir algo novo</td>
+</tr>
+<tr class="even">
+<td><code>UNIQUE</code></td>
+<td>ÚNICO</td>
+<td>Regra: não pode haver repetição</td>
+</tr>
+<tr class="odd">
+<td><code>INDEX</code></td>
+<td>ÍNDICE</td>
+<td>O que será construído</td>
+</tr>
+<tr class="even">
+<td><code>livro_fora_unico</code></td>
+<td>(nome)</td>
+<td>O nome que nós demos à regra</td>
+</tr>
+<tr class="odd">
+<td><code>ON</code></td>
+<td>EM</td>
+<td>Em qual tabela</td>
+</tr>
+<tr class="even">
+<td><code>emprestimos</code></td>
+<td>(tabela)</td>
+<td>A tabela de empréstimos</td>
+</tr>
+<tr class="odd">
+<td><code>(codigo_livro)</code></td>
+<td>(coluna)</td>
+<td>A coluna que não pode repetir</td>
+</tr>
+<tr class="even">
+<td><code>WHERE</code></td>
+<td>ONDE</td>
+<td>“Somente nas linhas em que”</td>
+</tr>
+<tr class="odd">
+<td><code>data_devolucao</code></td>
+<td>(coluna)</td>
+<td>A data de devolução</td>
+</tr>
+<tr class="even">
+<td><code>IS NULL</code></td>
+<td>É NULO</td>
+<td>Está vazia (o livro não voltou)</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 2: a frase inteira, ao pé da letra</strong></p>
+<blockquote>
+<p>CRIE ÍNDICE ÚNICO livro_fora_unico EM emprestimos ( codigo_livro ) ONDE data_devolucao É NULO.</p>
+</blockquote>
+<p><strong>Passo 3: em português do dia a dia</strong></p>
+<blockquote>
+<p>Entre os empréstimos que ainda não voltaram, o mesmo livro não pode aparecer duas vezes.</p>
+</blockquote>
+<h3 id="testando-a-regra">Testando a regra</h3>
+<p>Hoje, o Dom Casmurro <strong>1024</strong> está com a Ana (empréstimo 5, aberto). O Pedro chega ao balcão e pede o mesmo exemplar:</p>
+<pre><code>INSERT INTO emprestimos (numero, codigo_livro, carteirinha, codigo_voluntario, data_saida, data_prevista)
+VALUES (6, 1024, 2, 5, &#39;2026-12-04&#39;, &#39;2026-12-18&#39;);</code></pre>
+<p>Resposta: <code>UNIQUE constraint failed: emprestimos.codigo_livro</code>. <strong>Recusado.</strong> O 1024 já está fora.</p>
+<p>Mas o gêmeo, o <strong>1025</strong>, está na estante:</p>
+<pre><code>INSERT INTO emprestimos (numero, codigo_livro, carteirinha, codigo_voluntario, data_saida, data_prevista)
+VALUES (6, 1025, 2, 5, &#39;2026-12-04&#39;, &#39;2026-12-18&#39;);</code></pre>
+<p><strong>Aceito.</strong> O Pedro sai com o Dom Casmurro 1025.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Esta é a minha regra preferida. Ela impede um erro que nem o voluntário mais atento perceberia numa tarde de movimento.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Os gêmeos salvaram o dia! Um com a Ana, outro com o Pedro! Ninguém sai triste!</p>
+</div>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Atenção: nem todo banco aceita o WHERE no índice</strong></p>
+<p>O índice com WHERE (chamado de <strong>índice parcial</strong>) funciona no <strong>SQLite</strong> e no <strong>PostgreSQL</strong>. Outros bancos, como o <strong>MySQL</strong>, não têm essa forma, e a mesma regra precisa ser feita por outro caminho. É um bom lembrete: o SQL é um padrão, mas cada banco tem os seus sotaques. Quando mudar de banco, confira a documentação.</p>
+</div>
+<h2 id="as-perguntas-de-todo-dia">26.3 As perguntas de todo dia</h2>
+<p>A coordenação da Vira-Página tem quatro perguntas que faz toda semana. Cada uma usa o que você já sabe, mais uma ferramenta nova.</p>
+<h3 id="pergunta-1-quem-está-atrasado">Pergunta 1: quem está atrasado?</h3>
+<p>Atrasado é quem está com o livro (devolução vazia) e já passou da data prevista. Para isso, o banco precisa saber <strong>que dia é hoje</strong>:</p>
+<pre><code>SELECT leitores.nome, livros.titulo, emprestimos.data_prevista
+FROM emprestimos
+JOIN leitores ON emprestimos.carteirinha = leitores.carteirinha
+JOIN livros ON emprestimos.codigo_livro = livros.codigo
+WHERE emprestimos.data_devolucao IS NULL
+  AND emprestimos.data_prevista &lt; date(&#39;now&#39;)
+ORDER BY emprestimos.data_prevista;</code></pre>
+<p>A peça nova é <strong>date(‘now’)</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>date</code></td>
+<td>DATA</td>
+<td>Uma <strong>função</strong>: uma pequena máquina que devolve um valor</td>
+</tr>
+<tr class="even">
+<td><code>('now')</code></td>
+<td>(agora)</td>
+<td>O pedido: “a data de agora”</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal da condição nova: data_prevista MENOR QUE DATA(‘agora’). Em português: <strong>a data combinada já passou.</strong></p>
+<p>Em 4 de dezembro de 2026, a resposta seria:</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>nome</strong></th>
+<th><strong>titulo</strong></th>
+<th><strong>data_prevista</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ana Souza</td>
+<td>O Cortiço</td>
+<td>2026-04-29</td>
+</tr>
+<tr class="even">
+<td>Carla Dias</td>
+<td>Contos da Vila</td>
+<td>2026-06-05</td>
+</tr>
+<tr class="odd">
+<td>Ana Souza</td>
+<td>Dom Casmurro</td>
+<td>2026-10-15</td>
+</tr>
+</tbody>
+</table>
+<p>Como o date(‘now’) muda todo dia, a sua resposta pode ser diferente, dependendo do dia em que você rodar (e de quais devoluções você registrou no capítulo 25).</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>A Ana está com dois livros atrasados! E ela parecia tão certinha!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Os dados não julgam, Dado. Eles só mostram. Quem liga para a Ana, com educação, é o voluntário.</p>
+</div>
+</div>
+<h3 id="pergunta-2-quais-livros-estão-na-estante">Pergunta 2: quais livros estão na estante?</h3>
+<p>Na estante estão os livros que <strong>não aparecem</strong> entre os empréstimos abertos. Aqui entra uma ferramenta nova: uma <strong>pergunta dentro da outra</strong>.</p>
+<pre><code>SELECT codigo, titulo FROM livros
+WHERE codigo NOT IN (SELECT codigo_livro FROM emprestimos WHERE data_devolucao IS NULL);</code></pre>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: subconsulta</strong></p>
+<p><strong>Subconsulta</strong> é um <strong>SELECT dentro de outro SELECT</strong>, entre parênteses. O banco responde primeiro a de dentro e usa a resposta na de fora.</p>
+</div>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NOT IN</code></td>
+<td>NÃO ESTÁ EM</td>
+<td>Confere se o valor <strong>não está</strong> numa lista</td>
+</tr>
+<tr class="even">
+<td><code>(SELECT ... )</code></td>
+<td>(subconsulta)</td>
+<td>A lista: os códigos dos livros que estão fora</td>
+</tr>
+</tbody>
+</table>
+<p>Leia de dentro para fora:</p>
+<ol type="1">
+<li><strong>Dentro:</strong> quais livros estão fora? Os códigos 1024, 2001 e 3001.</li>
+<li><strong>Fora:</strong> mostre os livros cujo código <strong>não está</strong> nessa lista.</li>
+</ol>
+<p>Resposta (com os dados do capítulo 23): só o <strong>1025, Dom Casmurro</strong>. O gêmeo está na estante, esperando o Pedro.</p>
+<h3 id="pergunta-3-quais-livros-são-os-mais-pedidos">Pergunta 3: quais livros são os mais pedidos?</h3>
+<pre><code>SELECT livros.codigo, livros.titulo, COUNT(*) AS vezes
+FROM emprestimos
+JOIN livros ON emprestimos.codigo_livro = livros.codigo
+GROUP BY livros.codigo
+ORDER BY vezes DESC;</code></pre>
+<p>Em português: <strong>conte quantas vezes cada exemplar saiu e mostre do mais pedido para o menos pedido.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>codigo</strong></th>
+<th><strong>titulo</strong></th>
+<th><strong>vezes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1024</td>
+<td>Dom Casmurro</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>2001</td>
+<td>O Cortiço</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>3001</td>
+<td>Contos da Vila</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>(Com o mesmo número de saídas, O Cortiço e Contos da Vila podem aparecer em qualquer ordem entre si.)</p>
+<h3 id="pergunta-4-quantos-anos-tem-cada-leitor">Pergunta 4: quantos anos tem cada leitor?</h3>
+<p>A idade é derivada (capítulo 11): não está guardada, é <strong>calculada</strong> a partir da data de nascimento. O cálculo parece complicado, mas é a mesma conta que a gente faz de cabeça:</p>
+<pre><code>SELECT nome,
+  (strftime(&#39;%Y&#39;, &#39;now&#39;) - strftime(&#39;%Y&#39;, data_nascimento))
+  - (strftime(&#39;%m-%d&#39;, &#39;now&#39;) &lt; strftime(&#39;%m-%d&#39;, data_nascimento)) AS idade
+FROM leitores;</code></pre>
+<p>Em português, em duas partes:</p>
+<ol type="1">
+<li><strong>strftime(‘%Y’, …)</strong> pega só o <strong>ano</strong> de uma data. Ano de hoje menos o ano de nascimento: a idade “bruta”.</li>
+<li><strong>strftime(‘%m-%d’, …)</strong> pega só o <strong>mês e o dia</strong>. Se o aniversário deste ano <strong>ainda não chegou</strong> (mês-dia de hoje é menor que o do nascimento), a comparação vale 1, e o banco tira 1 da idade bruta. Se já chegou, vale 0, e nada muda.</li>
+</ol>
+<p>Em 4 de dezembro de 2026: <strong>Ana, 36</strong>; <strong>Pedro, 41</strong>; <strong>Carla, 14</strong>. No ano que vem, sem ninguém mexer em nada, todos estarão um ano mais velhos. É a lição do capítulo 1 funcionando: guarde a data, calcule a idade.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>O Pedro tem 41! Ele também é 41! Somos da mesma turma!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>A diferença é que o 41 do Pedro foi calculado. O seu foi um acidente.</p>
+</div>
+</div>
+<h2 id="o-sql-inteiro-na-porta-da-geladeira">26.4 O SQL inteiro na porta da geladeira</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Para…</strong></th>
+<th><strong>Comando</strong></th>
+<th><strong>Capítulo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ligar a conferência das setinhas</td>
+<td><code>PRAGMA foreign_keys = ON;</code></td>
+<td>21</td>
+</tr>
+<tr class="even">
+<td>Construir uma tabela</td>
+<td><code>CREATE TABLE t ( coluna TIPO regras, ... );</code></td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Derrubar uma tabela</td>
+<td><code>DROP TABLE t;</code></td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>Guardar uma linha</td>
+<td><code>INSERT INTO t (colunas) VALUES (valores);</code></td>
+<td>23</td>
+</tr>
+<tr class="odd">
+<td>Perguntar</td>
+<td><code>SELECT colunas FROM t JOIN ... ON ... WHERE ... GROUP BY ... ORDER BY ...;</code></td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>Trocar</td>
+<td><code>UPDATE t SET coluna = valor WHERE ...;</code></td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Apagar</td>
+<td><code>DELETE FROM t WHERE ...;</code></td>
+<td>25</td>
+</tr>
+<tr class="even">
+<td>Rede de segurança</td>
+<td><code>BEGIN;</code> … <code>COMMIT;</code> ou <code>ROLLBACK;</code></td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Regra de “não repetir em parte das linhas”</td>
+<td><code>CREATE UNIQUE INDEX nome ON t (coluna) WHERE ...;</code></td>
+<td>26</td>
+</tr>
+</tbody>
+</table>
+<h2 id="o-projeto-final">26.5 O projeto final</h2>
+<p>Este é o seu trabalho de conclusão. Faça com calma, um passo de cada vez, voltando aos capítulos sempre que precisar.</p>
+<blockquote>
+<p>“A <strong>Horta Comunitária Raiz</strong> quer um banco de dados. Cada <strong>canteiro</strong> tem um número, um tamanho em metros quadrados e o tipo de planta (hortaliça, erva ou flor). Cada <strong>voluntário</strong> tem um código, o nome e um ou mais telefones. Cada canteiro é cuidado por um ou mais voluntários, e cada voluntário pode cuidar de vários canteiros; há voluntários novos que ainda não cuidam de nenhum. Para cada voluntário em cada canteiro, a horta quer saber o dia da semana em que ele rega. A horta também registra as <strong>colheitas</strong>: cada colheita tem um número, a data, o canteiro de onde saiu e a quantidade em quilos.”</p>
+</blockquote>
+<p><strong>Entregue:</strong></p>
+<ol type="1">
+<li><strong>O croqui</strong> (Parte 2): entidades, relacionamentos, cardinalidades, atributos e chaves, com o dicionário de dados.</li>
+<li><strong>A planta</strong> (Parte 3): as tabelas, com chaves primárias e estrangeiras, tipos, “pode ser nulo?” e a vistoria das formas normais.</li>
+<li><strong>O script</strong> (Parte 4): os CREATE TABLE, pelo menos três linhas de dados em cada tabela, e o SELECT que responde a cada pergunta:
+<ol type="a">
+<li>Quem rega o canteiro 1, e em que dia?</li>
+<li>Quantos quilos cada canteiro já produziu? (Dica: <strong>SUM</strong>, “some”, funciona como o COUNT, mas soma os valores de uma coluna: <code>SUM(quantidade)</code>.)</li>
+<li>Quais voluntários ainda não cuidam de nenhum canteiro? (Dica: subconsulta com NOT IN.)</li>
+</ol></li>
+</ol>
+<h2 id="gabarito-comentado-do-projeto-final">26.6 Gabarito comentado do projeto final</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>1. Croqui:</strong> <strong>Voluntário</strong> (código, nome, telefone (1,n)) <strong>(1,n)</strong> ◇ cuida de ◇ <strong>(0,n) Canteiro</strong> (número, tamanho, tipo de planta), com <strong>dia da rega</strong> no losango. <strong>Canteiro (1,1)</strong> ◇ produz ◇ <strong>(0,n) Colheita</strong> (número, data, quantidade): cada colheita sai de um canteiro; cada canteiro tem nenhuma ou muitas colheitas.</p>
+<p><strong>2. Planta:</strong> canteiros (numero PK, tamanho, tipo_planta) · voluntarios (codigo PK, nome) · telefones_voluntarios (codigo_voluntario FK, telefone; PK o par) · cuidados (codigo_voluntario FK, numero_canteiro FK, dia_rega; PK o par) · colheitas (numero PK, data, quantidade, numero_canteiro FK não nulo). Vistoria: todas passam nos três testes.</p>
+<p><strong>3. Script</strong> (uma resposta possível; os quatro primeiros CREATE TABLE estão no gabarito do capítulo 22):</p>
+<pre><code>CREATE TABLE colheitas (
+  numero           INTEGER PRIMARY KEY,
+  data             TEXT NOT NULL,
+  quantidade       REAL NOT NULL CHECK (quantidade &gt; 0),
+  numero_canteiro  INTEGER NOT NULL REFERENCES canteiros (numero)
+);
+
+INSERT INTO canteiros (numero, tamanho, tipo_planta) VALUES
+  (1, 6, &#39;hortaliça&#39;), (2, 4, &#39;erva&#39;), (3, 5, &#39;flor&#39;);
+INSERT INTO voluntarios (codigo, nome) VALUES
+  (21, &#39;Carla Dias&#39;), (22, &#39;Bruno Lima&#39;), (23, &#39;Rosa Lima&#39;);
+INSERT INTO telefones_voluntarios (codigo_voluntario, telefone) VALUES
+  (21, &#39;(27) 97777-0003&#39;), (22, &#39;(27) 96666-0005&#39;), (23, &#39;(27) 94444-0004&#39;);
+INSERT INTO cuidados (codigo_voluntario, numero_canteiro, dia_rega) VALUES
+  (21, 1, &#39;segunda-feira&#39;), (22, 1, &#39;quinta-feira&#39;), (21, 2, &#39;terça-feira&#39;);
+INSERT INTO colheitas (numero, data, quantidade, numero_canteiro) VALUES
+  (1, &#39;2026-11-02&#39;, 3.5, 1), (2, &#39;2026-11-16&#39;, 2.0, 1), (3, &#39;2026-11-20&#39;, 0.8, 2);</code></pre>
+<p>Repare que, no SQL, o número com vírgula se escreve <strong>com ponto</strong>: 3.5, e não 3,5 (a vírgula separa os valores).</p>
+<ol type="a">
+<li></li>
+</ol>
+<pre><code>SELECT voluntarios.nome, cuidados.dia_rega
+FROM cuidados
+JOIN voluntarios ON cuidados.codigo_voluntario = voluntarios.codigo
+WHERE cuidados.numero_canteiro = 1;</code></pre>
+<p>Resposta: Carla Dias (segunda-feira) e Bruno Lima (quinta-feira).</p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre><code>SELECT numero_canteiro, SUM(quantidade) AS quilos
+FROM colheitas
+GROUP BY numero_canteiro;</code></pre>
+<p>Resposta: canteiro 1, 5.5 quilos; canteiro 2, 0.8 quilo. O canteiro 3 não aparece, porque ainda não teve colheita.</p>
+<ol start="3" type="a">
+<li></li>
+</ol>
+<pre><code>SELECT nome FROM voluntarios
+WHERE codigo NOT IN (SELECT codigo_voluntario FROM cuidados);</code></pre>
+<p>Resposta: Rosa Lima, a voluntária nova.</p>
+<p>Se o seu banco ficou diferente deste e você consegue explicar cada escolha, ele está certo. Projeto de banco de dados não tem uma resposta só: tem respostas <strong>bem justificadas</strong>.</p>
+</details>
+<h2 id="até-logo">26.7 Até logo</h2>
+<p>Você começou esta apostila sem saber o que era um dado. Agora sabe:</p>
+<ul>
+<li>transformar uma conversa num <strong>croqui</strong> (Parte 2);</li>
+<li>transformar o croqui numa <strong>planta</strong> arrumada (Parte 3);</li>
+<li>construir o banco, guardar dados, fazer perguntas e corrigir com segurança, em <strong>SQL</strong> (Parte 4).</li>
+</ul>
+<p>É exatamente o caminho que se faz nos cursos de banco de dados das universidades, e o mesmo que os profissionais fazem no trabalho. A diferença é o tamanho dos bancos, não a ideia.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu comecei como um número perdido. Agora eu sei que sou uma informação esperando contexto.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>E eu casei todas as entidades! Algumas com setinha, algumas com tabela própria, e uma até consigo mesma!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>E eu cuidei para que nada saísse errado. Foi um prazer trabalhar com vocês. Agora fechem a porta ao sair. E não esqueçam o ponto e vírgula.</p>
+</div>
+</div>
+<p>Se esta apostila ajudou você, passe adiante: ela é livre, como todo conhecimento deveria ser.</p>
+<h2 id="o-que-você-aprendeu-na-parte-4">O que você aprendeu na Parte 4</h2>
+<ul>
+<li>O <strong>SQL</strong> é a língua dos bancos relacionais; o <strong>SQLite Fiddle</strong> roda no navegador.</li>
+<li><strong>CREATE TABLE</strong> constrói, com PRIMARY KEY, NOT NULL, UNIQUE, CHECK e REFERENCES.</li>
+<li><strong>INSERT</strong> guarda; as recusas da Dona Íntegra são proteção.</li>
+<li><strong>SELECT</strong> pergunta, com WHERE, ORDER BY, COUNT, GROUP BY e <strong>JOIN</strong> (que segue as setinhas).</li>
+<li><strong>UPDATE</strong> troca e <strong>DELETE</strong> apaga: sempre com WHERE, e com o SELECT antes.</li>
+<li><strong>BEGIN, COMMIT e ROLLBACK</strong> são a rede de segurança.</li>
+<li><strong>Índice único parcial</strong>, <strong>subconsulta</strong> e <strong>funções de data</strong> resolvem as perguntas mais espertas.</li>
+</ul>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>SQLITE.</strong> <em>Partial Indexes</em>. A documentação oficial do índice com WHERE. <a href="https://www.sqlite.org/partialindex.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>POSTGRESQL.</strong> <em>Partial Indexes</em>. A mesma ideia no PostgreSQL, com um exemplo de regra de “não repetir em parte das linhas”. <a href="https://www.postgresql.org/docs/current/indexes-partial.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>Date And Time Functions</em>. Explica o date(‘now’) e o strftime. <a href="https://www.sqlite.org/lang_datefunc.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>SQL As Understood By SQLite: the IN operator</em>. Explica o IN, o NOT IN e as subconsultas. <a href="https://www.sqlite.org/lang_expr.html#the_in_and_not_in_operators">Ler a documentação</a> (em inglês).</li>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Para continuar estudando modelagem com mais exemplos e exercícios.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. Os capítulos 6 e 7 aprofundam o SQL.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-25.html">← Trocar, apagar e o perigo do filtro esquecido</a><span class="embreve">Próximo: Fim da apostila. Obrigada pela companhia!</span></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardar dados · Do Dado ao Banco</title>
+<meta name="description" content="Parte 4 · O banco ganha vida, Capítulo 23: Guardar dados. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Guardar dados · Do Dado ao Banco">
+<meta property="og:description" content="Parte 4 · O banco ganha vida, Capítulo 23. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-23.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 4 · O banco ganha vida · Capítulo 23</span>
+<h1>Guardar dados</h1>
+<p>As oito tabelas estão de pé, mas vazias, como uma casa recém-construída sem nenhum móvel. Neste capítulo, os moradores chegam: as editoras, os livros, os autores, a Ana, o Pedro, a Carla, os voluntários e os empréstimos. Cada um entra com um comando chamado <strong>INSERT</strong>.</p>
+<p>E, pela primeira vez, você vai ver a Dona Íntegra <strong>trabalhando de verdade</strong>: barrando na porta tudo o que quebraria as regras.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Pode mandar os dados. Um de cada vez, em fila, com documento.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ela vai pedir documento até para o Dom Casmurro?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Principalmente para ele. Ele tem gêmeo.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>1 comando novo</strong>, o <strong>INSERT INTO</strong> (inserir em), e a palavra <strong>NULL</strong> escrita num comando. Também vai aprender a <strong>ler as mensagens de erro</strong>, que são a Dona Íntegra falando com você.</p>
+</div>
+<h2 id="a-primeira-linha-uma-editora">23.1 A primeira linha: uma editora</h2>
+<pre><code>INSERT INTO editoras (cnpj, nome, cidade)
+VALUES (&#39;11.111.111/0001-11&#39;, &#39;Editora Exemplo&#39;, &#39;São Paulo&#39;);</code></pre>
+<p><strong>Passo 1: palavra por palavra</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INSERT</code></td>
+<td>INSIRA</td>
+<td>Ordem para guardar uma linha nova</td>
+</tr>
+<tr class="even">
+<td><code>INTO</code></td>
+<td>EM</td>
+<td>Diz em qual tabela</td>
+</tr>
+<tr class="odd">
+<td><code>editoras</code></td>
+<td>(tabela)</td>
+<td>A tabela que vai receber a linha</td>
+</tr>
+<tr class="even">
+<td><code>(cnpj, nome, cidade)</code></td>
+<td>(colunas)</td>
+<td>Quais colunas vamos preencher, e em que ordem</td>
+</tr>
+<tr class="odd">
+<td><code>VALUES</code></td>
+<td>VALORES</td>
+<td>Avisa que agora vêm os valores</td>
+</tr>
+<tr class="even">
+<td><code>('11.111.111/0001-11',</code></td>
+<td>(valor)</td>
+<td>O CNPJ, entre aspas porque é texto</td>
+</tr>
+<tr class="odd">
+<td><code>'Editora Exemplo',</code></td>
+<td>(valor)</td>
+<td>O nome</td>
+</tr>
+<tr class="even">
+<td><code>'São Paulo')</code></td>
+<td>(valor)</td>
+<td>A cidade</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 2: a frase inteira, ao pé da letra</strong></p>
+<blockquote>
+<p>INSIRA EM editoras ( cnpj, nome, cidade ) VALORES ( ‘11.111.111/0001-11’, ‘Editora Exemplo’, ‘São Paulo’ ).</p>
+</blockquote>
+<p><strong>Passo 3: em português do dia a dia</strong></p>
+<blockquote>
+<p>Guarde uma editora nova: CNPJ 11.111.111/0001-11, chamada Editora Exemplo, de São Paulo.</p>
+</blockquote>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: as duas listas casam na ordem</strong></p>
+<p>A primeira lista (as colunas) e a segunda (os valores) <strong>casam na ordem</strong>: o primeiro valor vai para a primeira coluna, o segundo para a segunda, e assim por diante.</p>
+<p><code>(cnpj, nome, cidade)</code> ↔︎ <code>('11.111.111/0001-11', 'Editora Exemplo', 'São Paulo')</code></p>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Duas listas que casam na ordem! Cada coluna com o seu valor! É um casamento coletivo!</p>
+</div>
+</div>
+<h2 id="o-jeito-curto-e-o-seu-perigo">23.2 O jeito curto (e o seu perigo)</h2>
+<p>Se você preencher <strong>todas</strong> as colunas, <strong>na mesma ordem em que foram criadas</strong>, pode pular a lista de colunas:</p>
+<pre><code>INSERT INTO editoras VALUES (&#39;22.222.222/0001-22&#39;, &#39;Editora Horizonte&#39;, &#39;Vitória&#39;);</code></pre>
+<p>É mais curto, mas exige que você <strong>lembre a ordem exata</strong> das colunas do CREATE TABLE. Se trocar duas de lugar, o nome vai parar na cidade e a cidade no nome, e o banco não tem como perceber (as duas são texto). Por isso, enquanto estiver aprendendo, <strong>prefira o jeito completo</strong>, com a lista de colunas.</p>
+<h2 id="várias-linhas-num-comando-só">23.3 Várias linhas num comando só</h2>
+<p>Para não repetir o INSERT a cada linha, dá para mandar <strong>várias linhas de uma vez</strong>, separadas por vírgula:</p>
+<pre><code>INSERT INTO autores (codigo, nome, nacionalidade) VALUES
+  (77, &#39;Machado de Assis&#39;, &#39;Brasil&#39;),
+  (78, &#39;Aluísio Azevedo&#39;, &#39;Brasil&#39;),
+  (90, &#39;Rosa Lima&#39;, &#39;Brasil&#39;),
+  (91, &#39;Bruno Lima&#39;, &#39;Brasil&#39;);</code></pre>
+<p>Repare: <strong>vírgula entre as linhas</strong>, <strong>ponto e vírgula só no fim</strong>. Os números (77, 78…) vão <strong>sem aspas</strong>.</p>
+<h2 id="a-célula-vazia-null">23.4 A célula vazia: NULL</h2>
+<p>Para deixar uma célula vazia (capítulo 15), há dois jeitos:</p>
+<p><strong>Jeito 1: escrever NULL</strong> no lugar do valor, <strong>sem aspas</strong>:</p>
+<pre><code>INSERT INTO leitores (carteirinha, nome, data_nascimento, rua, numero, bairro)
+VALUES (4, &#39;Rosa Lima&#39;, NULL, NULL, NULL, &#39;Centro&#39;);</code></pre>
+<p><strong>Jeito 2: deixar a coluna fora das listas.</strong> O que não foi citado fica nulo:</p>
+<pre><code>INSERT INTO leitores (carteirinha, nome, bairro)
+VALUES (4, &#39;Rosa Lima&#39;, &#39;Centro&#39;);</code></pre>
+<p>Os dois comandos fazem a mesma coisa. Não precisa rodar nenhum agora: a Rosa vai entrar no banco no exercício 1 deste capítulo. (Se rodar os dois, o segundo será recusado, porque a carteirinha 4 já existirá.)</p>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha: ‘NULL’ com aspas</strong></p>
+<p><code>'NULL'</code> com aspas <strong>não é vazio</strong>: é a palavra NULL escrita como texto, quatro letrinhas. O vazio é <strong>NULL sem aspas</strong>.</p>
+</div>
+<h2 id="a-ordem-de-chegada">23.5 A ordem de chegada</h2>
+<p>Lembra da ordem da obra (capítulo 22)? Com os dados é igual: <strong>primeiro quem não aponta para ninguém</strong>. Um livro só pode entrar se a editora dele <strong>já estiver lá</strong>, senão a setinha aponta para o nada.</p>
+<p>A ordem segura para a Vira-Página é:</p>
+<ol type="1">
+<li>editoras, autores, leitores, voluntarios (não apontam para ninguém);</li>
+<li>livros (aponta para editoras);</li>
+<li>autorias (aponta para livros e autores) e telefones (aponta para leitores);</li>
+<li>emprestimos (aponta para livros, leitores e voluntarios).</li>
+</ol>
+<h2 id="a-dona-íntegra-na-porta-as-recusas">23.6 A Dona Íntegra na porta: as recusas</h2>
+<p>Agora a parte mais divertida. Tente guardar dados <strong>errados</strong> de propósito e veja a Dona Íntegra trabalhar. As mensagens vêm em inglês; a tabela abaixo traduz. (No Fiddle, elas aparecem com algumas palavras a mais, como o número da linha em que o erro aconteceu.)</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Tentativa</strong></th>
+<th><strong>Mensagem</strong></th>
+<th><strong>Tradução e motivo</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Guardar um leitor com a carteirinha 1, que já existe</td>
+<td><code>UNIQUE constraint failed: leitores.carteirinha</code></td>
+<td>“Regra de valor único violada”: a chave primária não pode repetir</td>
+</tr>
+<tr class="even">
+<td>Guardar um leitor sem nome</td>
+<td><code>NOT NULL constraint failed: leitores.nome</code></td>
+<td>“Regra de não nulo violada”: o nome é obrigatório</td>
+</tr>
+<tr class="odd">
+<td>Guardar um livro do ano 1200</td>
+<td><code>CHECK constraint failed: ano &gt; 1400</code></td>
+<td>“Regra de conferência violada”: o ano não passou na condição</td>
+</tr>
+<tr class="even">
+<td>Guardar um livro de uma editora que não existe</td>
+<td><code>FOREIGN KEY constraint failed</code></td>
+<td>“Regra de chave estrangeira violada”: a setinha apontaria para o nada</td>
+</tr>
+<tr class="odd">
+<td>Guardar um empréstimo com devolução antes da saída</td>
+<td><code>CHECK constraint failed: data_prevista &gt;= data_saida</code></td>
+<td>A condição das datas não foi cumprida</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: erro é proteção</strong></p>
+<p>Quando o banco recusa um dado, ele <strong>não está quebrado</strong>: ele está <strong>funcionando</strong>. Cada mensagem de erro é uma regra que você mesma escreveu no CREATE TABLE sendo cumprida. A palavra <strong>constraint</strong> quer dizer “restrição”, “regra”. <strong>Failed</strong> quer dizer “falhou”: o dado falhou no teste da regra.</p>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Recusei. Com muito orgulho. Era um leitor sem nome. Quem empresta livro para ninguém?</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Ela até parece mais feliz quando recusa.</p>
+</div>
+</div>
+<h3 id="o-que-fazer-quando-aparece-um-erro">O que fazer quando aparece um erro</h3>
+<ol type="1">
+<li><strong>Leia o nome da regra</strong> na mensagem: UNIQUE, NOT NULL, CHECK ou FOREIGN KEY.</li>
+<li><strong>Leia a coluna</strong> que vem depois dos dois-pontos (quando vem).</li>
+<li><strong>Volte ao seu comando</strong> e confira aquele valor.</li>
+</ol>
+<p>Na Parte 4 inteira, quase todo erro é um destes quatro, ou um errinho de digitação (vírgula, aspas, ponto e vírgula).</p>
+<h2 id="todos-os-dados-da-vira-página">23.7 Todos os dados da Vira-Página</h2>
+<p>Cole tudo no Fiddle, <strong>depois</strong> das tabelas do capítulo 22:</p>
+<pre><code>INSERT INTO editoras (cnpj, nome, cidade) VALUES
+  (&#39;11.111.111/0001-11&#39;, &#39;Editora Exemplo&#39;, &#39;São Paulo&#39;),
+  (&#39;22.222.222/0001-22&#39;, &#39;Editora Horizonte&#39;, &#39;Vitória&#39;),
+  (&#39;33.333.333/0001-33&#39;, &#39;Editora Aurora&#39;, &#39;Rio de Janeiro&#39;);
+
+INSERT INTO autores (codigo, nome, nacionalidade) VALUES
+  (77, &#39;Machado de Assis&#39;, &#39;Brasil&#39;),
+  (78, &#39;Aluísio Azevedo&#39;, &#39;Brasil&#39;),
+  (90, &#39;Rosa Lima&#39;, &#39;Brasil&#39;),
+  (91, &#39;Bruno Lima&#39;, &#39;Brasil&#39;);
+
+INSERT INTO leitores (carteirinha, nome, data_nascimento, rua, numero, bairro) VALUES
+  (1, &#39;Ana Souza&#39;, &#39;1990-03-15&#39;, &#39;Rua das Flores&#39;, &#39;10&#39;, &#39;Vila Nova&#39;),
+  (2, &#39;Pedro Alves&#39;, &#39;1985-07-02&#39;, &#39;Rua do Sol&#39;, &#39;45&#39;, &#39;Centro&#39;),
+  (3, &#39;Carla Dias&#39;, &#39;2012-11-20&#39;, &#39;Rua das Flores&#39;, &#39;88&#39;, &#39;Vila Nova&#39;);
+
+INSERT INTO voluntarios (codigo, nome, telefone) VALUES
+  (5, &#39;Bruno Lima&#39;, &#39;(27) 96666-0005&#39;),
+  (6, &#39;Lúcia Prado&#39;, &#39;(27) 95555-0006&#39;);
+
+INSERT INTO livros (codigo, titulo, ano, cnpj_editora) VALUES
+  (1024, &#39;Dom Casmurro&#39;, 2019, &#39;11.111.111/0001-11&#39;),
+  (1025, &#39;Dom Casmurro&#39;, 2019, &#39;11.111.111/0001-11&#39;),
+  (2001, &#39;O Cortiço&#39;, 2015, &#39;22.222.222/0001-22&#39;),
+  (3001, &#39;Contos da Vila&#39;, 2022, &#39;22.222.222/0001-22&#39;);
+
+INSERT INTO autorias (codigo_livro, codigo_autor) VALUES
+  (1024, 77), (1025, 77), (2001, 78), (3001, 90), (3001, 91);
+
+INSERT INTO telefones (carteirinha, telefone) VALUES
+  (1, &#39;(27) 99999-0001&#39;),
+  (1, &#39;(27) 3333-0001&#39;),
+  (2, &#39;(27) 98888-0002&#39;),
+  (3, &#39;(27) 97777-0003&#39;);
+
+INSERT INTO emprestimos (numero, codigo_livro, carteirinha, codigo_voluntario, data_saida, data_prevista, data_devolucao) VALUES
+  (1, 1024, 1, 5, &#39;2026-03-03&#39;, &#39;2026-03-17&#39;, &#39;2026-03-15&#39;),
+  (2, 2001, 1, 5, &#39;2026-04-15&#39;, &#39;2026-04-29&#39;, NULL),
+  (3, 1024, 2, 6, &#39;2026-05-20&#39;, &#39;2026-06-03&#39;, &#39;2026-06-01&#39;),
+  (4, 3001, 3, 6, &#39;2026-05-22&#39;, &#39;2026-06-05&#39;, NULL),
+  (5, 1024, 1, 5, &#39;2026-10-01&#39;, &#39;2026-10-15&#39;, NULL);</code></pre>
+<p>Repare nos <strong>dois Dom Casmurros</strong> (1024 e 1025): mesmo título, mesmo ano, mesma editora, códigos diferentes. São os gêmeos do capítulo 11. E repare no <strong>Bruno Lima</strong>, que é autor (código 91, na tabela autores) e também voluntário (código 5, na tabela voluntarios): para o banco, são duas linhas em tabelas diferentes, sem confusão nenhuma.</p>
+<h2 id="pegadinhas">23.8 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: texto sem aspas</strong></p>
+<p><code>VALUES (5, Bruno Lima, ...)</code> dá erro: sem aspas, o banco acha que <strong>Bruno</strong> é o nome de uma coluna. Texto, sempre entre aspas simples.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: apóstrofo dentro do texto</strong></p>
+<p>Como guardar “Joana D’Arc”, se a aspa simples fecha o texto? Escreva a aspa <strong>duas vezes</strong>: <code>'Joana D''Arc'</code>. O banco entende como uma aspa só.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: data no formato brasileiro</strong></p>
+<p><code>'15/03/1990'</code> é aceito (é texto), mas estraga todas as comparações e ordenações: “15/03/1990” viria depois de “02/07/1985” por causa do 1 e do 0. Sempre <strong>‘1990-03-15’</strong> (capítulo 15).</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: contar colunas e valores diferentes</strong></p>
+<p>Três colunas na primeira lista e dois valores na segunda: erro. As duas listas precisam ter <strong>o mesmo tamanho</strong>.</p>
+</div>
+<h2 id="exercícios">23.9 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>Guardar a leitora <strong>Rosa Lima</strong>, carteirinha 4, bairro Centro, sem data de nascimento nem endereço, com o telefone (27) 94444-0004.</p>
+<pre><code>INSERT INTO leitores (carteirinha, nome, bairro) VALUES (4, &#39;Rosa Lima&#39;, &#39;Centro&#39;);
+INSERT INTO telefones (carteirinha, telefone) VALUES (4, &#39;(27) 94444-0004&#39;);</code></pre>
+<p>Primeiro a leitora, depois o telefone, porque o telefone aponta para ela.</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>Guardar o voluntário <strong>Caio Reis</strong>, código 7, telefone (27) 93333-0007.</p>
+<pre><code>INSERT INTO ________ (codigo, nome, telefone) ________ (7, ________, &#39;(27) 93333-0007&#39;);</code></pre>
+<h3 id="exercício-3-sozinho">Exercício 3 (sozinho)</h3>
+<p>A biblioteca recebeu o livro <strong>Poemas do Bairro</strong>, código 4001, de 2024, da Editora Aurora, escrito por um autor novo: <strong>Davi Nunes</strong>, código 92, brasileiro. Escreva os três INSERT, na ordem certa.</p>
+<h3 id="exercício-4-o-que-a-dona-íntegra-responde">Exercício 4 (o que a Dona Íntegra responde?)</h3>
+<p>Diga se cada comando é aceito ou recusado e, se recusado, qual regra falha:</p>
+<ol type="a">
+<li><p><code>INSERT INTO livros (codigo, titulo, ano, cnpj_editora) VALUES (5001, 'Atlas', 2020, '44.444.444/0001-44');</code></p></li>
+<li><p><code>INSERT INTO autorias (codigo_livro, codigo_autor) VALUES (1024, 77);</code></p></li>
+<li><p><code>INSERT INTO voluntarios (codigo, nome) VALUES (8, 'Lia Souza');</code></p></li>
+<li><p><code>INSERT INTO leitores (carteirinha, bairro) VALUES (9, 'Centro');</code></p></li>
+</ol>
+<h3 id="exercício-5-caça-ao-erro">Exercício 5 (caça ao erro)</h3>
+<p><code>INSERT INTO leitores (carteirinha, nome, bairro) VALUES (5, Joana Dias, 'Centro')</code></p>
+<p>Encontre os dois erros.</p>
+<h2 id="gabarito-comentado">23.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Confira com <code>SELECT * FROM leitores;</code>: a Rosa aparece com as colunas que não foram citadas vazias.</p>
+<p><strong>Exercício 2:</strong> <code>INSERT INTO voluntarios (codigo, nome, telefone) VALUES (7, 'Caio Reis', '(27) 93333-0007');</code></p>
+<p><strong>Exercício 3:</strong></p>
+<pre><code>INSERT INTO autores (codigo, nome, nacionalidade) VALUES (92, &#39;Davi Nunes&#39;, &#39;Brasil&#39;);
+INSERT INTO livros (codigo, titulo, ano, cnpj_editora) VALUES (4001, &#39;Poemas do Bairro&#39;, 2024, &#39;33.333.333/0001-33&#39;);
+INSERT INTO autorias (codigo_livro, codigo_autor) VALUES (4001, 92);</code></pre>
+<p>O autor e o livro podem vir em qualquer ordem entre si (nenhum aponta para o outro); a autoria vem por último.</p>
+<p><strong>Exercício 4:</strong> a) <strong>Recusado</strong>: FOREIGN KEY (a editora 44.444.444/0001-44 não existe). b) <strong>Recusado</strong>: UNIQUE (o par 1024-77 já existe; é a chave primária de autorias). c) <strong>Aceito</strong>: o telefone do voluntário pode ficar nulo. d) <strong>Recusado</strong>: NOT NULL (falta o nome).</p>
+<p><strong>Exercício 5:</strong> 1) <strong>Joana Dias</strong> está sem aspas: <code>'Joana Dias'</code>. 2) Falta o <strong>ponto e vírgula</strong> no fim.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>INSERT INTO tabela (colunas) VALUES (valores);</strong> guarda uma linha nova. As duas listas casam na ordem.</li>
+<li>Dá para guardar <strong>várias linhas</strong> num comando, separadas por vírgula.</li>
+<li>O vazio é <strong>NULL sem aspas</strong>, ou a coluna fora da lista.</li>
+<li><strong>Ordem de chegada:</strong> primeiro quem não aponta para ninguém.</li>
+<li>As recusas da Dona Íntegra: <strong>UNIQUE</strong>, <strong>NOT NULL</strong>, <strong>CHECK</strong> e <strong>FOREIGN KEY</strong>. Erro é proteção.</li>
+<li>Texto entre aspas simples; apóstrofo dentro do texto se escreve com duas aspas ( ’’ ).</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>A casa está mobiliada. Agora vem a parte que dá sentido a tudo: <strong>perguntar</strong>. Quem mora na Vila Nova? Quais livros estão fora? Quem está atrasado? No <strong>Capítulo 24: Fazer perguntas ao banco</strong>, você vai dominar o <strong>SELECT</strong>, o comando mais usado de todo o SQL, e vai aprender a juntar tabelas para ver o nome do leitor ao lado do título do livro.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>SQLITE.</strong> <em>INSERT</em>. A documentação oficial do comando, inclusive a forma com várias linhas. <a href="https://www.sqlite.org/lang_insert.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>SQL As Understood By SQLite: literal values</em>. Explica as aspas simples e como escrever um apóstrofo dentro do texto. <a href="https://www.sqlite.org/lang_expr.html#literal_values_constants_">Ler a documentação</a> (em inglês).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-22.html">← Criar as tabelas</a><a href="capitulo-24.html">Fazer perguntas ao banco →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

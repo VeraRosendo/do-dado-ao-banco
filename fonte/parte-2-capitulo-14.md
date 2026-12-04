@@ -4,7 +4,7 @@ parte: Parte 2 · Desenhar antes de construir
 numero: Capítulo 14
 arquivo: capitulo-14.html
 anterior: capitulo-13.html|Casos especiais
-proximo: |Parte 3: Vocabulário novo para coisas conhecidas
+proximo: capitulo-15.html|Vocabulário novo para coisas conhecidas
 ---
 
 Chegou o dia. Nos últimos seis capítulos, você aprendeu cada peça do croqui separadamente: entidade, atributo, relacionamento, cardinalidade, tipos de atributo, chave, atributo de relacionamento, entidade associativa, autorrelacionamento e especialização. Agora vai juntar tudo num trabalho só: transformar um **texto** contando como a Vira-Página funciona no **croqui completo** da biblioteca, com o **dicionário de dados** inteiro.

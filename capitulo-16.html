@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As chaves · Do Dado ao Banco</title>
+<meta name="description" content="Parte 3 · Do desenho às tabelas, Capítulo 16: As chaves. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="As chaves · Do Dado ao Banco">
+<meta property="og:description" content="Parte 3 · Do desenho às tabelas, Capítulo 16. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-16.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 3 · Do desenho às tabelas · Capítulo 16</span>
+<h1>As chaves</h1>
+<p>No croqui, as ligações eram losangos. Na tabela, não existe losango: só linhas e colunas. Então como a tabela de livros vai “saber” de qual editora veio cada livro? A resposta é uma das ideias mais bonitas de toda a apostila, e cabe numa coluna só.</p>
+<p>Mas, antes, a bolinha preta precisa ganhar o seu nome de gente grande.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>5 palavras novas</strong>: chave primária, chave candidata, chave artificial, chave estrangeira e integridade referencial. São as peças que fazem as tabelas conversarem entre si.</p>
+</div>
+<h2 id="a-chave-primária">16.1 A chave primária</h2>
+<p>No capítulo 11, a bolinha preta era a <strong>chave</strong>: o atributo que nunca repete, quase nunca muda e nunca fica vazio. Na tabela, ela continua com o mesmo trabalho e ganha um nome completo.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: chave primária</strong></p>
+<p><strong>Chave primária</strong> é a coluna (ou o grupo de colunas) cujo valor <strong>identifica uma linha só</strong> da tabela. Em inglês, <strong>primary key</strong>, e por isso muita gente escreve só <strong>PK</strong>.</p>
+<p>Regras que o banco vai cobrar: na chave primária, <strong>nunca</strong> há dois valores iguais, e <strong>nunca</strong> há valor nulo.</p>
+<p>Na Vira-Página: <strong>carteirinha</strong> é a chave primária de <strong>leitores</strong>.</p>
+</div>
+<h3 id="por-que-primária-a-chave-candidata">Por que “primária”? A chave candidata</h3>
+<p>Às vezes, mais de uma coluna passa no teste das três perguntas (capítulo 11). Na tabela <strong>editoras</strong>, o <strong>CNPJ</strong> nunca repete; o <strong>nome</strong> da editora, numa cidade pequena, talvez também não. As duas são <strong>candidatas</strong> a chave. Uma é escolhida como a principal: a <strong>primária</strong>.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: chave candidata</strong></p>
+<p><strong>Chave candidata</strong> é qualquer coluna (ou grupo) que <strong>poderia</strong> ser a chave primária, porque não repete. Entre as candidatas, escolhe-se <strong>uma</strong> para ser a primária. As outras continuam valendo como regra de “não pode repetir”.</p>
+</div>
+<h3 id="a-chave-artificial-o-número-inventado">A chave artificial: o número inventado</h3>
+<p>No capítulo 11, você viu que, quando nenhum atributo natural passa no teste, a gente <strong>inventa um número</strong>. Esse número tem nome.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: chave artificial</strong></p>
+<p><strong>Chave artificial</strong> é uma chave <strong>inventada</strong> só para identificar as linhas, sem significado fora do banco: carteirinha, código, número do pedido.</p>
+<p>O contrário é a <strong>chave natural</strong>, que já existe no mundo: CNPJ, placa de carro.</p>
+</div>
+<p>A chave artificial tem uma vantagem enorme: ela <strong>nunca muda</strong>, porque não depende de nada do mundo lá fora. Por isso, a Vira-Página vai usar chaves artificiais em quase tudo, inclusive num lugar que ficou em aberto no capítulo 14: os <strong>empréstimos</strong>. Em vez de identificar cada empréstimo por “leitor + livro + data de saída”, cada um ganha um <strong>número</strong> próprio (1, 2, 3…). É mais simples de escrever, de procurar e de citar no balcão: “o empréstimo número 5”.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Um número para cada empréstimo. Exatamente como eu fazia no caderno, com a caneta vermelha.</p>
+</div>
+</div>
+<h2 id="a-chave-estrangeira-uma-tabela-apontando-para-outra">16.2 A chave estrangeira: uma tabela apontando para outra</h2>
+<p>Agora o mistério do começo. A tabela <strong>livros</strong> precisa dizer de qual editora veio cada livro. A solução: colocar, na tabela de livros, <strong>uma coluna com a chave primária da editora</strong>.</p>
+<p><strong>editoras</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>cnpj</strong></th>
+<th><strong>nome</strong></th>
+<th><strong>cidade</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11.111.111/0001-11</td>
+<td>Editora Exemplo</td>
+<td>São Paulo</td>
+</tr>
+<tr class="even">
+<td>22.222.222/0001-22</td>
+<td>Editora Horizonte</td>
+<td>Vitória</td>
+</tr>
+</tbody>
+</table>
+<p><strong>livros</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>codigo</strong></th>
+<th><strong>titulo</strong></th>
+<th><strong>ano</strong></th>
+<th><strong>cnpj_editora</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1024</td>
+<td>Dom Casmurro</td>
+<td>2019</td>
+<td>11.111.111/0001-11</td>
+</tr>
+<tr class="even">
+<td>2001</td>
+<td>O Cortiço</td>
+<td>2015</td>
+<td>22.222.222/0001-22</td>
+</tr>
+<tr class="odd">
+<td>3001</td>
+<td>Contos da Vila</td>
+<td>2022</td>
+<td>22.222.222/0001-22</td>
+</tr>
+</tbody>
+</table>
+<p>A coluna <strong>cnpj_editora</strong> é uma <strong>setinha</strong>: ela aponta para uma linha da tabela editoras. Para saber de onde veio o Dom Casmurro, você lê o CNPJ na linha dele e procura esse CNPJ na tabela editoras: Editora Exemplo, de São Paulo.</p>
+<figure>
+<img src="imagens/p3-chave-estrangeira.png" style="width:80.0%" alt="Duas tabelas: editoras (cnpj PK, nome, cidade) e livros (codigo PK, titulo, ano, cnpj_editora FK). Uma seta sai da coluna cnpj_editora e aponta para a tabela editoras" />
+<figcaption aria-hidden="true">Duas tabelas: editoras (cnpj PK, nome, cidade) e livros (codigo PK, titulo, ano, cnpj_editora FK). Uma seta sai da coluna cnpj_editora e aponta para a tabela editoras</figcaption>
+</figure>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: chave estrangeira</strong></p>
+<p><strong>Chave estrangeira</strong> é uma coluna que guarda <strong>a chave primária de outra tabela</strong>, para apontar para uma linha dela. Em inglês, <strong>foreign key</strong>, ou <strong>FK</strong>.</p>
+<p>“Estrangeira” porque é uma chave que <strong>veio de fora</strong>: é a chave de outra tabela, morando nesta.</p>
+<p>Na Vira-Página: <strong>cnpj_editora</strong>, na tabela livros, é chave estrangeira que aponta para <strong>editoras</strong>.</p>
+</div>
+<p>Repare no costume do nome: <strong>cnpj_editora</strong> diz <strong>o quê</strong> (o CNPJ) e <strong>de quem</strong> (da editora). Assim, quem lê a tabela sabe na hora para onde a setinha aponta.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Espere… a setinha faz o meu trabalho? Ela casa o livro com a editora?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Faz. O seu losango virou uma coluna. Você não sumiu: você se mudou para dentro da tabela.</p>
+</div>
+</div>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Morar dentro do livro… Sempre foi o meu sonho.</p>
+</div>
+</div>
+<h3 id="por-que-a-setinha-fica-do-lado-do-livro">Por que a setinha fica do lado do livro?</h3>
+<p>Uma editora tem <strong>muitos</strong> livros; cada livro tem <strong>uma</strong> editora (é a ligação 1:N do capítulo 10). Se a setinha ficasse na tabela editoras, a Editora Horizonte precisaria de uma célula com <strong>dois</strong> códigos de livro (2001 e 3001), e amanhã de três, de dez… Uma célula não guarda uma lista. Na tabela livros, cada livro tem <strong>uma</strong> editora só: uma célula basta.</p>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>A chave estrangeira fica <strong>do lado do “muitos”</strong>. Cada livro aponta para a sua editora; a editora não precisa apontar para os livros. A regra completa está no próximo capítulo.</p>
+</div>
+<h2 id="integridade-referencial-a-setinha-não-pode-apontar-para-o-nada">16.3 Integridade referencial: a setinha não pode apontar para o nada</h2>
+<p>Imagine que alguém cadastra um livro com o CNPJ <strong>99.999.999/0001-99</strong>, que não existe na tabela editoras. A setinha aponta para… ninguém. Quem procurar a editora desse livro não vai achar nada.</p>
+<p>Ou o contrário: a Editora Horizonte sai do cadastro, mas O Cortiço e Contos da Vila continuam apontando para ela. Duas setinhas apontando para o vazio.</p>
+<p>É aqui que a Dona Íntegra brilha. Lembra das tarefas dela, no capítulo 4? Uma era cuidar da <strong>integridade</strong>.</p>
+<div class="caixa palavra">
+<p><strong>📖 Palavra nova: integridade referencial</strong></p>
+<p><strong>Integridade referencial</strong> é a regra que garante que <strong>toda chave estrangeira aponta para uma linha que existe</strong>. O banco recusa:</p>
+<ul>
+<li>cadastrar um livro com um CNPJ que não está em editoras;</li>
+<li>apagar uma editora que ainda tem livros apontando para ela.</li>
+</ul>
+<p>“Referencial” porque é sobre as <strong>referências</strong>, as setinhas.</p>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Setinha apontando para o nada? Não no meu turno.</p>
+</div>
+</div>
+<p>Na Parte 4, você vai ver a Dona Íntegra recusando de verdade, com uma mensagem de erro. E vai ficar feliz com isso.</p>
+<h2 id="chave-primária-com-duas-colunas">16.4 Chave primária com duas colunas</h2>
+<p>No capítulo 11, você viu a <strong>chave composta</strong>: duas colunas juntas que nunca repetem. Ela também existe na tabela. Na Parte 3, ela vai aparecer muito em tabelas que <strong>ligam</strong> outras duas, como a dos telefones:</p>
+<p><strong>telefones</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>carteirinha</strong></th>
+<th><strong>telefone</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>(27) 99999-0001</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>(27) 3333-0001</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>(27) 98888-0002</td>
+</tr>
+</tbody>
+</table>
+<p>A carteirinha 1 aparece duas vezes. O telefone também poderia repetir (dois irmãos com o mesmo fixo). Mas o par <strong>(carteirinha, telefone)</strong> nunca repete. A chave primária é o par. E repare: a carteirinha, aqui, é <strong>ao mesmo tempo</strong> parte da chave primária e chave estrangeira (aponta para leitores). Uma coluna pode ter os dois papéis.</p>
+<h2 id="pegadinhas">16.5 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: guardar o nome da editora no lugar da chave</strong></p>
+<p>Escrever “Editora Horizonte” na tabela livros, em vez do CNPJ. Se a editora mudar de nome, você vai ter que corrigir em todos os livros, e algum vai escapar. É a <strong>inconsistência</strong> do capítulo 3. A setinha guarda <strong>a chave</strong>, e o nome fica num lugar só: na tabela editoras.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: a setinha do lado errado</strong></p>
+<p>Uma coluna <strong>livros</strong> na tabela editoras, com “2001, 3001”. Uma célula com lista é sinal de setinha do lado errado. Lado do “muitos”!</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: chave primária que muda</strong></p>
+<p>Usar o e-mail ou o telefone como chave primária. Quando o leitor trocar de e-mail, todas as setinhas que apontavam para ele ficam erradas. Prefira chaves artificiais, que nunca mudam.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: achar que estrangeira não pode repetir</strong></p>
+<p>A chave <strong>primária</strong> nunca repete. A <strong>estrangeira</strong> pode repetir à vontade: vários livros apontam para a mesma editora. É exatamente essa repetição que mostra o “muitos”.</p>
+</div>
+<h2 id="exercícios">16.6 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>Entidades: <strong>Turma</strong> (código, idioma, horário) e <strong>Professor</strong> (código, nome). Cada turma tem um professor; cada professor tem várias turmas.</p>
+<ul>
+<li>Chaves primárias: <strong>turmas.codigo</strong> e <strong>professores.codigo</strong> (artificiais).</li>
+<li>O lado do “muitos” é <strong>turmas</strong> (um professor, muitas turmas). A setinha mora em turmas: coluna <strong>codigo_professor</strong>, chave estrangeira para professores.</li>
+</ul>
+<p><strong>professores</strong> (codigo PK, nome) · <strong>turmas</strong> (codigo PK, idioma, horario, codigo_professor FK)</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>Entidades: <strong>Tutor</strong> (código, nome, telefone) e <strong>Animal</strong> (código, nome, espécie). Cada animal tem um tutor; cada tutor pode ter vários animais.</p>
+<p><strong>tutores</strong> (________ PK, nome, telefone) · <strong>animais</strong> (codigo PK, nome, especie, ________ FK)</p>
+<h3 id="exercício-3-sozinho">Exercício 3 (sozinho)</h3>
+<p>Entidades: <strong>Departamento</strong> (sigla, nome) e <strong>Funcionário</strong> (matrícula, nome, e-mail). Cada funcionário trabalha em um departamento; cada departamento tem vários funcionários.</p>
+<ol type="a">
+<li><p>Quais são as chaves primárias? Alguma é natural?</p></li>
+<li><p>Onde mora a chave estrangeira? Dê um nome a ela.</p></li>
+<li><p>Desenhe as duas tabelas com três linhas de exemplo cada.</p></li>
+<li><p>O e-mail é chave candidata? Por que não é a primária?</p></li>
+</ol>
+<h3 id="exercício-4-integridade-referencial">Exercício 4 (integridade referencial)</h3>
+<p>Com as tabelas editoras e livros da seção 16.2, diga se a Dona Íntegra aceita ou recusa, e por quê:</p>
+<ol type="a">
+<li><p>Cadastrar o livro 4001, com cnpj_editora = 33.333.333/0001-33 (que não existe em editoras).</p></li>
+<li><p>Apagar a Editora Exemplo.</p></li>
+<li><p>Cadastrar uma editora nova, sem nenhum livro.</p></li>
+<li><p>Cadastrar dois livros com o mesmo cnpj_editora.</p></li>
+</ol>
+<h2 id="gabarito-comentado">16.7 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. O nome <strong>codigo_professor</strong> diz o quê (código) e de quem (do professor).</p>
+<p><strong>Exercício 2:</strong> tutores (<strong>codigo</strong> PK, nome, telefone) · animais (codigo PK, nome, especie, <strong>codigo_tutor</strong> FK).</p>
+<p><strong>Exercício 3:</strong> a) departamentos: <strong>sigla</strong> (natural, já existe na empresa: “RH”, “TI”); funcionarios: <strong>matricula</strong> (artificial). b) Em <strong>funcionarios</strong> (lado do “muitos”): <strong>sigla_departamento</strong>, apontando para departamentos. c) Por exemplo: departamentos (“RH”, Recursos Humanos), (“TI”, Tecnologia), (“FIN”, Financeiro); funcionarios (101, Carla Dias, carla@empresa.exemplo, “TI”), (102, Bruno Lima, bruno@empresa.exemplo, “RH”), (103, Rosa Lima, rosa@empresa.exemplo, “TI”). d) Sim, é <strong>candidata</strong> (cada funcionário tem o seu). Não é a primária porque <strong>muda</strong> (troca de e-mail, troca de domínio da empresa). A matrícula nunca muda.</p>
+<p><strong>Exercício 4:</strong> a) <strong>Recusa</strong>: a setinha apontaria para uma editora que não existe. b) <strong>Recusa</strong>: o Dom Casmurro aponta para ela; apagar deixaria a setinha apontando para o nada. c) <strong>Aceita</strong>: nenhuma regra exige que a editora tenha livro (é o (0,n) do croqui). d) <strong>Aceita</strong>: chave estrangeira pode repetir; é o “muitos”.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>Chave primária (PK):</strong> identifica cada linha; nunca repete, nunca é nula.</li>
+<li><strong>Chave candidata:</strong> qualquer coluna que poderia ser a primária. Escolhe-se uma.</li>
+<li><strong>Chave artificial:</strong> número inventado (carteirinha, código). Nunca muda. A Vira-Página dá um <strong>número</strong> a cada empréstimo.</li>
+<li><strong>Chave estrangeira (FK):</strong> a chave de outra tabela, guardada aqui, como uma setinha. É assim que as tabelas se ligam: o losango se muda para dentro da tabela.</li>
+<li>A estrangeira fica <strong>do lado do “muitos”</strong> e <strong>pode repetir</strong>.</li>
+<li><strong>Integridade referencial:</strong> nenhuma setinha aponta para o nada. A Dona Íntegra recusa o que quebraria essa regra.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Você já sabe transformar uma ligação 1:N numa setinha. E as outras? No <strong>Capítulo 17: A receita de tradução</strong>, você vai receber a receita completa, passo a passo, para transformar qualquer croqui em tabelas: entidades, atributos de todos os tipos e as ligações 1:1, 1:N e N:N.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>CODD, Edgar F.</strong> A relational model of data for large shared data banks. <em>Communications of the ACM</em>, v. 13, n. 6, p. 377-387, jun. 1970. O artigo já define a chave primária (<em>primary key</em>) e a chave estrangeira (<em>foreign key</em>): um domínio que não é a chave primária da sua relação, mas cujos valores são os da chave primária de outra relação.</li>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Explica chave primária, chave alternativa e chave estrangeira, e as restrições de integridade.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 5 define chave candidata, chave primária, chave estrangeira e a restrição de integridade referencial.</li>
+<li><strong>SQLITE.</strong> <em>SQLite Foreign Key Support</em>. Mostra como o SQLite cobra a integridade referencial, com exemplos de inclusões recusadas. <a href="https://www.sqlite.org/foreignkeys.html">Ler a documentação</a> (em inglês).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-15.html">← Vocabulário novo para coisas conhecidas</a><a href="capitulo-17.html">A receita de tradução →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

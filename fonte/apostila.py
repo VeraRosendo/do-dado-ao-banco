@@ -19,12 +19,7 @@ from build import FILTRO, REFERENCIA, ler  # noqa: E402
 
 QUEBRA = '\n\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
 
-PARTES_FUTURAS = """
-### Em preparação
-
-- **Parte 3 · Do desenho às tabelas:** vocabulário novo para coisas conhecidas, as chaves, a receita de tradução, casos especiais, a tabela está arrumada?, a biblioteca traduzida.
-- **Parte 4 · O banco ganha vida:** os comandos que criam, preenchem e consultam o banco da Vira-Página.
-"""
+PARTES_FUTURAS = ""
 
 
 def grande(frase, tamanho, cor):

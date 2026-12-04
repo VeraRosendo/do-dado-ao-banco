@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trocar, apagar e o perigo do filtro esquecido · Do Dado ao Banco</title>
+<meta name="description" content="Parte 4 · O banco ganha vida, Capítulo 25: Trocar, apagar e o perigo do filtro esquecido. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="Trocar, apagar e o perigo do filtro esquecido · Do Dado ao Banco">
+<meta property="og:description" content="Parte 4 · O banco ganha vida, Capítulo 25. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-25.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 4 · O banco ganha vida · Capítulo 25</span>
+<h1>Trocar, apagar e o perigo do filtro esquecido</h1>
+<p>A vida da biblioteca não para. A Ana devolve O Cortiço. A Carla se muda para o Centro. O Pedro troca de telefone. Cada uma dessas mudanças precisa chegar ao banco, e para isso existem dois comandos: <strong>UPDATE</strong>, que troca, e <strong>DELETE</strong>, que apaga.</p>
+<p>São comandos simples. E são, de longe, os mais perigosos do SQL. Este capítulo ensina os dois e, principalmente, <strong>o hábito</strong> que impede o desastre.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Atenção total neste capítulo. Eu já vi bibliotecas inteiras sumirem por causa de uma palavra esquecida.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Uma palavra só? Qual?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>WHERE.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Neste capítulo você vai conhecer <strong>2 comandos novos</strong>, <strong>UPDATE</strong> (atualize) e <strong>DELETE</strong> (apague), e <strong>3 palavras</strong> da rede de segurança: <strong>BEGIN</strong> (comece), <strong>ROLLBACK</strong> (desfaça) e <strong>COMMIT</strong> (confirme). Elas vêm da <strong>transação</strong> que você conheceu no capítulo 4.</p>
+</div>
+<h2 id="trocar-um-valor-update">25.1 Trocar um valor: UPDATE</h2>
+<p>A Ana devolveu O Cortiço hoje. O empréstimo número 2 precisa ganhar a data de devolução.</p>
+<pre><code>UPDATE emprestimos SET data_devolucao = &#39;2026-12-04&#39; WHERE numero = 2;</code></pre>
+<p><strong>Passo 1: palavra por palavra</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>UPDATE</code></td>
+<td>ATUALIZE</td>
+<td>Ordem para trocar valores de linhas que já existem</td>
+</tr>
+<tr class="even">
+<td><code>emprestimos</code></td>
+<td>(tabela)</td>
+<td>Em qual tabela</td>
+</tr>
+<tr class="odd">
+<td><code>SET</code></td>
+<td>DEFINA</td>
+<td>Avisa qual coluna vai receber valor novo</td>
+</tr>
+<tr class="even">
+<td><code>data_devolucao</code></td>
+<td>(coluna)</td>
+<td>A coluna que muda</td>
+</tr>
+<tr class="odd">
+<td><code>=</code></td>
+<td>IGUAL A</td>
+<td>Aqui quer dizer “passa a ser”</td>
+</tr>
+<tr class="even">
+<td><code>'2026-12-04'</code></td>
+<td>(valor)</td>
+<td>O valor novo</td>
+</tr>
+<tr class="odd">
+<td><code>WHERE</code></td>
+<td>ONDE</td>
+<td>“Somente nas linhas em que”</td>
+</tr>
+<tr class="even">
+<td><code>numero</code></td>
+<td>(coluna)</td>
+<td>A coluna que identifica a linha</td>
+</tr>
+<tr class="odd">
+<td><code>=</code></td>
+<td>IGUAL A</td>
+<td>Comparação</td>
+</tr>
+<tr class="even">
+<td><code>2</code></td>
+<td>(valor)</td>
+<td>O número do empréstimo</td>
+</tr>
+<tr class="odd">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 2: a frase inteira, ao pé da letra</strong></p>
+<blockquote>
+<p>ATUALIZE emprestimos DEFINA data_devolucao IGUAL A ‘2026-12-04’ ONDE numero IGUAL A 2.</p>
+</blockquote>
+<p><strong>Passo 3: em português do dia a dia</strong></p>
+<blockquote>
+<p>No empréstimo número 2, anote que o livro voltou em 4 de dezembro de 2026.</p>
+</blockquote>
+<p>Repare que o <code>=</code> aparece <strong>duas vezes</strong>, com dois trabalhos diferentes: depois do <strong>SET</strong>, ele quer dizer “passa a ser”; depois do <strong>WHERE</strong>, ele quer dizer “é igual a?”. Leia com calma.</p>
+<h3 id="trocar-mais-de-uma-coluna">Trocar mais de uma coluna</h3>
+<p>A Carla mudou de endereço. Várias colunas mudam de uma vez, separadas por vírgula:</p>
+<pre><code>UPDATE leitores
+SET rua = &#39;Rua do Sol&#39;, numero = &#39;120&#39;, bairro = &#39;Centro&#39;
+WHERE carteirinha = 3;</code></pre>
+<p>Em português: <strong>na ficha da carteirinha 3, troque a rua, o número e o bairro.</strong></p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>A Carla se mudou! E o banco nem precisou de caminhão de mudança!</p>
+</div>
+</div>
+<h2 id="o-perigo-do-filtro-esquecido">25.2 O perigo do filtro esquecido</h2>
+<p>Agora olhe este comando com muita atenção:</p>
+<pre><code>UPDATE leitores SET bairro = &#39;Centro&#39;;</code></pre>
+<p>Frase literal: ATUALIZE leitores DEFINA bairro IGUAL A ‘Centro’. <strong>Não tem WHERE.</strong> E, sem WHERE, não há filtro: o banco entende “em <strong>todas</strong> as linhas”. A Ana, o Pedro, a Carla, todos os leitores do banco passam a morar no Centro. Num instante. Sem pedir confirmação. Sem mensagem de erro, porque o comando está <strong>gramaticalmente perfeito</strong>.</p>
+<div class="caixa pegadinha">
+<p><strong>⚠️ O perigo do filtro esquecido</strong></p>
+<p><strong>UPDATE sem WHERE muda todas as linhas. DELETE sem WHERE apaga todas as linhas.</strong></p>
+<p>O banco não pergunta “tem certeza?”. Ele obedece. É o erro mais famoso de quem trabalha com banco de dados, e acontece com gente experiente, num dia de pressa.</p>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>E agora? Como eu descubro onde cada um morava?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Se não houver cópia de segurança, não descobre. Por isso a gente aprende o hábito antes do desastre, e não depois.</p>
+</div>
+</div>
+<h3 id="o-hábito-perguntar-antes-de-mexer">O hábito: perguntar antes de mexer</h3>
+<p>Antes de qualquer UPDATE ou DELETE, faça <strong>um SELECT com o mesmo WHERE</strong>. Ele mostra <strong>exatamente</strong> as linhas que vão ser mexidas.</p>
+<p><strong>1. Pergunte:</strong></p>
+<pre><code>SELECT * FROM leitores WHERE carteirinha = 3;</code></pre>
+<p><strong>2. Confira:</strong> apareceu só a Carla? Uma linha só? Era essa mesma?</p>
+<p><strong>3. Só então troque</strong>, copiando o <strong>mesmo</strong> WHERE:</p>
+<pre><code>UPDATE leitores SET bairro = &#39;Centro&#39; WHERE carteirinha = 3;</code></pre>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: o hábito em três passos</strong></p>
+<ol type="1">
+<li><strong>SELECT</strong> com o WHERE.</li>
+<li><strong>Confira</strong> as linhas que apareceram.</li>
+<li><strong>UPDATE ou DELETE</strong> com o <strong>mesmo</strong> WHERE, copiado e colado.</li>
+</ol>
+<p>Um truque a mais: escreva <strong>o WHERE primeiro</strong> e o resto do comando depois. Assim, ele nunca é esquecido.</p>
+</div>
+<h2 id="apagar-linhas-delete">25.3 Apagar linhas: DELETE</h2>
+<p>O Pedro trocou de telefone. O número antigo sai, o novo entra. O novo entra com INSERT (capítulo 23); o antigo sai com DELETE:</p>
+<pre><code>DELETE FROM telefones WHERE carteirinha = 2 AND telefone = &#39;(27) 98888-0002&#39;;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DELETE</code></td>
+<td>APAGUE</td>
+<td>Ordem para apagar linhas inteiras</td>
+</tr>
+<tr class="even">
+<td><code>FROM</code></td>
+<td>DE</td>
+<td>De qual tabela</td>
+</tr>
+<tr class="odd">
+<td><code>telefones</code></td>
+<td>(tabela)</td>
+<td>A tabela de telefones</td>
+</tr>
+<tr class="even">
+<td><code>WHERE</code></td>
+<td>ONDE</td>
+<td>“Somente nas linhas em que”</td>
+</tr>
+<tr class="odd">
+<td><code>carteirinha = 2</code></td>
+<td>(condição)</td>
+<td>A carteirinha é 2</td>
+</tr>
+<tr class="even">
+<td><code>AND</code></td>
+<td>E</td>
+<td>As duas condições precisam valer</td>
+</tr>
+<tr class="odd">
+<td><code>telefone = '(27) 98888-0002'</code></td>
+<td>(condição)</td>
+<td>O telefone é este</td>
+</tr>
+<tr class="even">
+<td><code>;</code></td>
+<td>(ponto final)</td>
+<td>Fim do comando</td>
+</tr>
+</tbody>
+</table>
+<p>Frase literal: APAGUE DE telefones ONDE carteirinha IGUAL A 2 E telefone IGUAL A ‘(27) 98888-0002’.</p>
+<p>Em português: <strong>apague o telefone antigo do Pedro.</strong></p>
+<p>Repare que o DELETE apaga <strong>linhas inteiras</strong>, por isso ele não tem lista de colunas. Para esvaziar <strong>uma célula</strong> só, não se usa DELETE: usa-se UPDATE com NULL (<code>SET telefone = NULL</code>).</p>
+<h2 id="a-dona-íntegra-protege-as-setinhas">25.4 A Dona Íntegra protege as setinhas</h2>
+<p>E se alguém tentar apagar a <strong>Ana</strong> do cadastro?</p>
+<pre><code>DELETE FROM leitores WHERE carteirinha = 1;</code></pre>
+<p>Resposta: <code>FOREIGN KEY constraint failed</code>. <strong>Recusado.</strong> A Ana tem empréstimos e telefones apontando para ela. Se ela sumisse, essas setinhas apontariam para o nada. É a integridade referencial (capítulo 16), trabalhando de verdade.</p>
+<p>Para tirar uma leitora do banco, seria preciso, primeiro, apagar (ou passar para outra pessoa) tudo o que aponta para ela. Na prática, muitas bibliotecas <strong>não apagam</strong> leitores antigos: preferem acrescentar uma coluna como <strong>ativo</strong> (“sim” ou “não”) e marcar quem saiu. Assim, o histórico de empréstimos continua inteiro.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Ninguém sai da minha biblioteca deixando livro para trás.</p>
+</div>
+</div>
+<h2 id="a-rede-de-segurança-a-transação">25.5 A rede de segurança: a transação</h2>
+<p>No capítulo 4, você conheceu a <strong>transação</strong>: um conjunto de mudanças que acontece <strong>inteiro ou não acontece</strong>. Ela também serve como rede de segurança. Funciona assim:</p>
+<pre><code>BEGIN;
+UPDATE leitores SET bairro = &#39;Centro&#39; WHERE carteirinha = 3;
+SELECT * FROM leitores;</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BEGIN</code></td>
+<td>COMECE</td>
+<td>Abre uma transação: as mudanças daqui em diante ficam “a lápis”</td>
+</tr>
+</tbody>
+</table>
+<p>Olhe o resultado do SELECT. Ficou como você queria? Então <strong>confirme</strong>:</p>
+<pre><code>COMMIT;</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>COMMIT</code></td>
+<td>CONFIRME</td>
+<td>Passa as mudanças “a caneta”: agora valem</td>
+</tr>
+</tbody>
+</table>
+<p>Deu errado? <strong>Desfaça</strong>, e tudo volta a ser como era antes do BEGIN:</p>
+<pre><code>ROLLBACK;</code></pre>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Palavra</strong></th>
+<th><strong>Tradução literal</strong></th>
+<th><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ROLLBACK</code></td>
+<td>DESFAÇA</td>
+<td>Apaga tudo o que foi feito a lápis desde o BEGIN</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto: lápis e caneta</strong></p>
+<p><strong>BEGIN</strong> pega o lápis. Tudo o que você fizer depois fica a lápis. <strong>COMMIT</strong> passa a caneta. <strong>ROLLBACK</strong> apaga o lápis.</p>
+<p>Com o BEGIN, até o filtro esquecido tem conserto: se você rodar um UPDATE sem WHERE, é só fazer ROLLBACK antes do COMMIT.</p>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Eu quero viver a vida inteira com BEGIN na frente.</p>
+</div>
+</div>
+<h2 id="pegadinhas">25.6 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: WHERE pelo nome</strong></p>
+<p><code>UPDATE leitores SET bairro = 'Centro' WHERE nome = 'Maria Silva';</code> Lembra das duas Marias Silva (capítulo 11)? As duas se mudariam. No WHERE de um UPDATE ou DELETE, use a <strong>chave primária</strong>: ela garante uma linha só.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: DELETE para esvaziar uma célula</strong></p>
+<p><code>DELETE telefone FROM leitores...</code> não existe. DELETE apaga a <strong>linha inteira</strong>. Para esvaziar uma célula, <code>UPDATE ... SET coluna = NULL WHERE ...</code>.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: esquecer o COMMIT</strong></p>
+<p>Depois de um BEGIN, enquanto não houver COMMIT, as mudanças estão a lápis. Se a página do Fiddle for fechada, elas se perdem. Abriu com BEGIN, feche com COMMIT ou ROLLBACK.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: trocar a chave primária</strong></p>
+<p><code>UPDATE leitores SET carteirinha = 10 WHERE carteirinha = 1;</code> Com empréstimos apontando para a carteirinha 1, a Dona Íntegra recusa: as setinhas ficariam apontando para o nada. Chave primária não se troca (capítulo 16: por isso preferimos chaves que nunca mudam).</p>
+</div>
+<h2 id="exercícios">25.7 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>A Carla devolveu Contos da Vila (empréstimo 4) hoje.</p>
+<ol type="1">
+<li>Pergunte: <code>SELECT * FROM emprestimos WHERE numero = 4;</code> (aparece uma linha, a da Carla, com a devolução vazia).</li>
+<li>Troque: <code>UPDATE emprestimos SET data_devolucao = '2026-12-04' WHERE numero = 4;</code></li>
+<li>Confira: <code>SELECT * FROM emprestimos WHERE numero = 4;</code> (agora a devolução está preenchida).</li>
+</ol>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>A Editora Aurora mudou para Niterói.</p>
+<pre><code>SELECT * FROM editoras WHERE cnpj = ________;
+UPDATE ________ SET ________ = &#39;Niterói&#39; WHERE cnpj = &#39;33.333.333/0001-33&#39;;</code></pre>
+<h3 id="exercício-3-sozinho">Exercício 3 (sozinho)</h3>
+<ol type="a">
+<li><p>O Pedro ganhou um telefone novo, (27) 92222-0002, e o antigo, (27) 98888-0002, deve sair. Escreva os comandos, com o hábito do SELECT antes.</p></li>
+<li><p>A biblioteca prorrogou o empréstimo 5 por mais uma semana: a data prevista passa a ser 2026-10-22. Escreva os comandos.</p></li>
+</ol>
+<h3 id="exercício-4-o-que-acontece">Exercício 4 (o que acontece?)</h3>
+<p>Diga o que cada comando faz. Não rode os perigosos fora de uma transação!</p>
+<ol type="a">
+<li><p><code>DELETE FROM emprestimos WHERE data_devolucao IS NOT NULL;</code></p></li>
+<li><p><code>UPDATE livros SET ano = 2020;</code></p></li>
+<li><p><code>DELETE FROM editoras WHERE cnpj = '11.111.111/0001-11';</code></p></li>
+<li><p><code>DELETE FROM autorias;</code></p></li>
+</ol>
+<h3 id="exercício-5-a-rede-de-segurança">Exercício 5 (a rede de segurança)</h3>
+<p>Escreva a sequência de comandos para: abrir uma transação, apagar <strong>todos</strong> os telefones, conferir que a tabela ficou vazia, e desfazer tudo. Depois, confira que os telefones voltaram.</p>
+<h2 id="gabarito-comentado">25.8 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que o SELECT foi feito <strong>antes e depois</strong>: antes para conferir a linha, depois para conferir a mudança.</p>
+<p><strong>Exercício 2:</strong> <code>SELECT * FROM editoras WHERE cnpj = '33.333.333/0001-33';</code> e <code>UPDATE editoras SET cidade = 'Niterói' WHERE cnpj = '33.333.333/0001-33';</code></p>
+<p><strong>Exercício 3:</strong></p>
+<ol type="a">
+<li></li>
+</ol>
+<pre><code>SELECT * FROM telefones WHERE carteirinha = 2;
+INSERT INTO telefones (carteirinha, telefone) VALUES (2, &#39;(27) 92222-0002&#39;);
+DELETE FROM telefones WHERE carteirinha = 2 AND telefone = &#39;(27) 98888-0002&#39;;
+SELECT * FROM telefones WHERE carteirinha = 2;</code></pre>
+<p>O novo entrou <strong>antes</strong> de o antigo sair: assim, em nenhum momento o Pedro ficou sem telefone (lembra da regra “pelo menos um telefone”?).</p>
+<ol start="2" type="a">
+<li></li>
+</ol>
+<pre><code>SELECT * FROM emprestimos WHERE numero = 5;
+UPDATE emprestimos SET data_prevista = &#39;2026-10-22&#39; WHERE numero = 5;</code></pre>
+<p><strong>Exercício 4:</strong> a) Apaga <strong>todos os empréstimos já devolvidos</strong>: perde o histórico. Raramente é uma boa ideia. b) <strong>Filtro esquecido!</strong> Todos os livros passam a ser de 2020. c) <strong>Recusado</strong> pela Dona Íntegra: há livros (os Dom Casmurros) apontando para essa editora. d) <strong>Filtro esquecido!</strong> Apaga todas as autorias: os livros perdem todos os autores (os livros e os autores continuam existindo, só a ligação some).</p>
+<p><strong>Exercício 5:</strong></p>
+<pre><code>BEGIN;
+DELETE FROM telefones;
+SELECT COUNT(*) FROM telefones;
+ROLLBACK;
+SELECT COUNT(*) FROM telefones;</code></pre>
+<p>O primeiro COUNT responde <strong>0</strong>; o segundo, depois do ROLLBACK, responde <strong>4</strong> (ou mais, se você guardou telefones nos exercícios). O lápis foi apagado.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li><strong>UPDATE tabela SET coluna = valor WHERE …;</strong> troca valores de linhas que já existem.</li>
+<li><strong>DELETE FROM tabela WHERE …;</strong> apaga linhas inteiras.</li>
+<li><strong>Sem WHERE, UPDATE muda tudo e DELETE apaga tudo</strong>, sem pedir confirmação. É o perigo do filtro esquecido.</li>
+<li>O hábito: <strong>SELECT com o mesmo WHERE antes</strong>; use a <strong>chave primária</strong> no WHERE.</li>
+<li>A Dona Íntegra recusa apagar o que tem setinhas apontando para ele.</li>
+<li><strong>BEGIN</strong> (lápis), <strong>COMMIT</strong> (caneta), <strong>ROLLBACK</strong> (borracha): a rede de segurança.</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>O último capítulo da apostila. No <strong>Capítulo 26: A biblioteca funcionando</strong>, você vai montar o banco completo da Vira-Página com um arquivo só, ensinar à Dona Íntegra a regra mais esperta da biblioteca (o mesmo livro não pode sair duas vezes ao mesmo tempo) e fazer as perguntas que a coordenação faz todo dia: quem está atrasado? Qual livro é o mais pedido? Quantos anos tem cada leitor?</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>SQLITE.</strong> <em>UPDATE</em>. <a href="https://www.sqlite.org/lang_update.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>DELETE</em>. A documentação avisa que, sem WHERE, todas as linhas da tabela são apagadas. <a href="https://www.sqlite.org/lang_delete.html">Ler a documentação</a> (em inglês).</li>
+<li><strong>SQLITE.</strong> <em>BEGIN TRANSACTION</em>. Explica o BEGIN, o COMMIT e o ROLLBACK. <a href="https://www.sqlite.org/lang_transaction.html">Ler a documentação</a> (em inglês).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-24.html">← Fazer perguntas ao banco</a><a href="capitulo-26.html">A biblioteca funcionando →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

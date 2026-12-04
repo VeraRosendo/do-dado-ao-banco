@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A receita de tradução · Do Dado ao Banco</title>
+<meta name="description" content="Parte 3 · Do desenho às tabelas, Capítulo 17: A receita de tradução. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="A receita de tradução · Do Dado ao Banco">
+<meta property="og:description" content="Parte 3 · Do desenho às tabelas, Capítulo 17. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/capitulo-17.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Parte 3 · Do desenho às tabelas · Capítulo 17</span>
+<h1>A receita de tradução</h1>
+<p>Traduzir o croqui em tabelas não exige criatividade: exige <strong>receita</strong>. Como uma receita de bolo, ela tem passos fixos, sempre na mesma ordem, e quem segue os passos chega ao mesmo bolo. Esta receita é ensinada, com pequenas variações, em praticamente todos os livros de banco de dados. Aqui, ela vem em <strong>seis passos</strong>.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Receita? Agora estamos falando a minha língua! Eu sou um dado de cozinha!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Você é um dado de jogo, Dado. Mas a receita serve para você também.</p>
+</div>
+</div>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Este capítulo <strong>não tem palavra nova</strong>: ele usa as palavras dos capítulos 15 e 16 (tabela, coluna, nulo, chave primária, chave estrangeira). O que ele traz é o <strong>modo de fazer</strong>. No fim, há um quadro-resumo para colar na geladeira.</p>
+</div>
+<h2 id="passo-1-cada-entidade-vira-uma-tabela">17.1 Passo 1: cada entidade vira uma tabela</h2>
+<p>Cada retângulo do croqui vira <strong>uma tabela</strong>, com o nome no plural e sem acento (capítulo 15). A bolinha preta vira a <strong>chave primária</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>No croqui</strong></th>
+<th><strong>Na planta</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leitor, chave carteirinha</td>
+<td>tabela <strong>leitores</strong>, chave primária <strong>carteirinha</strong></td>
+</tr>
+<tr class="even">
+<td>Livro, chave código</td>
+<td>tabela <strong>livros</strong>, chave primária <strong>codigo</strong></td>
+</tr>
+<tr class="odd">
+<td>Editora, chave CNPJ</td>
+<td>tabela <strong>editoras</strong>, chave primária <strong>cnpj</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="passo-2-cada-atributo-vira-coluna-com-quatro-cuidados">17.2 Passo 2: cada atributo vira coluna (com quatro cuidados)</h2>
+<p>O atributo <strong>comum</strong> vira uma coluna que <strong>não pode ser nula</strong>. Os outros tipos do capítulo 11 pedem cuidados:</p>
+<p><strong>Opcional (0,1):</strong> vira uma coluna que <strong>pode ser nula</strong>. O apelido do leitor, por exemplo.</p>
+<p><strong>Composto:</strong> <strong>o pai some, os filhos ficam</strong>. O atributo “endereço” não vira coluna; viram colunas os pedaços: <strong>rua</strong>, <strong>numero</strong>, <strong>bairro</strong>. É por isso que a gente dividiu o endereço lá no capítulo 11: para cada pedaço ter a sua própria coluna.</p>
+<p><strong>Derivado:</strong> <strong>não vira coluna</strong>. A idade não é guardada: na Parte 4, você vai ver como o banco a calcula a partir da data de nascimento.</p>
+<p><strong>Multivalorado (1,n) ou (0,n):</strong> <strong>vira uma tabela própria</strong>. Uma célula não guarda lista (capítulo 16), então os telefones do leitor vão para a tabela <strong>telefones</strong>, com duas colunas: a <strong>carteirinha</strong> (chave estrangeira, apontando para o leitor) e o <strong>telefone</strong>. A chave primária é o par.</p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>carteirinha</strong></th>
+<th><strong>telefone</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>(27) 99999-0001</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>(27) 3333-0001</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>(27) 98888-0002</td>
+</tr>
+</tbody>
+</table>
+<p>Se o atributo era <strong>(1,n)</strong>, a regra “todo leitor tem pelo menos um telefone” não cabe na tabela: ela fica anotada no <strong>dicionário de dados</strong>, para o sistema da biblioteca cobrar no cadastro.</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>O telefone saiu de casa e foi morar sozinho. Cresceu.</p>
+</div>
+</div>
+<h2 id="passo-3-ligação-1n-vira-chave-estrangeira-do-lado-do-muitos">17.3 Passo 3: ligação 1:N vira chave estrangeira do lado do “muitos”</h2>
+<p>Você já viu este passo no capítulo 16. Na ligação <strong>Editora (1,1) publica (0,n) Livro</strong>:</p>
+<ul>
+<li>O lado do “muitos” é <strong>livros</strong> (uma editora, muitos livros).</li>
+<li>Em livros, entra a coluna <strong>cnpj_editora</strong>, chave estrangeira para editoras.</li>
+</ul>
+<p>E agora um detalhe novo: <strong>a chave estrangeira pode ser nula?</strong> Quem responde é o <strong>mínimo</strong> do lado do “um”:</p>
+<ul>
+<li><strong>(1,1)</strong> ao lado de Editora: todo livro <strong>precisa</strong> ter editora. A coluna <strong>cnpj_editora</strong> <strong>não pode ser nula</strong>.</li>
+<li>Se fosse <strong>(0,1)</strong>: o livro <strong>poderia</strong> não ter editora (um livro artesanal, feito pela comunidade). A coluna <strong>poderia ser nula</strong>.</li>
+</ul>
+<div class="caixa guarde">
+<p><strong>💡 Guarde isto</strong></p>
+<p>Na ligação 1:N, <strong>o máximo</strong> diz <strong>onde</strong> fica a setinha (do lado do “muitos”). <strong>O mínimo</strong> diz se a setinha <strong>pode ficar vazia</strong> (0 = pode, 1 = não pode).</p>
+</div>
+<h2 id="passo-4-ligação-nn-vira-uma-tabela-nova">17.4 Passo 4: ligação N:N vira uma tabela nova</h2>
+<p>Na ligação <strong>Livro (0,n) é escrito por (1,n) Autor</strong>, os dois lados são “muitos”. Onde fica a setinha?</p>
+<ul>
+<li>Se ficar em livros, um livro com três autores precisaria de três códigos na mesma célula. Não pode.</li>
+<li>Se ficar em autores, um autor com dez livros precisaria de dez códigos na mesma célula. Também não.</li>
+</ul>
+<p>A saída é criar <strong>uma tabela só para a ligação</strong>, com <strong>duas setinhas</strong>: uma para cada lado.</p>
+<figure>
+<img src="imagens/p3-tabela-de-ligacao.png" style="width:100.0%" alt="Três tabelas: livros (codigo PK…), autorias (codigo_livro PK FK, codigo_autor PK FK) e autores (codigo PK, nome, nacionalidade). Da tabela autorias saem duas setas, uma para livros e outra para autores" />
+<figcaption aria-hidden="true">Três tabelas: livros (codigo PK…), autorias (codigo_livro PK FK, codigo_autor PK FK) e autores (codigo PK, nome, nacionalidade). Da tabela autorias saem duas setas, uma para livros e outra para autores</figcaption>
+</figure>
+<p><strong>autorias</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th><strong>codigo_livro</strong></th>
+<th><strong>codigo_autor</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1024</td>
+<td>77</td>
+</tr>
+<tr class="even">
+<td>2001</td>
+<td>78</td>
+</tr>
+<tr class="odd">
+<td>3001</td>
+<td>90</td>
+</tr>
+<tr class="even">
+<td>3001</td>
+<td>91</td>
+</tr>
+</tbody>
+</table>
+<p>Cada linha é <strong>um par</strong> livro-autor: exatamente a “ocorrência de relacionamento” do capítulo 9! O livro 3001, Contos da Vila, tem dois autores: aparece em duas linhas. A chave primária é o <strong>par</strong> (codigo_livro, codigo_autor), porque o mesmo par não pode aparecer duas vezes.</p>
+<p>Dê à tabela um nome que conte a ligação: <strong>autorias</strong> (o ato de ser autor), <strong>matriculas</strong>, <strong>inscricoes</strong>. Se não achar um bom nome, junte os dois: <strong>livros_autores</strong>.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Uma tabela inteira só para mim! Eu disse que ia ser homenageado!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Só os losangos muitos-para-muitos ganham tabela própria. Os outros viram setinha. Não se acostume.</p>
+</div>
+</div>
+<h2 id="passo-5-ligação-11-vira-chave-estrangeira-que-não-repete">17.5 Passo 5: ligação 1:1 vira chave estrangeira que não repete</h2>
+<p>Na ligação <strong>Sala (0,1) é coordenada por (1,1) Voluntário</strong> (capítulo 10), os dois máximos são 1. A setinha pode morar em qualquer um dos lados, mas há um lado melhor: <strong>o lado em que a ligação é obrigatória</strong>.</p>
+<ul>
+<li>Toda <strong>sala</strong> tem um voluntário (o (1,1) está ao lado de Voluntário).</li>
+<li>Nem todo <strong>voluntário</strong> coordena sala (o (0,1) está ao lado de Sala).</li>
+</ul>
+<p>Colocando a setinha em <strong>salas</strong> (coluna <strong>codigo_voluntario</strong>), ela <strong>nunca fica vazia</strong>. Se a colocássemos em voluntarios, a maioria dos voluntários teria a célula vazia, porque não coordena sala nenhuma.</p>
+<p>Falta um detalhe: num 1:1, um voluntário coordena <strong>no máximo uma</strong> sala. Então a coluna <strong>codigo_voluntario</strong> <strong>não pode repetir</strong> em salas. Ela é uma <strong>chave candidata</strong> (capítulo 16): não é a primária, mas também não aceita repetição. Na Parte 4, essa regra se escreve com a palavra <strong>UNIQUE</strong> (“único”).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Pergunta</strong></th>
+<th><strong>Resposta para Sala e Voluntário</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Onde mora a setinha?</td>
+<td>Do lado obrigatório: <strong>salas.codigo_voluntario</strong></td>
+</tr>
+<tr class="even">
+<td>Pode ser nula?</td>
+<td><strong>Não</strong> (toda sala tem voluntário)</td>
+</tr>
+<tr class="odd">
+<td>Pode repetir?</td>
+<td><strong>Não</strong> (cada voluntário coordena no máximo uma sala)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="passo-6-confira-e-monte-o-dicionário">17.6 Passo 6: confira e monte o dicionário</h2>
+<p>O último passo é sempre o mesmo da Parte 2: <strong>conferir</strong>. Para cada tabela, pergunte:</p>
+<ul>
+<li>Tem <strong>chave primária</strong>?</li>
+<li>Alguma célula guardaria uma <strong>lista</strong>? (Então falta uma tabela.)</li>
+<li>Toda <strong>setinha</strong> aponta para uma chave primária que existe?</li>
+<li>Cada coluna tem <strong>tipo de dado</strong> e a resposta para <strong>“pode ser nula?”</strong>?</li>
+</ul>
+<p>E então escreva o dicionário de dados da planta, com as colunas do capítulo 15.</p>
+<h2 id="o-quadro-resumo-da-receita">17.7 O quadro-resumo da receita</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>No croqui</strong></th>
+<th><strong>Na planta</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entidade</td>
+<td>Tabela</td>
+</tr>
+<tr class="even">
+<td>Chave (bolinha preta)</td>
+<td>Chave primária</td>
+</tr>
+<tr class="odd">
+<td>Atributo comum</td>
+<td>Coluna, não pode ser nula</td>
+</tr>
+<tr class="even">
+<td>Atributo opcional (0,1)</td>
+<td>Coluna, pode ser nula</td>
+</tr>
+<tr class="odd">
+<td>Atributo composto</td>
+<td>Uma coluna para cada pedaço (o pai some)</td>
+</tr>
+<tr class="even">
+<td>Atributo derivado</td>
+<td>Nenhuma coluna (é calculado)</td>
+</tr>
+<tr class="odd">
+<td>Atributo multivalorado</td>
+<td>Tabela própria, com chave estrangeira para o dono</td>
+</tr>
+<tr class="even">
+<td>Ligação 1:N</td>
+<td>Chave estrangeira do lado do “muitos”; nula só se o mínimo do outro lado for 0</td>
+</tr>
+<tr class="odd">
+<td>Ligação N:N</td>
+<td>Tabela nova, com duas chaves estrangeiras; chave primária = o par</td>
+</tr>
+<tr class="even">
+<td>Ligação 1:1</td>
+<td>Chave estrangeira do lado obrigatório, que não pode repetir (UNIQUE)</td>
+</tr>
+</tbody>
+</table>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Dez linhas. Cabe na porta da geladeira. Vou colar do lado da foto do meu 41.</p>
+</div>
+</div>
+<h2 id="pegadinhas">17.8 Pegadinhas</h2>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 1: uma tabela para cada losango</strong></p>
+<p>Criar a tabela “publicacoes” para a ligação 1:N entre editoras e livros. Funciona, mas é desperdício: no 1:N, uma setinha resolve. Tabela própria é só para o <strong>N:N</strong> (e para os casos especiais do próximo capítulo).</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 2: colunas telefone1, telefone2</strong></p>
+<p>O multivalorado tentando se esconder de novo (já caiu no capítulo 11). Na planta, ele vira <strong>tabela própria</strong>.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 3: esquecer o pai do composto</strong></p>
+<p>Criar as colunas rua, numero, bairro <strong>e</strong> uma coluna endereco com tudo junto. Agora a mesma informação está em dois lugares: <strong>redundância</strong> (capítulo 3). O pai some.</p>
+</div>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha 4: tabela N:N sem chave primária</strong></p>
+<p>Sem chave, o mesmo par (1024, 77) pode entrar duas vezes, e o Machado de Assis vira autor do Dom Casmurro “duas vezes”. A chave primária do par impede.</p>
+</div>
+<h2 id="exercícios">17.9 Exercícios</h2>
+<h3 id="exercício-1-resolvido-só-acompanhe">Exercício 1 (resolvido: só acompanhe)</h3>
+<p>Croqui: <strong>Aluno</strong> (matrícula, nome, telefones (1,n)) <strong>(0,n)</strong> ◇ se matricula em ◇ <strong>(1,n) Disciplina</strong> (código, nome).</p>
+<ul>
+<li>Passo 1: tabelas <strong>alunos</strong> (PK matricula) e <strong>disciplinas</strong> (PK codigo).</li>
+<li>Passo 2: telefones é multivalorado → tabela <strong>telefones_alunos</strong> (matricula FK, telefone; PK o par).</li>
+<li>Passo 4: N:N → tabela <strong>matriculas</strong> (matricula FK, codigo_disciplina FK; PK o par).</li>
+</ul>
+<p>Resultado: alunos (matricula, nome) · disciplinas (codigo, nome) · telefones_alunos (matricula, telefone) · matriculas (matricula, codigo_disciplina).</p>
+<h3 id="exercício-2-meio-resolvido-complete">Exercício 2 (meio resolvido: complete)</h3>
+<p>Croqui: <strong>Professor</strong> (código, nome) <strong>(1,1)</strong> ◇ é responsável por ◇ <strong>(0,n) Turma</strong> (código, idioma, horário).</p>
+<ul>
+<li>Tabelas: <strong>professores</strong> (PK ________) e <strong>turmas</strong> (PK codigo).</li>
+<li>Tipo da ligação: ________. A setinha mora em ________, coluna ________.</li>
+<li>Ela pode ser nula? ________, porque o mínimo ao lado de Professor é ________.</li>
+</ul>
+<h3 id="exercício-3-sozinho">Exercício 3 (sozinho)</h3>
+<p>Croqui da clínica: <strong>Médico</strong> (CRM, nome) <strong>(0,n)</strong> ◇ atende ◇ <strong>(0,n) Paciente</strong> (código, nome, endereço composto por rua, número e cidade; e-mail opcional; idade derivada).</p>
+<p>Faça a planta completa: tabelas, colunas, chaves primárias e estrangeiras, e o que pode ser nulo.</p>
+<h3 id="exercício-4-11">Exercício 4 (1:1)</h3>
+<p>Croqui: <strong>Carro</strong> (placa, modelo) <strong>(0,1)</strong> ◇ ocupa ◇ <strong>(1,1) Vaga</strong> (número, andar). Leia os pares com cuidado: o (1,1) está ao lado de <strong>Vaga</strong>, então todo <strong>carro</strong> ocupa exatamente uma vaga. O (0,1) está ao lado de <strong>Carro</strong>, então cada <strong>vaga</strong> tem nenhum ou um carro.</p>
+<p>Onde mora a setinha? Pode ser nula? Pode repetir?</p>
+<h3 id="exercício-5-caça-ao-erro">Exercício 5 (caça ao erro)</h3>
+<p>O Dado traduziu Leitor assim: tabela <strong>Leitor</strong> (carteirinha, nome, endereco, rua, numero, bairro, idade, telefone1, telefone2). Encontre <strong>quatro</strong> problemas.</p>
+<h2 id="gabarito-comentado">17.10 Gabarito comentado</h2>
+<details class="gabarito"><summary>Já tentei. Mostrar o gabarito</summary>
+<p><strong>Exercício 1:</strong> é só acompanhar. Repare que o croqui tinha <strong>duas</strong> entidades e virou <strong>quatro</strong> tabelas: uma para o multivalorado, uma para o N:N.</p>
+<p><strong>Exercício 2:</strong> professores (PK <strong>codigo</strong>). Tipo: <strong>1:N</strong>. A setinha mora em <strong>turmas</strong>, coluna <strong>codigo_professor</strong>. <strong>Não</strong> pode ser nula, porque o mínimo ao lado de Professor é <strong>1</strong> (toda turma tem professor).</p>
+<p><strong>Exercício 3:</strong> <strong>medicos</strong> (crm PK, nome) · <strong>pacientes</strong> (codigo PK, nome, rua, numero, cidade, email pode ser nulo; sem idade, que é derivada) · <strong>atendimentos</strong> (crm FK, codigo_paciente FK; PK o par), porque Médico e Paciente é <strong>N:N</strong>. Se você lembrou que o mesmo paciente volta ao mesmo médico várias vezes e por isso pensou numa data, ótimo: é o assunto do próximo capítulo.</p>
+<p><strong>Exercício 4:</strong> a setinha mora em <strong>carros</strong> (lado obrigatório: todo carro ocupa uma vaga), coluna <strong>numero_vaga</strong>. <strong>Não</strong> pode ser nula (todo carro tem vaga). <strong>Não</strong> pode repetir (cada vaga tem no máximo um carro): é uma chave candidata, UNIQUE.</p>
+<p><strong>Exercício 5:</strong> 1) Nome da tabela no singular e com maiúscula: o costume desta apostila é <strong>leitores</strong>. 2) <strong>endereco</strong> junto com rua, numero e bairro: o pai do composto devia sumir. 3) <strong>idade</strong> é derivada: não vira coluna. 4) <strong>telefone1, telefone2</strong>: multivalorado, vira a tabela <strong>telefones</strong>.</p>
+</details>
+<h2 id="o-que-você-aprendeu">O que você aprendeu</h2>
+<ul>
+<li>A tradução segue uma <strong>receita</strong> de seis passos.</li>
+<li><strong>Entidade</strong> → tabela; <strong>chave</strong> → chave primária; <strong>atributo</strong> → coluna.</li>
+<li><strong>Opcional</strong> → pode ser nulo. <strong>Composto</strong> → só os pedaços. <strong>Derivado</strong> → nada. <strong>Multivalorado</strong> → tabela própria.</li>
+<li><strong>1:N</strong> → setinha do lado do “muitos”; o <strong>mínimo</strong> diz se ela pode ficar vazia.</li>
+<li><strong>N:N</strong> → tabela nova com duas setinhas; a chave primária é o par.</li>
+<li><strong>1:1</strong> → setinha do lado obrigatório, que <strong>não repete</strong> (UNIQUE).</li>
+</ul>
+<h2 id="no-próximo-capítulo">No próximo capítulo</h2>
+<p>Ficaram de fora os casos especiais da Parte 2: o atributo que mora no losango (a data do empréstimo), a entidade associativa, o autorrelacionamento (Leitor indica Leitor) e a especialização (Livro e Revista). No <strong>Capítulo 18: Casos especiais nas tabelas</strong>, cada um ganha a sua tradução.</p>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>HEUSER, Carlos Alberto.</strong> <em>Projeto de banco de dados</em>. 6. ed. Porto Alegre: Bookman, 2009. Traz as regras de transformação do modelo ER para o modelo relacional, com as alternativas para cada tipo de relacionamento.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 9 apresenta o mapeamento do modelo ER para o relacional em passos numerados, incluindo atributos multivalorados e relacionamentos 1:1, 1:N e N:N.</li>
+<li><strong>UNIVERSIDADE FEDERAL DE PERNAMBUCO (UFPE), Centro de Informática.</strong> <em>Construção de diagramas ER</em>. Mostra a equivalência entre o relacionamento N:N e a entidade com dois relacionamentos 1:N, que é a base da tabela de ligação. <a href="https://www.cin.ufpe.br/~if685/ConstrucaoDiagramaER.pdf">Abrir os slides</a>.</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-16.html">← As chaves</a><a href="capitulo-18.html">Casos especiais nas tabelas →</a></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>
