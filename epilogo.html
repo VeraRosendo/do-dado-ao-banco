@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E quando a tabela não basta? · Do Dado ao Banco</title>
+<meta name="description" content="Epílogo · Além das tabelas, Epílogo: E quando a tabela não basta?. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Do Dado ao Banco">
+<meta property="og:title" content="E quando a tabela não basta? · Do Dado ao Banco">
+<meta property="og:description" content="Epílogo · Além das tabelas, Epílogo. Banco de dados para quem não sabe absolutamente nada.">
+<meta property="og:url" content="https://do-dado-ao-banco.vercel.app/epilogo.html">
+<meta property="og:image" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://do-dado-ao-banco.vercel.app/imagens/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Do Dado ao Banco, apostila livre de banco de dados, com o mascote Dado">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo"><nav>
+<a class="marca" href="index.html"><img src="imagens/favicon.png" alt="">Do Dado ao Banco</a>
+<span class="menu"><a href="index.html#caminho">Capítulos</a><a href="sobre.html">Sobre</a></span>
+</nav></header>
+<main>
+<span class="selo">Epílogo · Além das tabelas · Epílogo</span>
+<h1>E quando a tabela não basta?</h1>
+<p>A Vira-Página cresceu. Agora ela grava as <strong>contações de histórias</strong> de sábado, recebe <strong>fotos</strong> dos livros doados, guarda os <strong>áudios</strong> que os leitores mandam pelo celular e tem um sensor na porta que conta quantas pessoas entram por hora. Nada disso cabe direito numa tabela com colunas certinhas. Este epílogo é um passeio, sem exercícios, pelo mundo que começa onde a tabela termina: <strong>big data</strong>, <strong>data lake</strong> e os bancos <strong>NoSQL</strong>.</p>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Dados que não cabem em tabela? Finalmente alguém igual a mim!</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Calma. Não caber na tabela não quer dizer bagunça. Quer dizer outro tipo de arrumação.</p>
+</div>
+</div>
+<h2 id="três-jeitos-de-um-dado-chegar">Três jeitos de um dado chegar</h2>
+<p>Nem todo dado chega arrumado. Os livros costumam separar três jeitos:</p>
+<ul>
+<li><strong>Estruturado:</strong> já vem em linhas e colunas, com tipo definido. A tabela de empréstimos da Vira-Página.</li>
+<li><strong>Semiestruturado:</strong> tem etiquetas, mas cada registro pode ter etiquetas diferentes. Uma mensagem do celular com remetente, hora e, às vezes, uma foto, às vezes, uma localização.</li>
+<li><strong>Não estruturado:</strong> não tem campos. O áudio da contação, a foto da capa, um texto livre.</li>
+</ul>
+<p>O banco relacional, o das Partes 3 e 4, foi pensado principalmente para o primeiro tipo. Os outros dois pedem outras ferramentas.</p>
+<h2 id="big-data-quando-o-problema-muda-de-tamanho">Big data: quando o problema muda de tamanho</h2>
+<p><strong>Big data</strong> é o nome dado aos conjuntos de dados tão grandes, variados ou rápidos que as ferramentas tradicionais não dão conta. Em 2001, o analista Doug Laney descreveu esse desafio em <strong>três dimensões</strong>, que ficaram conhecidas como os <strong>3 Vs</strong>:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>V</strong></th>
+<th><strong>O que quer dizer</strong></th>
+<th><strong>Na Vira-Página, se ela fosse gigante</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Volume</strong></td>
+<td>A quantidade de dados</td>
+<td>Milhões de empréstimos de todas as bibliotecas do país</td>
+</tr>
+<tr class="even">
+<td><strong>Variedade</strong></td>
+<td>Os tipos diferentes de dados</td>
+<td>Tabelas, fotos, áudios, mensagens e leituras do sensor</td>
+</tr>
+<tr class="odd">
+<td><strong>Velocidade</strong></td>
+<td>A rapidez com que os dados chegam e precisam ser usados</td>
+<td>O sensor da porta mandando um número a cada segundo</td>
+</tr>
+</tbody>
+</table>
+<p>Rosangela Marquesone, no livro que é referência em português sobre o tema, chama atenção para um detalhe importante: o que define se um volume é “big” não é um número fixo de gigabytes, mas <strong>o limite das ferramentas tradicionais</strong> para lidar com ele. Ela também lembra que muitos autores somam mais dois Vs: <strong>valor</strong> (o dado precisa servir para alguma coisa) e <strong>veracidade</strong> (o dado precisa ser confiável).</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Veracidade. Eu sabia que um dia o mundo ia dar razão às minhas conferências.</p>
+</div>
+</div>
+<h2 id="data-lake-o-lago-antes-do-engarrafamento">Data lake: o lago antes do engarrafamento</h2>
+<p>Para guardar dados variados sem precisar arrumar tudo antes, surgiu o <strong>data lake</strong> (“lago de dados”): um grande repositório que recebe os dados <strong>no formato em que chegam</strong>, estruturados ou não, para serem analisados depois.</p>
+<p>O nome foi criado em 2010 por James Dixon, da empresa Pentaho, com uma imagem do cotidiano. Um conjunto de dados já tratado é como <strong>água engarrafada</strong>: limpa, embalada e pronta para beber. O data lake é <strong>o lago</strong>: a água em estado natural, que chega de várias fontes, onde cada um pode mergulhar, colher amostras e tratar o que precisar.</p>
+<p>O lago tem um risco conhecido: sem catálogo, sem dono e sem regras, ele vira um <strong>pântano de dados</strong> (em inglês, <em>data swamp</em>), onde ninguém acha mais nada. Ou seja: até no lago, alguém precisa fazer o papel da Dona Íntegra.</p>
+<h2 id="nosql-outros-jeitos-de-guardar">NoSQL: outros jeitos de guardar</h2>
+<p><strong>NoSQL</strong> é o nome dado, em conjunto, aos bancos que <strong>não usam o modelo de tabelas</strong> de Codd (o nome costuma ser lido como “não só SQL”). Você já foi apresentada a eles no capítulo 7. Agora dá para entender <strong>por que</strong> eles existem.</p>
+<h3 id="primeiro-lembrar-o-acid">Primeiro, lembrar o ACID</h3>
+<p>No capítulo 4 e no capítulo 25, você viu a <strong>transação</strong>: mudanças que acontecem inteiras ou não acontecem. Os bancos relacionais garantem quatro propriedades para as transações, conhecidas pela sigla <strong>ACID</strong>, criada em 1983 por Theo Härder e Andreas Reuter:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Letra</strong></th>
+<th><strong>Propriedade</strong></th>
+<th><strong>Em português do dia a dia</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A</strong></td>
+<td>Atomicidade</td>
+<td>Tudo ou nada: o lápis vira caneta inteiro ou é apagado inteiro</td>
+</tr>
+<tr class="even">
+<td><strong>C</strong></td>
+<td><strong>Consistência</strong></td>
+<td>O banco sai de um estado correto e chega a outro estado correto: nenhuma regra (chave, setinha, CHECK) fica quebrada</td>
+</tr>
+<tr class="odd">
+<td><strong>I</strong></td>
+<td>Isolamento</td>
+<td>Duas pessoas mexendo ao mesmo tempo não atrapalham uma à outra</td>
+</tr>
+<tr class="even">
+<td><strong>D</strong></td>
+<td>Durabilidade</td>
+<td>Depois do COMMIT, nem uma queda de energia apaga a mudança</td>
+</tr>
+</tbody>
+</table>
+<div class="caixa pegadinha">
+<p><strong>⚠️ Pegadinha: o C é de Consistência</strong></p>
+<p>Em alguns materiais aparece “Constância” no lugar do C. Não é. O artigo original de Härder e Reuter fala em <em>consistency</em>: <strong>consistência</strong>, a garantia de que as regras do banco continuam valendo depois de cada transação.</p>
+</div>
+<h3 id="o-preço-da-escala">O preço da escala</h3>
+<p>Garantir o ACID tem um custo. Quando os dados são gigantes, uma solução comum é espalhar o banco por <strong>muitos computadores</strong> trabalhando juntos. Os livros chamam isso de <strong>escalar horizontalmente</strong>: em vez de trocar o carro da biblioteca por um caminhão (escalar verticalmente), compra-se uma frota de carros. Só que manter tudo perfeitamente sincronizado entre muitos computadores, o tempo todo, fica caro e lento.</p>
+<p>Por isso, muitos bancos NoSQL <strong>abrem mão de parte das garantias ACID</strong> (por exemplo, aceitando que uma cópia demore alguns instantes para ficar igual às outras) em troca de <strong>desempenho e escala</strong>. Não é defeito: é uma escolha, que faz sentido para alguns problemas e não para outros.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>É como casamento à distância: dá certo, mas às vezes a notícia chega atrasada para um dos lados!</p>
+</div>
+</div>
+<h2 id="os-quatro-tipos-de-nosql-no-cotidiano">Os quatro tipos de NoSQL, no cotidiano</h2>
+<h3 id="chave-valor-o-guarda-volumes">Chave-valor: o guarda-volumes</h3>
+<p><strong>Como guarda:</strong> pares “chave → valor”. Você dá a chave, recebe o valor.</p>
+<p><strong>No cotidiano:</strong> o <strong>guarda-volumes</strong> do supermercado. Você entrega a ficha número 27 e recebe a sua sacola, sem ninguém abrir para ver o que tem dentro. É o tipo mais simples e um dos mais rápidos.</p>
+<p><strong>Exemplos de programas:</strong> Redis, Amazon DynamoDB.</p>
+<h3 id="documento-fichas-com-campos-diferentes">Documento: fichas com campos diferentes</h3>
+<p><strong>Como guarda:</strong> cada registro é um “documento” com os seus próprios campos, que podem variar de um para outro.</p>
+<p><strong>No cotidiano:</strong> <strong>fichas com campos diferentes</strong>, todas na mesma gaveta. A ficha de um leitor tem apelido; a de outro, não; a de um terceiro tem três telefones e o nome da escola.</p>
+<p><strong>Exemplos de programas:</strong> MongoDB, CouchDB.</p>
+<h3 id="colunas-a-pasta-sanfonada">Colunas: a pasta sanfonada</h3>
+<p><strong>Como guarda:</strong> cada linha tem grupos fixos de colunas (as <strong>famílias de colunas</strong>), mas, dentro de cada grupo, as colunas variam de linha para linha, e cada valor guarda a data em que foi gravado.</p>
+<p><strong>No cotidiano:</strong> a <strong>pasta sanfonada com divisórias</strong>. Toda pasta tem as mesmas divisórias (dados pessoais, empréstimos, doações), mas dentro de cada divisória entram só os papéis que existem, cada um com o carimbo da data.</p>
+<p><strong>Exemplos de programas:</strong> Apache Cassandra, Apache HBase, Google Bigtable.</p>
+<h3 id="grafo-o-mapa-das-linhas-de-ônibus">Grafo: o mapa das linhas de ônibus</h3>
+<p><strong>Como guarda:</strong> coisas (os <strong>vértices</strong>) e ligações (as <strong>arestas</strong>), com a ligação tão importante quanto a coisa.</p>
+<p><strong>No cotidiano:</strong> o <strong>mapa das linhas de ônibus</strong>. Os pontos são as coisas, as linhas são as ligações, e a pergunta típica é “qual o caminho de um ponto a outro?”. A <strong>árvore genealógica</strong> é outro bom exemplo: “quem é primo de quem?” é pergunta de grafo.</p>
+<p><strong>Exemplo de programa:</strong> Neo4j.</p>
+<p>Repare que o tipo <strong>grafo</strong> é o primo mais próximo do croqui da Parte 2: lá, os retângulos eram as coisas e os losangos, as ligações. O banco de grafos guarda o desenho quase do jeito que ele foi desenhado.</p>
+<div class="fala losangelo">
+<p><img src="imagens/rosto-losangelo.png" width="64" /></p>
+<div class="texto">
+<p><strong>Losângelo:</strong></p>
+<p>Um banco inteiro feito de ligações! Esse é o meu tipo!</p>
+</div>
+</div>
+<h2 id="então-a-tabela-ficou-velha">Então a tabela ficou velha?</h2>
+<p>Não. Como disse a pegadinha do capítulo 7, NoSQL <strong>não é a versão nova que substitui a velha</strong>. Para dados com regras claras e ligações bem definidas (como empréstimos, matrículas, compras e pagamentos), o banco relacional, com o seu ACID, continua sendo a escolha mais segura. Os próprios Elmasri e Navathe tratam os sistemas NoSQL como uma <strong>família a mais</strong> de ferramentas, ao lado dos relacionais, e não no lugar deles.</p>
+<p>Na vida real, muitas organizações usam <strong>vários tipos ao mesmo tempo</strong>: a Vira-Página continuaria com os empréstimos no SQLite, poderia guardar as fotos e os áudios num data lake e, quem sabe, usar um banco de grafos para recomendar livros (“quem leu Dom Casmurro também gostou de…”).</p>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Cada dado no lugar certo. Sempre foi esse o segredo. Só aumentou o número de lugares.</p>
+</div>
+</div>
+<div class="fala dado">
+<p><img src="imagens/rosto-dado.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dado:</strong></p>
+<p>Então eu posso morar em vários bancos ao mesmo tempo?</p>
+</div>
+</div>
+<div class="fala integra">
+<p><img src="imagens/rosto-integra.png" width="64" /></p>
+<div class="texto">
+<p><strong>Dona Íntegra:</strong></p>
+<p>Pode. Desde que, em todos eles, alguém saiba quem você é. Agora, sim, até logo.</p>
+</div>
+</div>
+<h2 id="para-saber-mais">Para saber mais</h2>
+<ul>
+<li><strong>MARQUESONE, Rosangela.</strong> <em>Big Data: técnicas e tecnologias para extração de valor dos dados</em>. São Paulo: Casa do Código, 2016. Apresenta os Vs do big data, os tipos de dados e os quatro modelos de banco NoSQL, em português.</li>
+<li><strong>ELMASRI, Ramez; NAVATHE, Shamkant B.</strong> <em>Sistemas de banco de dados</em>. 7. ed. São Paulo: Pearson, 2018. O capítulo 24 apresenta os bancos NoSQL (documento, chave-valor, colunas e grafos) e as escolhas que eles fazem entre consistência e escala; o capítulo 25 trata das tecnologias de big data, como MapReduce e Hadoop.</li>
+<li><strong>LANEY, Doug.</strong> <em>3-D data management: controlling data volume, velocity and variety</em>. META Group, fev. 2001. A nota de pesquisa que deu origem aos 3 Vs. <a href="https://community.aiim.org/blogs/doug-laney/2012/08/25/deja-vvvu-gartners-original-volume-velocity-variety-definition-of-big-data">Ler a republicação do autor</a> (em inglês).</li>
+<li><strong>DIXON, James.</strong> <em>Pentaho, Hadoop, and Data Lakes</em>. Blog de James Dixon, 14 out. 2010. O texto que criou o termo data lake, com a comparação entre água engarrafada e lago. <a href="https://jamesdixon.wordpress.com/2010/10/14/pentaho-hadoop-and-data-lakes/">Ler o texto</a> (em inglês).</li>
+<li><strong>HAERDER, Theo; REUTER, Andreas.</strong> Principles of transaction-oriented database recovery. <em>ACM Computing Surveys</em>, v. 15, n. 4, p. 287-317, dez. 1983. O artigo que criou a sigla ACID. DOI: <a href="https://doi.org/10.1145/289.291">10.1145/289.291</a> (em inglês).</li>
+</ul>
+
+<nav class="navegacao"><a href="capitulo-26.html">← A biblioteca funcionando</a><span class="embreve">Próximo: Fim da apostila. Obrigada pela companhia!</span></nav>
+</main>
+<footer class="rodape">
+<p>Do Dado ao Banco, criado por Vera Lúcia Rosendo em parceria com Claude (Anthropic).</p>
+<p>Livre para copiar, adaptar e compartilhar, citando a autoria, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>.</p>
+</footer>
+</body>
+</html>

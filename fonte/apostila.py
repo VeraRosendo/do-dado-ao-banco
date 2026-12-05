@@ -57,7 +57,8 @@ def main(saida):
     capitulos = []
     for md in FONTE.glob("*.md"):
         meta, corpo = ler(md)
-        n = int(re.search(r"\d+", meta["numero"]).group())
+        m = re.search(r"\d+", meta["numero"])
+        n = int(m.group()) if m else 999
         capitulos.append((n, meta, corpo))
     capitulos.sort(key=lambda c: c[0])
 
@@ -73,7 +74,7 @@ def main(saida):
             sumario.append(f"\n**{parte}**\n")
             for n, meta, _ in capitulos:
                 if meta["parte"] == parte:
-                    sumario.append(f"- Capítulo {n}: {meta['titulo']}")
+                    sumario.append(f"- {meta['numero']}: {meta['titulo']}")
         texto = [grande("Do Dado ao Banco", 72, "C2185B") + grande("Banco de dados para quem não sabe absolutamente nada. Ainda.", 32, "5B4A8A") + f"""
 
 ![]({dado}){{width=28%}} ![]({losangelo}){{width=28%}} ![]({integra}){{width=28%}}
@@ -109,7 +110,7 @@ Nos exercícios, tente sempre **antes** de olhar o gabarito: ele está no fim de
             if meta["parte"] != parte_atual:
                 parte_atual = meta["parte"]
                 texto += [QUEBRA, "\n\n&nbsp;\n\n" * 6, grande(parte_atual, 48, "C2185B")]
-            texto += [QUEBRA, f"# Capítulo {n}: {meta['titulo']}\n\n", html_para_md(corpo, tmp)]
+            texto += [QUEBRA, f"# {meta['numero']}: {meta['titulo']}\n\n", html_para_md(corpo, tmp)]
 
         md = "\n".join(texto)
         cmd = ["pandoc", "-f", "markdown", "-t", "docx", "--wrap=none", "--lua-filter", str(FILTRO),

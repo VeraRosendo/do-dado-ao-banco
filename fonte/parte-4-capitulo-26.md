@@ -4,7 +4,7 @@ parte: Parte 4 · O banco ganha vida
 numero: Capítulo 26
 arquivo: capitulo-26.html
 anterior: capitulo-25.html|Trocar, apagar e o perigo do filtro esquecido
-proximo: |Fim da apostila. Obrigada pela companhia!
+proximo: epilogo.html|Epílogo: E quando a tabela não basta?
 ---
 
 Lá no capítulo 1, o Dado chegou correndo com um "4" na placa e ninguém sabia o que aquele número queria dizer. Vinte e cinco capítulos depois, a Biblioteca Comunitária Vira-Página tem um banco de dados de verdade: oito tabelas, sete setinhas, regras que se defendem sozinhas e respostas para qualquer pergunta.
