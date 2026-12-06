@@ -113,7 +113,7 @@ Na Vira-Página: a **idade** é derivada da **data de nascimento**. A **quantida
 
 Regra de ouro: **guarde o dado de origem, calcule o derivado**. No croqui, a idade nem precisa aparecer. Se você quiser registrá-la para ninguém esquecer que ela existe, anote no dicionário de dados: "idade: **calculada** a partir da data de nascimento; não é guardada".
 
-Alguns livros, como o de Elmasri e Navathe, desenham o atributo derivado com uma linha **tracejada**, para avisar que ele não é guardado. O brModelo não tem um desenho próprio para isso; por isso, aqui a informação vai para o dicionário.
+Alguns livros, como o de Elmasri e Navathe, desenham o atributo derivado com uma linha **tracejada**, para avisar que ele não é guardado. No brModelo, não encontrei um desenho próprio para isso; por isso, aqui a informação vai para o dicionário.
 
 ::: {.fala .integra}
 Viu, Dado? Eu disse no capítulo 1 que isso ia voltar.
