@@ -355,13 +355,13 @@ Guarde o caminho inteiro numa tabela só. Ele serve para a Vira-Página, para a 
 
 | **Etapa** | **Pergunta que responde** | **Ferramenta** |
 | --- | --- | --- |
-| 1. A dor | Que problema precisa ser resolvido? | Conversa, pesquisa, prints |
+| 1. A dor | Que problema existe? | Conversa, pesquisa, prints |
 | 2. Modelo conceitual (MER) | Quais coisas existem e como se ligam? | brModelo |
 | 3. Modelo lógico | Quais tabelas, colunas e chaves? | Papel ou texto (ENTIDADE: coluna, coluna) |
 | 4. Modelo físico | Como criar as tabelas de verdade? | SQL num SGBD: CREATE TABLE e CREATE UNIQUE INDEX |
 | 5. Dados | O que vai dentro? | SQL: INSERT |
-| 6. Perguntas ao banco | Que respostas quem decide quer? | SQL: SELECT |
-| 7. Telas | Como as pessoas usam? | Protótipo de interface |
+| 6. Perguntas ao banco | Que respostas se quer? | SQL: SELECT |
+| 7. Telas | Como a pessoa usa? | Protótipo de interface |
 
 As etapas 1 a 6 são o que você praticou nesta apostila. A etapa 7, as **telas** (o formulário do balcão, o botão "meus empréstimos" no celular), é o próximo passo: é por elas que as pessoas usam o banco sem nunca ver um SELECT. Ela fica para outra conversa.
 

@@ -294,3 +294,6 @@ main p img, main figure img { margin: 0 auto; }
 td code, th code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
 table { max-width: 100%; }
 @media (max-width: 600px) { table { font-size: 0.92em; } }
+
+/* Vídeo largo (animação com texto, 16:9) */
+figure.video.largo video { max-width: 100%; width: 100%; }
