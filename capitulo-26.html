@@ -503,6 +503,60 @@ WHERE codigo NOT IN (SELECT codigo_voluntario FROM cuidados);</code></pre>
 <li>transformar o croqui numa <strong>planta</strong> arrumada (Parte 3);</li>
 <li>construir o banco, guardar dados, fazer perguntas e corrigir com segurança, em <strong>SQL</strong> (Parte 4).</li>
 </ul>
+<p>Guarde o caminho inteiro numa tabela só. Ele serve para a Vira-Página, para a horta, para a clínica e para qualquer problema que você encontrar daqui para a frente:</p>
+<h3 id="do-problema-ao-banco-funcionando">Do problema ao banco funcionando</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Etapa</strong></th>
+<th><strong>Pergunta que responde</strong></th>
+<th><strong>Ferramenta</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. A dor</td>
+<td>Que problema precisa ser resolvido?</td>
+<td>Conversa, pesquisa, prints</td>
+</tr>
+<tr class="even">
+<td>2. Modelo conceitual (MER)</td>
+<td>Quais coisas existem e como se ligam?</td>
+<td>brModelo</td>
+</tr>
+<tr class="odd">
+<td>3. Modelo lógico</td>
+<td>Quais tabelas, colunas e chaves?</td>
+<td>Papel ou texto (ENTIDADE: coluna, coluna)</td>
+</tr>
+<tr class="even">
+<td>4. Modelo físico</td>
+<td>Como criar as tabelas de verdade?</td>
+<td>SQL num SGBD: CREATE TABLE e CREATE UNIQUE INDEX</td>
+</tr>
+<tr class="odd">
+<td>5. Dados</td>
+<td>O que vai dentro?</td>
+<td>SQL: INSERT</td>
+</tr>
+<tr class="even">
+<td>6. Perguntas ao banco</td>
+<td>Que respostas quem decide quer?</td>
+<td>SQL: SELECT</td>
+</tr>
+<tr class="odd">
+<td>7. Telas</td>
+<td>Como as pessoas usam?</td>
+<td>Protótipo de interface</td>
+</tr>
+</tbody>
+</table>
+<p>As etapas 1 a 6 são o que você praticou nesta apostila. A etapa 7, as <strong>telas</strong> (o formulário do balcão, o botão “meus empréstimos” no celular), é o próximo passo: é por elas que as pessoas usam o banco sem nunca ver um SELECT. Ela fica para outra conversa.</p>
 <p>É exatamente o caminho que se faz nos cursos de banco de dados das universidades, e o mesmo que os profissionais fazem no trabalho. A diferença é o tamanho dos bancos, não a ideia.</p>
 <div class="fala dado">
 <p><img src="imagens/rosto-dado.png" width="64" /></p>

@@ -103,6 +103,20 @@ A apostila é livre. Você pode ler, copiar, imprimir, distribuir para uma turma
 O **Dado** é o aprendiz afobado, que representa todos nós no começo. O **Losângelo** é o sonhador que desenha antes de construir. A **Dona Íntegra** é a bibliotecária rigorosa que cuida para que nada saia errado. Eles acompanham você pela Biblioteca Comunitária Vira-Página, do primeiro dado até o banco de dados funcionando.
 
 Nos exercícios, tente sempre **antes** de olhar o gabarito: ele está no fim de cada capítulo.
+
+## Do problema ao banco funcionando
+
+O caminho inteiro, em sete etapas. As seis primeiras estão nesta apostila; a sétima, as telas, é o passo seguinte.
+
+| **Etapa** | **Pergunta que responde** | **Ferramenta** |
+| --- | --- | --- |
+| 1. A dor | Que problema precisa ser resolvido? | Conversa, pesquisa, prints |
+| 2. Modelo conceitual (MER) | Quais coisas existem e como se ligam? | brModelo |
+| 3. Modelo lógico | Quais tabelas, colunas e chaves? | Papel ou texto (ENTIDADE: coluna, coluna) |
+| 4. Modelo físico | Como criar as tabelas de verdade? | SQL num SGBD: CREATE TABLE e CREATE UNIQUE INDEX |
+| 5. Dados | O que vai dentro? | SQL: INSERT |
+| 6. Perguntas ao banco | Que respostas quem decide quer? | SQL: SELECT |
+| 7. Telas | Como as pessoas usam? | Protótipo de interface |
 """, QUEBRA, "# Sumário\n" + "\n".join(sumario) + "\n" + PARTES_FUTURAS]
 
         parte_atual = None

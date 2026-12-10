@@ -349,6 +349,22 @@ Você começou esta apostila sem saber o que era um dado. Agora sabe:
 - transformar o croqui numa **planta** arrumada (Parte 3);
 - construir o banco, guardar dados, fazer perguntas e corrigir com segurança, em **SQL** (Parte 4).
 
+Guarde o caminho inteiro numa tabela só. Ele serve para a Vira-Página, para a horta, para a clínica e para qualquer problema que você encontrar daqui para a frente:
+
+### Do problema ao banco funcionando
+
+| **Etapa** | **Pergunta que responde** | **Ferramenta** |
+| --- | --- | --- |
+| 1. A dor | Que problema precisa ser resolvido? | Conversa, pesquisa, prints |
+| 2. Modelo conceitual (MER) | Quais coisas existem e como se ligam? | brModelo |
+| 3. Modelo lógico | Quais tabelas, colunas e chaves? | Papel ou texto (ENTIDADE: coluna, coluna) |
+| 4. Modelo físico | Como criar as tabelas de verdade? | SQL num SGBD: CREATE TABLE e CREATE UNIQUE INDEX |
+| 5. Dados | O que vai dentro? | SQL: INSERT |
+| 6. Perguntas ao banco | Que respostas quem decide quer? | SQL: SELECT |
+| 7. Telas | Como as pessoas usam? | Protótipo de interface |
+
+As etapas 1 a 6 são o que você praticou nesta apostila. A etapa 7, as **telas** (o formulário do balcão, o botão "meus empréstimos" no celular), é o próximo passo: é por elas que as pessoas usam o banco sem nunca ver um SELECT. Ela fica para outra conversa.
+
 É exatamente o caminho que se faz nos cursos de banco de dados das universidades, e o mesmo que os profissionais fazem no trabalho. A diferença é o tamanho dos bancos, não a ideia.
 
 ::: {.fala .dado}
