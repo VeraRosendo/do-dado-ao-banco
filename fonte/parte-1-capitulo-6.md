@@ -38,7 +38,7 @@ Em 1970, trabalhando no laboratório de pesquisa da IBM em San José, na Califó
 A ideia central era simples e revolucionária:
 
 1. **Guardar os dados em tabelas**, com linhas e colunas.
-2. **Ligar as tabelas pelos próprios valores**, e não por caminhos escondidos. Exatamente como a carteirinha do capítulo 3: o número 1 na tabela de empréstimos aponta para a Maria na tabela de leitores.
+2. **Ligar as tabelas pelos próprios valores**, e não por caminhos escondidos. Exatamente como a carteirinha do capítulo 3: o número 12 na tabela de empréstimos aponta para a Maria na tabela de leitores.
 3. **Quem usa não precisa saber como o computador guarda os dados por dentro.** Basta pedir o que quer. (Lembra da regra da Dona Íntegra, "ninguém mexe na estante, pede pra mim"? A ideia é essa.)
 
 ::: {.fala .integra}
@@ -58,14 +58,14 @@ Agora, para cada leitor, a gente liga um nome a um bairro com uma setinha:
 
 ![Dois balões, um de nomes e outro de bairros, com setinhas ligando cada nome ao seu bairro](imagens/baloes-codd.png){width=90%}
 
-Cada setinha forma um **par**: (Maria, Centro), (João, Vila Nova), (Ana, Jardim), (Pedro, Praia). E agora, a mágica: escreva esses pares um embaixo do outro.
+Cada setinha forma um **par**: (Maria, Centro), (João, Vila Nova), (Ana, Vila Nova), (Pedro, Centro). E agora, a mágica: escreva esses pares um embaixo do outro.
 
 | **Nome** | **Bairro** |
 | --- | --- |
 | Maria | Centro |
 | João | Vila Nova |
-| Ana | Jardim |
-| Pedro | Praia |
+| Ana | Vila Nova |
+| Pedro | Centro |
 
 **Virou uma tabela!** Para Codd, uma tabela não passa disso: um conjunto de pares (ou trios, ou quartetos...) formados escolhendo um valor de cada balão.
 
@@ -147,7 +147,7 @@ Não importa. Como a relação é um conjunto, a primeira linha não é mais imp
 ::: {.caixa .pegadinha}
 **⚠️ Pegadinha 3: "O domínio é a coluna"**
 
-Quase. A **coluna** é o espaço na tabela; o **domínio** é o balão de valores **que podem** entrar nela. A coluna Bairro mostra os bairros que aparecem hoje (Centro, Vila Nova, Jardim, Praia); o domínio inclui também os possíveis que ainda não apareceram (como a Lagoa).
+Quase. A **coluna** é o espaço na tabela; o **domínio** é o balão de valores **que podem** entrar nela. A coluna Bairro mostra os bairros que aparecem hoje (Centro e Vila Nova); o domínio inclui também os possíveis que ainda não apareceram (Jardim, Praia e Lagoa).
 :::
 
 ## 6.7 Exercícios

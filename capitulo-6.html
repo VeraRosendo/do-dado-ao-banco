@@ -53,7 +53,7 @@
 <p>A ideia central era simples e revolucionária:</p>
 <ol type="1">
 <li><strong>Guardar os dados em tabelas</strong>, com linhas e colunas.</li>
-<li><strong>Ligar as tabelas pelos próprios valores</strong>, e não por caminhos escondidos. Exatamente como a carteirinha do capítulo 3: o número 1 na tabela de empréstimos aponta para a Maria na tabela de leitores.</li>
+<li><strong>Ligar as tabelas pelos próprios valores</strong>, e não por caminhos escondidos. Exatamente como a carteirinha do capítulo 3: o número 12 na tabela de empréstimos aponta para a Maria na tabela de leitores.</li>
 <li><strong>Quem usa não precisa saber como o computador guarda os dados por dentro.</strong> Basta pedir o que quer. (Lembra da regra da Dona Íntegra, “ninguém mexe na estante, pede pra mim”? A ideia é essa.)</li>
 </ol>
 <div class="fala integra">
@@ -75,7 +75,7 @@
 <img src="imagens/baloes-codd.png" style="width:90.0%" alt="Dois balões, um de nomes e outro de bairros, com setinhas ligando cada nome ao seu bairro" />
 <figcaption aria-hidden="true">Dois balões, um de nomes e outro de bairros, com setinhas ligando cada nome ao seu bairro</figcaption>
 </figure>
-<p>Cada setinha forma um <strong>par</strong>: (Maria, Centro), (João, Vila Nova), (Ana, Jardim), (Pedro, Praia). E agora, a mágica: escreva esses pares um embaixo do outro.</p>
+<p>Cada setinha forma um <strong>par</strong>: (Maria, Centro), (João, Vila Nova), (Ana, Vila Nova), (Pedro, Centro). E agora, a mágica: escreva esses pares um embaixo do outro.</p>
 <table>
 <thead>
 <tr class="header">
@@ -94,11 +94,11 @@
 </tr>
 <tr class="odd">
 <td>Ana</td>
-<td>Jardim</td>
+<td>Vila Nova</td>
 </tr>
 <tr class="even">
 <td>Pedro</td>
-<td>Praia</td>
+<td>Centro</td>
 </tr>
 </tbody>
 </table>
@@ -164,7 +164,7 @@
 </div>
 <div class="caixa pegadinha">
 <p><strong>⚠️ Pegadinha 3: “O domínio é a coluna”</strong></p>
-<p>Quase. A <strong>coluna</strong> é o espaço na tabela; o <strong>domínio</strong> é o balão de valores <strong>que podem</strong> entrar nela. A coluna Bairro mostra os bairros que aparecem hoje (Centro, Vila Nova, Jardim, Praia); o domínio inclui também os possíveis que ainda não apareceram (como a Lagoa).</p>
+<p>Quase. A <strong>coluna</strong> é o espaço na tabela; o <strong>domínio</strong> é o balão de valores <strong>que podem</strong> entrar nela. A coluna Bairro mostra os bairros que aparecem hoje (Centro e Vila Nova); o domínio inclui também os possíveis que ainda não apareceram (Jardim, Praia e Lagoa).</p>
 </div>
 <h2 id="exercícios">6.7 Exercícios</h2>
 <h3 id="exercício-1-montar-os-pares">Exercício 1 (montar os pares)</h3>

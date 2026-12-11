@@ -138,10 +138,10 @@ Então eu sou só o mensageiro? Ah, mas o mensageiro é muito importante, viu.
 
 ## 4.4 Como se fala com a Dona Íntegra
 
-A Dona Íntegra entende uma língua própria, chamada **SQL** (fala-se "ésse-quê-éle", ou, à moda americana, "síquel"). É nela que os aplicativos fazem os pedidos. Só de curiosidade, o pedido "mostre os empréstimos da carteirinha 1" fica mais ou menos assim:
+A Dona Íntegra entende uma língua própria, chamada **SQL** (fala-se "ésse-quê-éle", ou, à moda americana, "síquel"). É nela que os aplicativos fazem os pedidos. Só de curiosidade, o pedido "mostre os empréstimos da carteirinha 12" fica mais ou menos assim:
 
 ```
-SELECT * FROM emprestimos WHERE carteirinha = 1;
+SELECT * FROM emprestimos WHERE carteirinha = 12;
 ```
 
 Parece grego? Calma. Vamos ler esse pedido **palavra por palavra**, do jeitinho que ele está escrito. É assim que todos os comandos vão aparecer na apostila: primeiro a tradução de cada pedacinho, depois a frase inteira ao pé da letra e, por fim, em português do dia a dia.
@@ -157,16 +157,16 @@ Parece grego? Calma. Vamos ler esse pedido **palavra por palavra**, do jeitinho 
 | `WHERE` | ONDE | Aqui significa "somente nas linhas em que" |
 | `carteirinha` | (coluna) | A coluna carteirinha |
 | `=` | IGUAL A | Sinal de comparação |
-| `1` | (valor) | O número da carteirinha da Ana |
+| `12` | (valor) | O número da carteirinha da Maria |
 | `;` | (ponto final) | Fim do pedido |
 
 **Passo 2: a frase inteira, ao pé da letra**
 
-> SELECIONE tudo DE emprestimos ONDE carteirinha é IGUAL A 1.
+> SELECIONE tudo DE emprestimos ONDE carteirinha é IGUAL A 12.
 
 **Passo 3: em português do dia a dia**
 
-> Mostre todos os empréstimos da Ana.
+> Mostre todos os empréstimos da Maria.
 
 ::: {.fala .dado}
 Ué, mas é só isso? Eu achei que ia precisar de calculadora!

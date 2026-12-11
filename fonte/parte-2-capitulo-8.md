@@ -230,7 +230,7 @@ Nesta Parte 2, o dicionário terá **quatro colunas**. Mais adiante, na Parte 3,
 | Livro | código | Número escrito na etiqueta da lombada | 1024 |
 | Livro | título | Título como aparece na capa | Dom Casmurro |
 | Livro | ano | Ano de publicação da edição que a biblioteca tem | 2019 |
-| Editora | CNPJ | Número de registro da editora na Receita Federal | 00.000.000/0001-00 |
+| Editora | CNPJ | Número de registro da editora na Receita Federal | 11.111.111/0001-11 |
 | Editora | nome | Nome da editora | Editora Exemplo |
 | Editora | cidade | Cidade onde fica a sede da editora | São Paulo |
 

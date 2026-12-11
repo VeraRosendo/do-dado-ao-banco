@@ -162,8 +162,8 @@
 </div>
 </div>
 <h2 id="como-se-fala-com-a-dona-íntegra">4.4 Como se fala com a Dona Íntegra</h2>
-<p>A Dona Íntegra entende uma língua própria, chamada <strong>SQL</strong> (fala-se “ésse-quê-éle”, ou, à moda americana, “síquel”). É nela que os aplicativos fazem os pedidos. Só de curiosidade, o pedido “mostre os empréstimos da carteirinha 1” fica mais ou menos assim:</p>
-<pre><code>SELECT * FROM emprestimos WHERE carteirinha = 1;</code></pre>
+<p>A Dona Íntegra entende uma língua própria, chamada <strong>SQL</strong> (fala-se “ésse-quê-éle”, ou, à moda americana, “síquel”). É nela que os aplicativos fazem os pedidos. Só de curiosidade, o pedido “mostre os empréstimos da carteirinha 12” fica mais ou menos assim:</p>
+<pre><code>SELECT * FROM emprestimos WHERE carteirinha = 12;</code></pre>
 <p>Parece grego? Calma. Vamos ler esse pedido <strong>palavra por palavra</strong>, do jeitinho que ele está escrito. É assim que todos os comandos vão aparecer na apostila: primeiro a tradução de cada pedacinho, depois a frase inteira ao pé da letra e, por fim, em português do dia a dia.</p>
 <p><strong>Passo 1: palavra por palavra</strong></p>
 <table>
@@ -216,9 +216,9 @@
 <td>Sinal de comparação</td>
 </tr>
 <tr class="even">
-<td><code>1</code></td>
+<td><code>12</code></td>
 <td>(valor)</td>
-<td>O número da carteirinha da Ana</td>
+<td>O número da carteirinha da Maria</td>
 </tr>
 <tr class="odd">
 <td><code>;</code></td>
@@ -229,11 +229,11 @@
 </table>
 <p><strong>Passo 2: a frase inteira, ao pé da letra</strong></p>
 <blockquote>
-<p>SELECIONE tudo DE emprestimos ONDE carteirinha é IGUAL A 1.</p>
+<p>SELECIONE tudo DE emprestimos ONDE carteirinha é IGUAL A 12.</p>
 </blockquote>
 <p><strong>Passo 3: em português do dia a dia</strong></p>
 <blockquote>
-<p>Mostre todos os empréstimos da Ana.</p>
+<p>Mostre todos os empréstimos da Maria.</p>
 </blockquote>
 <div class="fala dado">
 <p><img src="imagens/rosto-dado.png" width="64" /></p>

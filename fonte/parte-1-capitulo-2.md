@@ -98,9 +98,9 @@ Maria, 9999-1234, mora no Centro
 
 João mora na Vila Nova. Tel 8888-5678
 
-tel da Ana: 7777-0000 (Jardim)
+tel da Ana: 7777-0000 (Vila Nova)
 
-Pedro, Praia
+Pedro, Centro
 :::
 
 Repare no que aconteceu:
@@ -125,8 +125,8 @@ A Dona Íntegra pegou a régua. Antes de escrever, riscou algumas linhas em pé 
 | --- | --- | --- |
 | Maria | 9999-1234 | Centro |
 | João | 8888-5678 | Vila Nova |
-| Ana | 7777-0000 | Jardim |
-| Pedro | | Praia |
+| Ana | 7777-0000 | Vila Nova |
+| Pedro | | Centro |
 
 Olha a diferença:
 
@@ -254,7 +254,7 @@ Três regras. Decore bem, porque eu vou cobrar. *(Carimbo: PÁ!)*
 
 Linha é **quem**. Coluna é **o quê**. Célula é **a resposta**.
 
-Exemplo: na linha da Ana (quem), coluna Bairro (o quê), a célula diz: Jardim (a resposta).
+Exemplo: na linha da Ana (quem), coluna Bairro (o quê), a célula diz: Vila Nova (a resposta).
 :::
 
 ## 2.7 Do caderno para a planilha

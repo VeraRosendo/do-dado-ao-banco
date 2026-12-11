@@ -99,7 +99,7 @@ Outros exemplos do dia a dia: **nome completo** (nome e sobrenome, quando é pre
 
 ## 11.5 O atributo derivado: o que se calcula
 
-Lembra do capítulo 1? A Dona Íntegra cruzou os braços quando o Dado quis anotar a **idade** do leitor. A idade muda todo ano, e a ficha ficaria errada sem ninguém perceber. Ela pediu a **data de nascimento**, que nunca muda, e da qual se **calcula** a idade sempre que for preciso.
+Lembra do capítulo 1? Lá ficou combinado que vale mais guardar a **data de nascimento** do que a **idade**. A idade muda todo ano, e a ficha ficaria errada sem ninguém perceber; a data nunca muda, e dela se **calcula** a idade sempre que for preciso.
 
 Agora essa esperteza ganha nome.
 
@@ -116,16 +116,16 @@ Regra de ouro: **guarde o dado de origem, calcule o derivado**. No croqui, a ida
 Alguns livros, como o de Elmasri e Navathe, desenham o atributo derivado com uma linha **tracejada**, para avisar que ele não é guardado. No brModelo, não encontrei um desenho próprio para isso; por isso, aqui a informação vai para o dicionário.
 
 ::: {.fala .integra}
-Viu, Dado? Eu disse no capítulo 1 que isso ia voltar.
+Viu, Dado? O capítulo 1 avisou que essa esperteza ia voltar.
 :::
 
 ::: {.fala .dado}
-Ela guarda tudo. Até as broncas. Principalmente as broncas.
+Ela lembra de tudo. Até do que estava escrito no capítulo 1.
 :::
 
 ## 11.6 A chave: o que diferencia uma ficha de todas as outras
 
-Agora a bolinha preta. Imagine que a Vira-Página tem duas leitoras chamadas **Maria Silva**. As duas moram na Vila Nova. Uma delas devolveu o livro; a outra está com ele atrasado. Quando o voluntário for ligar cobrando, **qual Maria ele procura**?
+Agora a bolinha preta. Imagine que a Vira-Página tem duas leitoras chamadas **Maria Silva**. As duas moram no Centro. Uma delas devolveu o livro; a outra está com ele atrasado. Quando o voluntário for ligar cobrando, **qual Maria ele procura**?
 
 Para isso existe a carteirinha. A primeira Maria Silva tem a carteirinha **12**; a segunda, a **47**. Pelo número, não tem confusão.
 
@@ -208,8 +208,8 @@ Com tantos tipos, o dicionário de dados ganha uma coluna nova: **Tipo**. Ela di
 
 | **Entidade** | **Atributo** | **Tipo** | **O que significa** | **Exemplo** |
 | --- | --- | --- | --- | --- |
-| Leitor | carteirinha | Chave | Número único dado pela biblioteca a cada leitor | 12 |
-| Leitor | nome | Comum | Nome completo do leitor | Maria Silva |
+| Leitor | carteirinha | Chave | Número único dado pela biblioteca a cada leitor | 1 |
+| Leitor | nome | Comum | Nome completo do leitor | Ana Souza |
 | Leitor | data de nascimento | Comum | Dia, mês e ano de nascimento (a idade é calculada a partir dela) | 15/03/1990 |
 | Leitor | telefone | Multivalorado (1,n) | Telefones para contato; pelo menos um | (27) 99999-0001 |
 | Leitor | apelido | Opcional (0,1) | Como o leitor gosta de ser chamado | Aninha |

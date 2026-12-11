@@ -95,7 +95,7 @@ A planilha aceita **qualquer coisa** que você digitar. Ela não reclama. Veja o
 | --- | --- |
 | João | Vila Nova |
 | Ana | vila nova |
-| Pedro | V. Nova |
+| Téo | V. Nova |
 | Rita | Vila Nva |
 
 Para uma pessoa, é tudo o mesmo bairro. Para o computador, são **quatro bairros diferentes**. Se você pedir para a planilha contar "quantos leitores moram na Vila Nova?", ela responde **1**. A resposta certa é 4.
@@ -149,29 +149,29 @@ Em vez de uma tabela grande, a Dona Íntegra separou em **duas tabelas pequenas*
 
 | **Carteirinha** | **Nome** | **Telefone** | **Bairro** |
 | --- | --- | --- | --- |
-| 1 | Maria | 9999-0000 | Centro |
-| 2 | João | 8888-5678 | Vila Nova |
+| 12 | Maria | 9999-0000 | Centro |
+| 7 | João | 8888-5678 | Vila Nova |
 
 **Tabela de empréstimos**
 
 | **Carteirinha** | **Livro** | **Data** |
 | --- | --- | --- |
-| 1 | Dom Casmurro | 03/02 |
-| 2 | O Cortiço | 05/02 |
-| 1 | Iracema | 20/02 |
-| 1 | O Guarani | 11/03 |
+| 12 | Dom Casmurro | 03/02 |
+| 7 | O Cortiço | 05/02 |
+| 12 | Iracema | 20/02 |
+| 12 | O Guarani | 11/03 |
 
 Agora repare:
 
 - O telefone da Maria aparece **uma vez só**.
-- Na tabela de empréstimos, no lugar de repetir nome, telefone e bairro, basta o número da carteirinha: **1**. Quem quiser saber quem é o 1, olha na tabela de leitores.
+- Na tabela de empréstimos, no lugar de repetir nome, telefone e bairro, basta o número da carteirinha: **12**. Quem quiser saber quem é o 12, olha na tabela de leitores.
 - Se a Maria trocar de telefone de novo, corrige-se **um lugar só**. Não tem como ficar contraditório.
 
 ::: {.fala .dado}
 Ah, é como a carteirinha da biblioteca de verdade! A moça do balcão não pede meu endereço toda vez que eu pego um livro. Só o número.
 :::
 
-Isso mesmo. E essa ideia simples, separar as coisas e ligar uma à outra por um número, é o coração de tudo o que vem pela frente na apostila. Ela tem nome técnico (chave), mas esse nome fica para a Parte 3. Por enquanto, basta a carteirinha.
+Isso mesmo. E essa ideia simples, separar as coisas e ligar uma à outra por um número, é o coração de tudo o que vem pela frente na apostila. Ela tem nome técnico (chave), mas esse nome fica para o capítulo 11. Por enquanto, basta a carteirinha.
 
 ## 3.7 Então planilha é ruim?
 

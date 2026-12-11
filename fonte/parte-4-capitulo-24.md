@@ -323,7 +323,7 @@ As partes do SELECT sempre aparecem **nesta ordem** (as que não forem usadas, s
 ::: {.caixa .pegadinha}
 **⚠️ Pegadinha 1: texto com maiúscula diferente**
 
-`WHERE bairro = 'vila nova'` não acha "Vila Nova": para o `=`, maiúscula e minúscula são letras diferentes. É por isso que o dicionário dizia "bairro, escrito sempre do mesmo jeito" (capítulo 8). (Curiosidade: no SQLite, o `LIKE` não liga para maiúsculas nas letras sem acento.)
+`WHERE bairro = 'vila nova'` não acha "Vila Nova": para o `=`, maiúscula e minúscula são letras diferentes. É por isso que o dicionário dizia "bairro, escrito sempre do mesmo jeito" (capítulo 11). (Curiosidade: no SQLite, o `LIKE` não liga para maiúsculas nas letras sem acento.)
 :::
 
 ::: {.caixa .pegadinha}

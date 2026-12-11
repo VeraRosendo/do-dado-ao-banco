@@ -68,7 +68,7 @@ Tradução palavra por palavra! Finalmente uma aula feita para o meu cérebro.
 ::: {.caixa .palavra}
 **📖 Palavra nova: SQLite**
 
-**SQLite** é um **SGBD** (o "programa que é a Dona Íntegra", do capítulo 4) pequeno, gratuito e de domínio público. Ele guarda o banco inteiro num arquivo só e não precisa de servidor. Você viu no capítulo 4 que ele está dentro de bilhões de aparelhos, inclusive, muito provavelmente, no seu celular.
+**SQLite** é um **SGBD** (o "programa que é a Dona Íntegra", do capítulo 4) pequeno, gratuito e de domínio público. Ele guarda o banco inteiro num arquivo só e não precisa de servidor. Você viu nos capítulos 4 e 7 que ele está dentro de bilhões de aparelhos, inclusive, muito provavelmente, no seu celular.
 :::
 
 Escolhemos o SQLite por três motivos: é gratuito, fala SQL padrão e tem uma versão oficial que **roda dentro do navegador**, sem instalar nada.

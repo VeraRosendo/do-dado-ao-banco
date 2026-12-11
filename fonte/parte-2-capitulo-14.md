@@ -158,14 +158,14 @@ Ela disse "eu aprovo"! Alguém grava isso!
 | Livro | código | Chave | Número da etiqueta na lombada; cada exemplar tem o seu | 1024 |
 | Livro | título | Comum | Título como aparece na capa | Dom Casmurro |
 | Livro | ano | Comum | Ano de publicação da edição que a biblioteca tem | 2019 |
-| Editora | CNPJ | Chave | Número de registro da editora na Receita Federal | 00.000.000/0001-00 |
+| Editora | CNPJ | Chave | Número de registro da editora na Receita Federal | 11.111.111/0001-11 |
 | Editora | nome | Comum | Nome da editora | Editora Exemplo |
 | Editora | cidade | Comum | Cidade da sede da editora | São Paulo |
 | Autor | código | Chave | Número dado pela biblioteca a cada autor | 77 |
 | Autor | nome | Comum | Nome do autor como aparece nos livros | Machado de Assis |
 | Autor | nacionalidade | Comum | País de origem do autor | Brasil |
-| Leitor | carteirinha | Chave | Número único dado a cada leitor | 12 |
-| Leitor | nome | Comum | Nome completo | Maria Silva |
+| Leitor | carteirinha | Chave | Número único dado a cada leitor | 1 |
+| Leitor | nome | Comum | Nome completo | Ana Souza |
 | Leitor | data de nascimento | Comum | Dia, mês e ano de nascimento; a idade é calculada a partir dela | 15/03/1990 |
 | Leitor | telefone | Multivalorado (1,n) | Telefones para contato; pelo menos um | (27) 99999-0001 |
 | Leitor | endereço | Composto | Formado por rua, número e bairro | ver as partes |
