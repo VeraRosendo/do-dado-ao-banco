@@ -94,6 +94,10 @@ Esta apostila nasceu do aprendizado de Vera Lúcia Rosendo, que começou a estud
 
 Criada por Vera Lúcia Rosendo em parceria com Claude, inteligência artificial da Anthropic. Os textos foram escritos e revisados a quatro mãos. Os personagens foram criados pela dupla e ilustrados e animados com ferramentas de inteligência artificial.
 
+## O foco
+
+Esta apostila ensina o banco de dados **relacional**, feito de tabelas ligadas por chaves: do croqui (Parte 2) à planta (Parte 3) e ao SQL (Parte 4). O mundo além das tabelas (big data, data lake e NoSQL) aparece em panorama no capítulo 7 e no epílogo.
+
 ## Como usar
 
 A apostila é livre. Você pode ler, copiar, imprimir, distribuir para uma turma, traduzir ou adaptar, inclusive em aulas, desde que cite a autoria e compartilhe o que criar a partir dela sob a mesma licença: Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0). Conhecimento é para ser propagado.
